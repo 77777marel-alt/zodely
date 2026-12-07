@@ -10,6 +10,7 @@ need=""
 command -v php-fpm8.3 >/dev/null || need="$need php8.3-fpm"
 command -v php >/dev/null || need="$need php8.3-cli"
 php -m 2>/dev/null | grep -qi '^curl$' || need="$need php8.3-curl"
+php -m 2>/dev/null | grep -qi '^mbstring$' || need="$need php8.3-mbstring"
 dpkg -s python3-venv >/dev/null 2>&1 || need="$need python3-venv"
 if [ -n "$need" ]; then
   export DEBIAN_FRONTEND=noninteractive

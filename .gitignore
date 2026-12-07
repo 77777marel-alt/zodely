@@ -13,3 +13,4 @@ _to_delete/
 # реквизиты — только в секрете GitHub BUSINESS_YAML и у Максима в папке
 generator/legal/business.yaml
 FORCE-PUSH-once.cmd
+СЕКРЕТ*.txt
