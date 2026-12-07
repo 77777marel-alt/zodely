@@ -1,0 +1,508 @@
+"""Zodely — ночная сборка статичных страниц.
+
+python3 build.py --date 2026-12-07 --out ../dist/2026-12-07_0030
+
+Шаги:
+1. проверка расчётов неба (verify_sky, если установлен skyfield-data);
+2. небо на нужные дни для каждого языка;
+3. тексты + автопроверки (checks.py) — при ошибке сборка останавливается;
+4. страницы: корень (выбор языка), главная языка, знак сегодня/завтра, Луна сегодня;
+5. sitemap-индекс + карты по языкам, robots.txt.
+
+Переключение current → новая сборка, очистка кэша Cloudflare и IndexNow делает deploy.sh на сервере.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import shutil
+
+import yaml
+import sys
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+import sky
+import text
+from signs_meta import META
+
+ROOT = Path(__file__).parent
+SITE = "https://zodely.com"
+LANGS = ["es", "fr", "el"]    # порядок = порядок в переключателе; nl добавляется сюда же
+START_MONTH = dt.date(2026, 12, 1)   # с какого месяца держим архив страниц месяца
+CACHE = ROOT.parent / "cache"
+
+
+def url(code: str, path: str) -> str:
+    return f"/{code}/{path}" if path else f"/{code}/"
+
+
+def month_slug(L: dict, m: dt.date) -> str:
+    return f"{L['months_slug'][m.month - 1]}-{m.year}"
+
+
+def page_urls(kind: str, sign: str | None = None, month: dt.date | None = None) -> dict:
+    """Один и тот же тип страницы на всех языках — для hreflang."""
+    out = {}
+    for code in LANGS:
+        L = text.lang(code)
+        if kind == "home":
+            out[code] = url(code, "")
+        else:
+            p = L["paths"][kind]
+            out[code] = url(code, p.format(sign=L["signs"][sign]["slug"], month=month_slug(L, month) if month else "",
+                                           date=date_slug(L, month) if month else "") if sign else p)
+    return out
+
+
+def events_cached(start: dt.date, days: int, tz: str) -> dict:
+    """События периода с кэшем на диске: прошлые месяцы не пересчитываются каждую ночь."""
+    import pickle
+    CACHE.mkdir(exist_ok=True)
+    f = CACHE / f"ev-{start.isoformat()}-{days}-{tz.replace('/', '_')}.pkl"
+    if f.exists():
+        return pickle.loads(f.read_bytes())
+    E = sky.period_events(start, days, tz)
+    f.write_bytes(pickle.dumps(E))
+    return E
+
+
+def months_list(day: dt.date) -> list:
+    """Архив месяцев от START_MONTH до текущего; с 20-го числа — и следующий месяц."""
+    out, m = [], START_MONTH
+    last = day.replace(day=1)
+    if day.day >= 20:
+        last = (last + dt.timedelta(days=32)).replace(day=1)
+    while m <= last:
+        out.append(m)
+        m = (m + dt.timedelta(days=32)).replace(day=1)
+    return out
+
+
+def sign_img(sg: str):
+    """Картинка знака (WebP 1200/600 + JPG для og:image), если она уже есть."""
+    if (ROOT / "static" / "img" / "signs" / f"{sg}-1200.webp").exists():
+        return {"w1200": f"/static/img/signs/{sg}-1200.webp", "w600": f"/static/img/signs/{sg}-600.webp",
+                "og": f"/static/img/og/{sg}.jpg"}
+    return None
+
+
+def date_slug(L: dict, d: dt.date) -> str:
+    months = L.get("months_gen_slug", L["months_slug"])
+    return f"{d.day}-{months[d.month - 1]}-{d.year}"
+
+
+DATE_BEFORE, DATE_AFTER, DATE_REDIRECT = 13, 7, 14   # страницы с датой: D−13 … D+7; старше 14 дней — 301 на месяц
+
+
+def month_days(m: dt.date) -> int:
+    return ((m + dt.timedelta(days=32)).replace(day=1) - m).days
+
+
+def sky_rows(code: str, sign: str | None, S: dict) -> list:
+    L = text.lang(code)
+    rows = []
+    for b in sky.BODIES:
+        d = S["bodies"][b]
+        rows.append({
+            "name": L["bodies"][b],
+            "sign": L["signs"][d["sign"]]["name"],
+            "deg": int(d["deg"]),
+            "retro": d["retro"],
+            "house": sky.solar_house(d["sign"], sign) if sign else None,
+        })
+    return rows
+
+
+def moon_path(illum: float, waxing: bool, r: float = 38, c: float = 44) -> str:
+    """SVG-контур освещённой части Луны (справа — растущая, слева — убывающая)."""
+    k = max(0.0, min(1.0, illum / 100))
+    rx = round(r * abs(1 - 2 * k), 2)
+    top, bot = f"{c},{c - r}", f"{c},{c + r}"
+    if waxing:
+        return f"M{top}A{r},{r} 0 0 1 {bot}A{rx},{r} 0 0 {1 if k > 0.5 else 0} {top}Z"
+    return f"M{top}A{r},{r} 0 0 0 {bot}A{rx},{r} 0 0 {0 if k > 0.5 else 1} {top}Z"
+
+
+def sky_summary(code: str, S: dict) -> dict:
+    L = text.lang(code)
+    ui = L["ui"]
+    m = S["moon"]
+    ing = [(text.hhmm(t, code), L["signs"][s]["name"]) for t, s in m["ingress"]]
+    phase_key = text.phase_for_text(m)
+    nxt_kind = "next_new" if m["next_new"] <= m["next_full"] else "next_full"
+    nt = m[nxt_kind]
+    return {
+        "moon_sign": L["signs"][m["sign_at_start"]]["name"],
+        "moon_in": L["signs"][m["sign_at_start"]]["in"],
+        "ingress": ing,
+        "phase": L["phases"][phase_key],
+        "illum": m["illumination"],
+        "moon_path": moon_path(m["illumination"], m["waxing"]),
+        "retro": [L["bodies"][b] for b in S["retrograde"]],
+        "sun_sign": L["signs"][S["bodies"]["sun"]["sign"]]["name"],
+        "next_label": ui[nxt_kind],
+        "next_value": f"{ui['weekdays_short'][nt.weekday()]} {nt.day}/{nt.month}, {text.hhmm(nt, code)}",
+    }
+
+
+def jsonld(*objs) -> str:
+    return json.dumps(list(objs) if len(objs) > 1 else objs[0], ensure_ascii=False)
+
+
+SVC_PRICES = yaml.safe_load((ROOT / "services" / "prices.yaml").read_text(encoding="utf-8"))
+
+
+def svc_lang(code: str) -> dict:
+    return yaml.safe_load((ROOT / "services" / f"{code}.yaml").read_text(encoding="utf-8"))
+
+
+def svc_urls(key: str) -> dict:
+    """key: hub | thanks | natal | synastry | month | year"""
+    res = {}
+    for c in LANGS:
+        V = svc_lang(c)
+        res[c] = url(c, V[key]["slug"] if key in ("hub", "thanks") else V["products"][key]["slug"])
+    return res
+
+
+def build(day: dt.date, out: Path, verify: bool = True) -> int:
+    if verify:
+        try:
+            import verify_sky
+            if verify_sky.main(30) != 0:
+                print("Сборка остановлена: расчёт неба не прошёл проверку.")
+                return 1
+        except ImportError:
+            print("verify_sky пропущен: нет skyfield / skyfield-data")
+
+    import checks
+    bad = 0
+    for code in LANGS:
+        errs, _ = checks.check(code, day - dt.timedelta(days=1), 3)
+        e2, _ = checks.check_period(code, day - dt.timedelta(days=day.weekday()), "week", 1)
+        errs += e2
+        for e in errs:
+            print("ОШИБКА", code, e)
+        bad += len(errs)
+    if bad:
+        print("Сборка остановлена: автопроверка текстов.")
+        return 1
+
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"),
+                      autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    now_iso = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+    sitemap = {code: [] for code in LANGS}
+    sitemap_dates = {code: [] for code in LANGS}
+    redirects = []
+
+    def write(path: str, html: str):
+        f = out / path.lstrip("/") / "index.html"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(html, encoding="utf-8")
+
+    org = {"@type": "Organization", "name": "Zodely", "url": SITE + "/"}
+
+    for code in LANGS:
+        L = text.lang(code)
+        ui = L["ui"]
+        days = {day + dt.timedelta(days=i): sky.sky_for_day(day + dt.timedelta(days=i), L["tz"])
+                for i in range(-DATE_BEFORE - 1, DATE_AFTER + 2)}
+        S = days[day]
+        summary = sky_summary(code, S)
+        signs_nav = [{"key": s, "name": L["signs"][s]["name"], "dates": L["signs"][s]["dates"],
+                      "color": META[s][0], "tint": META[s][1], "icon": META[s][2],
+                      "today": url(code, L["paths"]["sign_today"].format(sign=L["signs"][s]["slug"]))}
+                     for s in sky.SIGNS]
+        PROMO = {"es": "luna-clara", "el": "selene", "fr": "azur"}[code]
+        promo_img = f"/static/img/promo/{PROMO}.webp" if (ROOT / "static" / "img" / "promo" / f"{PROMO}.webp").exists() else None
+        LG = yaml.safe_load((ROOT / "legal" / f"{code}.yaml").read_text(encoding="utf-8"))
+        legal_links = [(pg["title"], url(code, LG["base"] + pg["slug"] + "/")) for pg in LG["pages"].values()]
+        common = dict(L=L, ui=ui, code=code, legal_links=legal_links, langs=LANGS, site=SITE, summary=summary,
+                      signs_nav=signs_nav, date_long=text.format_date(L, day), now=now_iso,
+                      home_url=url(code, ""), meta=META, moon_url=url(code, L["paths"]["moon_today"]),
+                      tarot=L["tarot_site"], maxweb=L["maxweb_url"], promo_img=promo_img)
+        V = svc_lang(code)
+        hours = SVC_PRICES["deadline_hours"]
+        hub_url = url(code, V["hub"]["slug"])
+        common["cta_general"] = {"text": V["hub"]["cta_text"], "btn": V["hub"]["cta_btn"], "url": hub_url}
+        cta_month = {"text": V["hub"]["cta_month"].format(price=SVC_PRICES["products"]["month"]["price"], hours=hours),
+                     "btn": V["hub"]["cta_month_btn"], "url": url(code, V["products"]["month"]["slug"])}
+
+        cur_month = day.replace(day=1)
+
+        def tabs_for(sg, kind, month=None):
+            slug = L["signs"][sg]["slug"]
+            return [(ui["today"], url(code, L["paths"]["sign_today"].format(sign=slug)), kind == "sign_today"),
+                    (ui["tomorrow"], url(code, L["paths"]["sign_tomorrow"].format(sign=slug)), kind == "sign_tomorrow"),
+                    (ui["week"], url(code, L["paths"]["sign_week"].format(sign=slug)), kind == "sign_week"),
+                    (ui["month"], url(code, L["paths"]["sign_month"].format(sign=slug, month=month_slug(L, cur_month))),
+                     kind == "sign_month" and month == cur_month)]
+
+        # главная языка
+        alt = page_urls("home")
+        crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + alt[code]}]}
+        write(alt[code], env.get_template("home.html").render(
+            **common, alt=alt, canonical=SITE + alt[code],
+            title=ui["home_title"], description=ui["home_intro"],
+            ld=jsonld({"@context": "https://schema.org", "@type": "WebSite", "name": "Zodely", "url": SITE + "/",
+                       "inLanguage": L["locale"], "publisher": org}, crumbs)))
+        sitemap[code].append((alt[code], day))
+
+        # знак: сегодня / завтра / страницы с датой
+        def dated_url(sg, d):
+            return url(code, L["paths"]["sign_date"].format(sign=L["signs"][sg]["slug"], date=date_slug(L, d)))
+
+        day_pages = [("sign_today", day), ("sign_tomorrow", day + dt.timedelta(days=1))]
+        day_pages += [("sign_date", day + dt.timedelta(days=i)) for i in range(-DATE_BEFORE, DATE_AFTER + 1)
+                      if day + dt.timedelta(days=i) >= START_MONTH]
+        for kind, d in day_pages:
+            for sg in sky.SIGNS:
+                alt = page_urls(kind, sg, d if kind == "sign_date" else None)
+                name = L["signs"][sg]["name"]
+                acc = L["signs"][sg].get("acc", name)
+                tkey = {"sign_today": "title_today", "sign_tomorrow": "title_tomorrow", "sign_date": "title_date"}[kind]
+                mkey = "meta_date" if kind == "sign_date" else "meta_today"
+                fmt = lambda bd: dict(sign=name, sign_acc=acc, date=text.format_date(L, bd, long=False),
+                                      date_long=text.format_date(L, bd))
+                blocks = []
+                show = [d - dt.timedelta(days=1), d] if (kind == "sign_today" and L["prev_day_for_visitors"]) else [d]
+                for bd in show:
+                    T = text.day_text(code, sg, days[bd])
+                    blocks.append({"date": bd.isoformat(), "default": bd == d, "sky": sky_summary(code, days[bd]),
+                                   "date_long": text.format_date(L, bd),
+                                   "h1": text.fix(code, ui[tkey].format(**fmt(bd))),
+                                   "p": T["paragraphs"], "facts": T["facts"]})
+                title = text.fix(code, ui[tkey].format(**fmt(d)))
+                desc = text.fix(code, ui[mkey].format(moon_in=sky_summary(code, days[d])["moon_in"], **fmt(d)))
+                crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + url(code, "")},
+                    {"@type": "ListItem", "position": 2, "name": name, "item": SITE + alt[code]}]}
+                article = {"@type": "Article", "headline": title, "inLanguage": L["locale"],
+                           "datePublished": f"{d.isoformat()}T00:00:00", "dateModified": now_iso,
+                           "author": org, "publisher": org,
+                           "mainEntityOfPage": SITE + alt[code]}
+                lo, hi = max(day - dt.timedelta(days=DATE_BEFORE), START_MONTH), day + dt.timedelta(days=DATE_AFTER)
+                prev_d, next_d = d - dt.timedelta(days=1), d + dt.timedelta(days=1)
+                daynav = {"prev": dated_url(sg, prev_d) if lo <= prev_d <= hi else None,
+                          "next": dated_url(sg, next_d) if lo <= next_d <= hi else None,
+                          "prev_label": text.format_date(L, prev_d, long=False),
+                          "next_label": text.format_date(L, next_d, long=False)}
+                write(alt[code], env.get_template("sign_day.html").render(
+                    **common, alt=alt, canonical=SITE + alt[code], title=title, description=desc,
+                    sign=sg, sign_name=name, sign_dates=L["signs"][sg]["dates"], kind=kind,
+                    blocks=blocks, rows=sky_rows(code, sg, days[d]), daynav=daynav,
+                    img=sign_img(sg), og_image=(sign_img(sg) or {}).get("og"), og_type="article",
+                    tabs=tabs_for(sg, kind),
+                    ld=jsonld({"@context": "https://schema.org", "@graph": [article, crumbs]})))
+                if kind == "sign_date":
+                    if day - dt.timedelta(days=1) <= d <= day + dt.timedelta(days=DATE_AFTER):
+                        sitemap_dates[code].append((alt[code], d))
+                else:
+                    sitemap[code].append((alt[code], day))
+
+        # 301: страницы с датой старше 14 дней → страница месяца
+        rd = START_MONTH
+        while rd <= day - dt.timedelta(days=DATE_REDIRECT):
+            for sg in sky.SIGNS:
+                murl = url(code, L["paths"]["sign_month"].format(sign=L["signs"][sg]["slug"], month=month_slug(L, rd.replace(day=1))))
+                redirects.append(f"redir {dated_url(sg, rd)} {murl} 301")
+            rd += dt.timedelta(days=1)
+
+        # юридические страницы (noindex, свои тексты на каждом языке)
+        BIZ = yaml.safe_load((ROOT / "legal" / "business.yaml").read_text(encoding="utf-8"))
+        biz = {"owner": BIZ["owner"], "trade_name": BIZ["trade_name"], "email": BIZ["email"], "afm": BIZ["afm"],
+               "phone": BIZ["phone"], "gemi": BIZ["gemi"], "host": BIZ["host"], "form": BIZ.get("form_" + code, BIZ["form_el"]),
+               "address": BIZ.get("address_" + code, BIZ["address"])}
+        upd = {"es": "Última actualización: {d}", "fr": "Dernière mise à jour : {d}", "el": "Τελευταία ενημέρωση: {d}"}[code]
+        for key, pg in LG["pages"].items():
+            alt = {}
+            for c2 in LANGS:
+                L2 = yaml.safe_load((ROOT / "legal" / f"{c2}.yaml").read_text(encoding="utf-8"))
+                alt[c2] = url(c2, L2["base"] + L2["pages"][key]["slug"] + "/")
+            pg2 = {"title": pg["title"], "sections": [{"h": sec["h"], "p": [x.format(**biz) for x in sec["p"]]} for sec in pg["sections"]]}
+            write(alt[code], env.get_template("legal.html").render(
+                **common, alt=alt, canonical=SITE + alt[code], title=pg["title"] + " | Zodely",
+                description=pg["title"] + " — Zodely", page=pg2, robots="noindex, follow",
+                updated=upd.format(d=text.format_date(L, dt.date.fromisoformat(str(BIZ["updated"])), long=False)),
+                ld=jsonld({"@context": "https://schema.org", "@type": "WebPage", "name": pg["title"], "inLanguage": L["locale"]})))
+
+        # платные услуги: раздел, 4 страницы, «спасибо»
+        terms_url = legal_links[0][1]
+        privacy_url = legal_links[1][1]
+        cards = []
+        for k in SVC_PRICES["order"]:
+            Pk = V["products"][k]
+            cards.append({"key": k, "name": Pk["name"], "short": Pk["short"],
+                          "price": SVC_PRICES["products"][k]["price"], "url": url(code, Pk["slug"])})
+        steps = [s.format(hours=hours) for s in V["labels"]["steps"]]
+        alt = svc_urls("hub")
+        crumbs1 = {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + url(code, "")}
+        crumbs2 = {"@type": "ListItem", "position": 2, "name": V["hub"]["h1"], "item": SITE + alt[code]}
+        write(alt[code], env.get_template("services_hub.html").render(
+            **common, alt=alt, canonical=SITE + alt[code], title=V["hub"]["title"],
+            description=V["hub"]["meta"].format(hours=hours), H=V["hub"], Lb=V["labels"],
+            intro=V["hub"]["intro"].format(hours=hours), cards=cards, steps=steps, kind="services",
+            ld=jsonld({"@context": "https://schema.org", "@graph": [
+                {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + c["url"],
+                                                          "name": c["name"]} for i, c in enumerate(cards)]},
+                {"@type": "BreadcrumbList", "itemListElement": [crumbs1, crumbs2]}]})))
+        sitemap[code].append((alt[code], day))
+        m0 = day.replace(day=1)
+        m1 = (m0 + dt.timedelta(days=32)).replace(day=1)
+        month_opts = [(m.strftime("%Y-%m"), f"{L['months'][m.month - 1]} {m.year} ({lbl})")
+                      for m, lbl in ((m0, V["form"]["this_month"]), (m1, V["form"]["next_month"]))]
+        for k in SVC_PRICES["order"]:
+            Pk = V["products"][k]
+            price = SVC_PRICES["products"][k]["price"]
+            alt = svc_urls(k)
+            fmt = dict(price=price, hours=hours)
+            offer = {"@type": "Service", "name": Pk["name"], "description": Pk["short"], "inLanguage": L["locale"],
+                     "provider": org, "areaServed": "EU",
+                     "offers": {"@type": "Offer", "price": f"{price}.00", "priceCurrency": "EUR",
+                                "availability": "https://schema.org/InStock", "url": SITE + alt[code]}}
+            faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"],
+                   "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in Pk["faq"]]}
+            crumbs3 = {"@type": "ListItem", "position": 3, "name": Pk["name"], "item": SITE + alt[code]}
+            write(alt[code], env.get_template("service.html").render(
+                **common, alt=alt, canonical=SITE + alt[code], title=Pk["title"],
+                description=Pk["meta"].format(**fmt), H=V["hub"], P=Pk, Lb=V["labels"], F=V["form"], key=k,
+                price=price, steps=steps, hub_url=url(code, V["hub"]["slug"]), month_opts=month_opts,
+                today_iso=day.isoformat(), kind="service-" + k,
+                consent=V["form"]["consent"].format(terms=terms_url),
+                privacy=V["form"]["privacy"].format(privacy=privacy_url),
+                others=[c for c in cards if c["key"] != k],
+                robots="noindex, follow" if k in SVC_PRICES.get("noindex", []) else None,
+                ld=jsonld({"@context": "https://schema.org", "@graph": [offer, faq,
+                    {"@type": "BreadcrumbList", "itemListElement": [crumbs1, crumbs2, crumbs3]}]})))
+            if k not in SVC_PRICES.get("noindex", []):
+                sitemap[code].append((alt[code], day))
+        alt = svc_urls("thanks")
+        write(alt[code], env.get_template("thanks.html").render(
+            **common, alt=alt, canonical=SITE + alt[code], title=V["thanks"]["title"], description=V["thanks"]["h1"],
+            T=V["thanks"], paras=[x.format(hours=hours) for x in V["thanks"]["p"]], robots="noindex, nofollow",
+            ld=jsonld({"@context": "https://schema.org", "@type": "WebPage", "name": V["thanks"]["title"]})))
+
+        # Луна сегодня
+        B = text.bank(code)
+        alt = page_urls("moon_today")
+        m = S["moon"]
+        moon_sign = m["sign_at_start"]
+        moon_text = [B["moon_sign_desc"][moon_sign]]
+        for t, s2 in m["ingress"]:
+            moon_text.append(text.cap(ui["moon_changes"].format(time=text.hhmm(t, code), sign_in=L["signs"][s2]["in"]))
+                             + ". " + B["moon_sign_desc"][s2])
+        moon_text.append(text.pick(B["phase"][text.phase_for_text(m)], day, "phase", "moonpage"))
+        asp = []
+        for a in S["moon_aspects"]:
+            forms = text.body_forms(L, a["body"])
+            verb = B["aspect_verb"][a["aspect"]].format(**forms)
+            tone = text.pick(B["aspect_tone"][a["aspect"]], day, "mtone", a["body"]).format(domain=B["domain"][a["body"]])
+            asp.append((text.hhmm(a["time"], code), text.cap(verb) + ". " + tone))
+        lun = []
+        for lu in sky.lunations(dt.datetime(day.year, day.month, day.day, tzinfo=dt.timezone.utc), 
+                                dt.datetime(day.year, day.month, day.day, tzinfo=dt.timezone.utc) + dt.timedelta(days=30)):
+            from zoneinfo import ZoneInfo
+            tt = lu[0].astimezone(ZoneInfo(L["tz"]))
+            lun.append((text.short_date(L, tt) + ", " + text.hhmm(tt, code), L["phases"][lu[1]] + " " + L["signs"][lu[2]]["in"]))
+        title = text.fix(code, ui["title_moon"].format(date=text.format_date(L, day, long=False), date_long=text.format_date(L, day)))
+        desc = text.fix(code, ui["meta_moon"].format(date=text.format_date(L, day, long=False)))
+        crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + url(code, "")},
+            {"@type": "ListItem", "position": 2, "name": ui["h_moon"], "item": SITE + alt[code]}]}
+        write(alt[code], env.get_template("moon.html").render(
+            **common, alt=alt, canonical=SITE + alt[code], title=title, description=desc,
+            moon_text=[text.fix(code, x) for x in moon_text], aspects=asp, lunations=lun, B=B, kind="moon",
+            ld=jsonld({"@context": "https://schema.org", "@graph": [
+                {"@type": "Article", "headline": title, "inLanguage": L["locale"], "datePublished": f"{day.isoformat()}T00:00:00",
+                 "dateModified": now_iso, "author": org, "publisher": org, "mainEntityOfPage": SITE + alt[code]}, crumbs]})))
+        sitemap[code].append((alt[code], day))
+
+        # неделя (пн–вс, содержит день сборки) и месяцы
+        B = text.bank(code)
+        wk = day - dt.timedelta(days=day.weekday())
+        periods = [("sign_week", wk, 7, None)] + [("sign_month", m, month_days(m), m) for m in months_list(day)]
+        for kind, pstart, ndays, month in periods:
+            E = events_cached(pstart, ndays, L["tz"])
+            pend = pstart + dt.timedelta(days=ndays - 1)
+            for sg in sky.SIGNS:
+                alt = page_urls(kind, sg, month)
+                name = L["signs"][sg]["name"]
+                acc = L["signs"][sg].get("acc", name)
+                T = text.period_text(code, sg, E, "week" if kind == "sign_week" else "month")
+                if kind == "sign_week":
+                    d1 = str(pstart.day) if pstart.month == pend.month else text.event_date(L, pstart)
+                    d2 = text.event_date(L, pend)
+                    title = text.fix(code, ui["title_week"].format(sign=name, sign_acc=acc, d1=d1, d2=d2))
+                    desc = text.fix(code, ui["meta_week"].format(sign=name, sign_acc=acc, d1=d1, d2=d2))
+                else:
+                    mn = L["months"][pstart.month - 1]
+                    mg = L.get("months_gen", L["months"])[pstart.month - 1]
+                    title = text.fix(code, ui["title_month"].format(sign=name, sign_acc=acc, month_name=mn, month_gen=mg, year=pstart.year))
+                    desc = text.fix(code, ui["meta_month"].format(sign=name, sign_acc=acc, month_name=mn, month_gen=mg, year=pstart.year))
+                crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + url(code, "")},
+                    {"@type": "ListItem", "position": 2, "name": name, "item": SITE + alt[code]}]}
+                article = {"@type": "Article", "headline": title, "inLanguage": L["locale"],
+                           "datePublished": f"{pstart.isoformat()}T00:00:00", "dateModified": now_iso,
+                           "author": org, "publisher": org, "mainEntityOfPage": SITE + alt[code]}
+                same_kind = [{"name": s2["name"], "url": url(code, L["paths"][kind].format(
+                    sign=L["signs"][s2["key"]]["slug"], month=month_slug(L, month) if month else "")),
+                    "key": s2["key"]} for s2 in signs_nav]
+                write(alt[code], env.get_template("sign_period.html").render(
+                    **common, alt=alt, canonical=SITE + alt[code], title=title, description=desc,
+                    sign=sg, sign_name=name, sign_dates=L["signs"][sg]["dates"], kind=kind, T=T,
+                    tabs=tabs_for(sg, kind, month), same_kind=same_kind,
+                    img=sign_img(sg), og_image=(sign_img(sg) or {}).get("og"), og_type="article",
+                    weeks_title=B["weeks_title"], cta=cta_month if kind == "sign_month" else common["cta_general"],
+                    ld=jsonld({"@context": "https://schema.org", "@graph": [article, crumbs]})))
+                sitemap[code].append((alt[code], day if (kind == "sign_week" or month == cur_month) else pend))
+
+    # корень: выбор языка (x-default)
+    (out / "index.html").write_text(env.get_template("root.html").render(
+        langs=[(c, text.lang(c)["name"], url(c, "")) for c in LANGS], site=SITE,
+        alt=page_urls("home")), encoding="utf-8")
+
+    # карты сайта
+    smaps = []
+    for code in LANGS:
+        name = f"sitemap-{code}.xml"
+        items = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d.isoformat()}</lastmod></url>" for u, d in sitemap[code])
+        (out / name).write_text('<?xml version="1.0" encoding="UTF-8"?>'
+                                f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>',
+                                encoding="utf-8")
+        smaps.append(name)
+        name = f"sitemap-{code}-dates.xml"
+        items = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{day.isoformat()}</lastmod></url>" for u, d in sitemap_dates[code])
+        (out / name).write_text('<?xml version="1.0" encoding="UTF-8"?>'
+                                f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>',
+                                encoding="utf-8")
+        smaps.append(name)
+    (out / "redirects.caddy").write_text("# 301 для страниц с датой старше 14 дней. Подключается в Caddyfile: import .../current/redirects.caddy\n"
+                                         + "\n".join(redirects) + "\n", encoding="utf-8")
+    (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>'
+                                     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                     + "".join(f"<sitemap><loc>{SITE}/{n}</loc><lastmod>{day.isoformat()}</lastmod></sitemap>" for n in smaps)
+                                     + "</sitemapindex>", encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    shutil.copytree(ROOT / "static", out / "static")
+    n = sum(1 for _ in out.rglob("index.html"))
+    print(f"Готово: {n} страниц в {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", default=None, help="дата сборки, по умолчанию сегодня по Афинам")
+    ap.add_argument("--out", default=str(ROOT.parent / "dist" / "current-build"))
+    ap.add_argument("--no-verify", action="store_true")
+    a = ap.parse_args()
+    from zoneinfo import ZoneInfo
+    d = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(ZoneInfo("Europe/Athens")).date()
+    sys.exit(build(d, Path(a.out), verify=not a.no_verify))

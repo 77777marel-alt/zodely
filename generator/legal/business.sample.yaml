@@ -1,0 +1,17 @@
+# Образец. Настоящий файл business.yaml в git не хранится: workflow берёт его из секрета BUSINESS_YAML.
+# Реквизиты владельца — используются только на юридических страницах.
+# Как на SELÉNE: реквизиты только на странице реквизитов. ΔΟΥ не указывать.
+owner: "Имя Фамилия"
+trade_name: MAXWEBCREATIVE
+form_el: Ατομική επιχείρηση
+form_es: Empresario individual (ατομική επιχείρηση, Grecia)
+form_fr: Entrepreneur individuel (ατομική επιχείρηση, Grèce)
+address: "Адрес"
+address_el: "Адрес"
+address_fr: "Адрес"
+afm: "000000000"
+gemi: "000000000000"
+phone: "+30 000 000 0000"
+host: "Fornexcloud Ltd., Arch. Makariou III 95, Charitini Building, Floor 1, Flat 102, 1071 Nicosia, Cyprus (HE411591), +1 707 706 0739"
+email: info@zodely.com
+updated: 2026-12-08

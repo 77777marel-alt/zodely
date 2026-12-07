@@ -1,0 +1,60 @@
+base: "legal/"
+pages:
+  terms:
+    slug: terminos
+    title: Términos y condiciones
+    sections:
+      - h: Quiénes somos
+        p: ["Zodely (zodely.com) es un sitio web de horóscopos gratuitos y servicios de astrología de pago. Lo gestiona {trade_name} (datos completos en el aviso legal). Contacto: {email}."]
+      - h: Contenido gratuito
+        p: ["Los horóscopos diarios, semanales y mensuales se generan automáticamente a partir de la posición real de los planetas y la Luna en cada fecha. No los firma ningún astrólogo.", "Todo el contenido astrológico y de tarot es solo entretenimiento. No sustituye el consejo psicológico, médico, legal ni financiero, y no debe usarse para tomar decisiones importantes."]
+      - h: Servicios de pago
+        p: ["Ofrecemos informes astrológicos personalizados (carta natal, previsión mensual, previsión anual y compatibilidad). Cada informe lo prepara una persona a mano a partir de los datos que nos facilitas y se envía en PDF a tu email en un plazo de 24 horas desde el pago.", "Los precios se muestran en la página de cada servicio e incluyen el IVA aplicable. El pago se procesa a través de Stripe; no almacenamos los datos de tu tarjeta.", "Eres responsable de que los datos de nacimiento y el email sean correctos. Si detectamos un error evidente, te escribiremos antes de empezar."]
+      - h: Desistimiento y reembolso
+        p: ["Puedes cancelar tu pedido y recibir el reembolso del 100 % durante la primera hora tras el pago, siempre que el trabajo aún no haya empezado.", "Al hacer el pedido solicitas expresamente que empecemos a preparar el informe de inmediato. Una vez entregado el informe, pierdes el derecho de desistimiento de 14 días previsto para los servicios digitales, conforme a la normativa europea de consumo. Si el informe no llega en el plazo indicado o contiene un error nuestro, lo corregiremos o te devolveremos el importe."]
+      - h: Enlaces y publicidad
+        p: ["Algunos enlaces llevan a otros sitios del mismo titular (por ejemplo, de tarot) y están marcados como publicidad. No somos responsables del contenido de sitios de terceros."]
+      - h: Ley aplicable
+        p: ["Estas condiciones se rigen por la legislación griega, sin perjuicio de los derechos que te reconoce la ley de tu país de residencia como consumidor. Para cualquier consulta, escríbenos a {email}."]
+  privacy:
+    slug: privacidad
+    title: Política de privacidad
+    sections:
+      - h: Responsable del tratamiento
+        p: ["{trade_name}. Los datos completos del titular figuran en el aviso legal. Email: {email}."]
+      - h: Qué datos tratamos y para qué
+        p: ["Visitas al sitio: no usamos analítica ni cookies de seguimiento. Nuestro proveedor de red (Cloudflare) y nuestro servidor registran datos técnicos como la dirección IP para la seguridad y el funcionamiento del sitio (interés legítimo).", "Pedidos de informes: nombre, fecha, hora y lugar de nacimiento (y los de una segunda persona en la compatibilidad), tu pregunta y tu email. Los usamos solo para preparar y enviar tu informe (ejecución del contrato).", "Pagos: los procesa Stripe. Recibimos la confirmación del pago, el importe y el email, nunca los datos completos de la tarjeta.", "Emails automáticos: confirmación del pedido y, 30 días después, un único email con un código de descuento para un nuevo pedido. Puedes darte de baja con un clic."]
+      - h: Cuánto tiempo los guardamos
+        p: ["Los datos de los pedidos se conservan durante el tiempo exigido por la legislación fiscal griega (en general, cinco años). Los informes en PDF se borran de nuestros sistemas 12 meses después del envío."]
+      - h: Proveedores
+        p: ["Stripe (pagos), Resend (envío de emails), Cloudflare (red y protección) y Fornex (alojamiento). Algunos pueden tratar datos fuera del Espacio Económico Europeo con las garantías previstas por el RGPD."]
+      - h: Tus derechos
+        p: ["Puedes pedir acceso, rectificación, supresión, limitación, portabilidad u oposición escribiendo a {email}. También tienes derecho a acudir a una autoridad de protección de datos."]
+  cookies:
+    slug: cookies
+    title: Política de cookies
+    sections:
+      - h: Qué usamos
+        p: ["Zodely no usa cookies de publicidad ni de analítica, por eso no te pedimos consentimiento.", "Guardamos en tu navegador (almacenamiento local) el signo que eliges, para mostrártelo primero la próxima vez. No sale de tu dispositivo y puedes borrarlo desde los ajustes del navegador.", "Cloudflare puede colocar una cookie técnica de seguridad para proteger el sitio frente a bots. Es necesaria y no sirve para seguirte."]
+      - h: Cambios
+        p: ["Si en el futuro añadimos analítica o publicidad, actualizaremos esta página y te pediremos el consentimiento antes de activar cualquier cookie no necesaria."]
+  refunds:
+    slug: reembolsos
+    title: Cancelaciones y reembolsos
+    sections:
+      - h: Primera hora
+        p: ["Puedes cancelar tu pedido y recibir el reembolso del 100 % durante la primera hora tras el pago, siempre que el trabajo aún no haya empezado. Escríbenos a {email} indicando tu código de pedido (ZD-…)."]
+      - h: Plazo de entrega
+        p: ["El informe se prepara a mano y llega a tu email en un plazo de 24 horas desde el pago. Si no lo recibes a tiempo, revisa la carpeta de spam y escríbenos: te lo reenviaremos o te devolveremos el importe."]
+      - h: Errores
+        p: ["Si el informe contiene un error por nuestra parte, lo corregiremos sin coste. El reembolso se hace al mismo medio de pago, normalmente en 5–10 días según tu banco."]
+  imprint:
+    slug: aviso-legal
+    title: Aviso legal
+    sections:
+      - h: Titular del sitio
+        p: ["{owner} · {form}", "Nombre comercial: {trade_name}", "Domicilio: {address}", "Número fiscal (ΑΦΜ): {afm}", "Registro mercantil griego (ΓΕΜΗ): {gemi}", "Teléfono: {phone}", "Email: {email}"]
+      - h: Alojamiento
+        p: ["{host}"]
+      - h: Contenido
+        p: ["Los textos se generan a partir de cálculos astronómicos y son solo entretenimiento. Los informes de pago los prepara una persona a mano."]

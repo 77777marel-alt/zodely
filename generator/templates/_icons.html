@@ -1,0 +1,5 @@
+{% macro theme_icon(key) %}{% set I = {
+ 'love': ('#D93B3F', 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'),
+ 'work': ('#2F6FAE', 'M4 8h16v11H4zM9 8V5h6v3'),
+ 'money': ('#2F8A42', 'M12 3v18M16 7c0-1.7-1.8-3-4-3s-4 1.3-4 3s1.8 3 4 3s4 1.3 4 3s-1.8 3-4 3s-4-1.3-4-3'),
+ 'wellbeing': ('#C25E00', 'M3 12h4l3-7l4 14l3-7h4')} %}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{ I[key][0] }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ I[key][1] }}"/></svg>{% endmacro %}

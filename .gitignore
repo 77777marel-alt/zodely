@@ -1,0 +1,15 @@
+dist/
+cache/
+__pycache__/
+server/config.php
+# не код: проверки, макеты, картинки-исходники, черновики
+на проверку/
+макеты/
+_to_delete/
+*.md
+!README.md
+!generator/**/*.md
+*.zip
+# реквизиты — только в секрете GitHub BUSINESS_YAML и у Максима в папке
+generator/legal/business.yaml
+FORCE-PUSH-once.cmd

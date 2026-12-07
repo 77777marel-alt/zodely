@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block main %}
+{% set sk = summary %}
+<section class="head">
+  <p class="date">{{ date_long }}</p>
+  <h1>{{ ui.home_h1 }}</h1>
+</section>
+<section class="sky-big" aria-label="{{ ui.sky_today }}">
+  <div class="sky-top">
+    <div>
+      <p class="eyebrow">{{ ui.sky_today }}</p>
+      <p class="pct">{{ sk.illum }}%</p>
+      <p class="phase">{{ sk.phase }}</p>
+    </div>
+    {% with size=88 %}{% include "_moon.html" %}{% endwith %}
+  </div>
+  <div class="tiles">
+    <div class="tile"><p class="k">{{ ui.moon }}</p><p class="v">{{ sk.moon_in }}</p>{% for t, s in sk.ingress %}<p class="k">{{ t }} → {{ s }}</p>{% endfor %}</div>
+    <div class="tile"><p class="k">{{ ui.retrograde }}</p><p class="v">{{ sk.retro | join(', ') if sk.retro else ui.none }}</p></div>
+    <div class="tile"><p class="k">{{ ui.sun }}</p><p class="v">{{ sk.sun_sign }}</p></div>
+    <div class="tile"><p class="k">{{ sk.next_label }}</p><p class="v">{{ sk.next_value }}</p></div>
+  </div>
+  <a class="more" href="{{ moon_url }}">{{ ui.moon_link }} →</a>
+</section>
+<section class="pick">
+  <h2>{{ ui.choose_sign }}</h2>
+  <p class="note">{{ ui.remember }}</p>
+  <div class="grid" data-sign-grid>
+  {% for s in signs_nav %}
+    <a class="sign" href="{{ s.today }}" data-sign="{{ s.key }}">
+      <span class="ico" style="background:{{ s.tint }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{ s.color }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.icon }}"/></svg></span>
+      <span class="n">{{ s.name }}</span><span class="d">{{ s.dates }}</span>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+{% with cta=cta_general %}{% include "_services_cta.html" %}{% endwith %}
+{% include "_tarot.html" %}
+<p class="how">{{ ui.how_made.format(city=ui.city) }}</p>
+{% endblock %}

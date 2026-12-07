@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block main %}
+{% set col, tint = meta[sign][0], meta[sign][1] %}
+<nav class="tabs" aria-label="{{ sign_name }}">
+{% for label, href, cur in tabs %}<a href="{{ href }}"{% if cur %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+{% if img %}<picture class="hero"><source type="image/webp" srcset="{{ img.w600 }} 600w, {{ img.w1200 }} 1200w" sizes="(max-width: 700px) 100vw, 680px"><img src="{{ img.w1200 }}" width="1200" height="675" alt="{{ sign_name }}" fetchpriority="high" decoding="async"></picture>{% endif %}
+<div data-sign-page="{{ sign }}">
+{% for b in blocks %}
+{% set sk = b.sky %}
+<article class="day" data-day="{{ b.date }}"{% if not b.default %} hidden{% endif %}>
+  <p class="sign-label" style="color:{{ col }}"><span class="chip" style="background:{{ tint }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ col }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ meta[sign][2] }}"/></svg></span>{{ sign_name }} · {{ sign_dates }}</p>
+  <h1>{{ b.h1 }}</h1>
+  <section class="sky-row" aria-label="{{ ui.sky_today }}">
+    <div>{% with size=36 %}{% include "_moon.html" %}{% endwith %}<span class="k">{{ sk.phase }}</span><span class="v">{{ sk.illum }}%</span></div>
+    <div><span class="k">{{ ui.moon }}</span><span class="v">{{ sk.moon_sign }}</span>{% for t, s in sk.ingress %}<span class="h">{{ t }} → {{ s }}</span>{% endfor %}</div>
+    <div><span class="k">{{ ui.retrograde }}</span><span class="v sm">{{ sk.retro | join(', ') if sk.retro else ui.none }}</span></div>
+  </section>
+  <p class="intro">{{ b.p.intro }}</p>
+  <div class="themes">
+    <section class="theme"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D93B3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>{{ ui.love }}</h2><p>{{ b.p.love }}</p></section>
+    <section class="theme"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6FAE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3"/></svg>{{ ui.work }}</h2><p>{{ b.p.work }}</p></section>
+    <section class="theme"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F8A42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M16 7c0-1.7-1.8-3-4-3s-4 1.3-4 3s1.8 3 4 3s4 1.3 4 3s-1.8 3-4 3s-4-1.3-4-3"/></svg>{{ ui.money }}</h2><p>{{ b.p.money }}</p></section>
+    <section class="theme"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C25E00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7l4 14l3-7h4"/></svg>{{ ui.wellbeing }}</h2><p>{{ b.p.wellbeing }}</p></section>
+  </div>
+  <section class="key"><h2>{{ ui.key_moment }}{% if b.facts.key %} · {{ b.facts.key.time }}{% endif %}</h2><p>{{ b.p.key_moment }}</p></section>
+  <p class="advice">{{ ui.advice }}: {{ b.p.advice[:1] | lower }}{{ b.p.advice[1:] }}</p>
+</article>
+{% endfor %}
+</div>
+{% if daynav %}
+<nav class="daynav" aria-label="{{ sign_name }}">
+  {% if daynav.prev %}<a href="{{ daynav.prev }}" rel="prev">← {{ daynav.prev_label }}</a>{% else %}<span></span>{% endif %}
+  <a href="{{ moon_url }}">{{ ui.moon_link }}</a>
+  {% if daynav.next %}<a href="{{ daynav.next }}" rel="next">{{ daynav.next_label }} →</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}
+<section class="table">
+  <h2>{{ ui.h_sky_table }}</h2>
+  <table>
+    <thead><tr><th>{{ ui.planet }}</th><th>{{ ui.sign }}</th><th class="r">{{ ui.house_for.format(sign=sign_name, sign_acc=L.signs[sign].get('acc', sign_name)) }}</th></tr></thead>
+    <tbody>
+    {% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.sign }} {{ r.deg }}°{% if r.retro %} R{% endif %}</td><td class="r">{{ r.house }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="how">{{ ui.how_made.format(city=ui.city) }}</p>
+</section>
+{% with cta=cta_general %}{% include "_services_cta.html" %}{% endwith %}
+{% include "_tarot.html" %}
+<nav class="all" aria-label="{{ ui.all_signs }}">
+  <h2>{{ ui.all_signs }}</h2>
+  <div>{% for s in signs_nav %}<a href="{{ s.today }}"{% if s.key == sign %} aria-current="page"{% endif %}>{{ s.name }}</a>{% endfor %}</div>
+</nav>
+{% endblock %}

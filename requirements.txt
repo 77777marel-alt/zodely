@@ -1,0 +1,7 @@
+# сборка сайта
+astronomy-engine==2.1.19
+Jinja2>=3.1
+PyYAML>=6.0
+# только для проверки расчётов против NASA JPL DE421 (в сайт не входит)
+skyfield>=1.49
+skyfield-data>=6.0

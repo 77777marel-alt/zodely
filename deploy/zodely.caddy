@@ -1,0 +1,30 @@
+# zodely.com — статичный сайт + PHP для заказов. Кладётся в /etc/caddy/sites/zodely.caddy
+zodely.com, www.zodely.com {
+	@www host www.zodely.com
+	redir @www https://zodely.com{uri} 308
+
+	encode zstd gzip
+	root * /srv/zodely/current
+
+	# 301 для страниц с датой старше 14 дней (генератор пишет каждую ночь)
+	import /srv/zodely/current/redirects.caddy
+
+	handle /api/* {
+		root * /srv/zodely/app/server
+		php_fastcgi unix//run/php/zodely.sock
+	}
+
+	handle {
+		@static path /static/*
+		header @static Cache-Control "public, max-age=31536000, immutable"
+		@pages not path /static/*
+		header @pages Cache-Control "public, max-age=600"
+		file_server
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}

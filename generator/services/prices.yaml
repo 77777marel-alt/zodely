@@ -1,0 +1,12 @@
+# Цены платных отчётов (EUR, с налогом). Решение Максима 07.12.2026.
+# Если поменять здесь — поменяются страницы, кнопки и разметка Schema.org при следующей сборке.
+# Ссылки Stripe Payment Links задаются отдельно, в config.php на сервере.
+deadline_hours: 24
+order: [natal, synastry, month, year]
+products:
+  natal:    {price: 19}
+  synastry: {price: 39}
+  month:    {price: 19}
+  year:     {price: 39}
+# Страницы, которые не отдаём в поиск: по ТЗ натальную карту в поиске держит SELÉNE.
+noindex: [natal]

@@ -1,0 +1,60 @@
+base: "legal/"
+pages:
+  terms:
+    slug: conditions
+    title: Conditions générales
+    sections:
+      - h: Qui sommes-nous
+        p: ["Zodely (zodely.com) est un site d'horoscopes gratuits et de services d'astrologie payants. Il est édité par {trade_name} (coordonnées complètes dans les mentions légales). Contact : {email}."]
+      - h: Contenu gratuit
+        p: ["Les horoscopes du jour, de la semaine et du mois sont générés automatiquement à partir de la position réelle des planètes et de la Lune à chaque date. Ils ne sont signés par aucun astrologue.", "Tout le contenu astrologique et de tarot est proposé à titre de divertissement uniquement. Il ne remplace pas un avis psychologique, médical, juridique ou financier et ne doit pas servir à prendre des décisions importantes."]
+      - h: Services payants
+        p: ["Nous proposons des rapports astrologiques personnalisés (thème natal, prévisions du mois, prévisions de l'année et compatibilité). Chaque rapport est rédigé à la main à partir des données que vous nous fournissez et envoyé en PDF à votre adresse e-mail sous 24 heures après le paiement.", "Les prix sont indiqués sur la page de chaque service, TVA applicable comprise. Le paiement est traité par Stripe ; nous ne conservons pas les données de votre carte.", "Vous êtes responsable de l'exactitude de vos données de naissance et de votre adresse e-mail. En cas d'erreur évidente, nous vous écrirons avant de commencer."]
+      - h: Rétractation et remboursement
+        p: ["Vous pouvez annuler votre commande et être remboursé à 100 % dans l'heure qui suit le paiement, si le travail n'a pas encore commencé.", "En passant commande, vous demandez expressément que la préparation du rapport commence immédiatement. Une fois le rapport livré, vous perdez le droit de rétractation de 14 jours prévu pour les services numériques par le droit européen de la consommation. Si le rapport n'arrive pas dans le délai annoncé ou contient une erreur de notre part, nous le corrigerons ou vous rembourserons."]
+      - h: Liens et publicité
+        p: ["Certains liens mènent vers d'autres sites du même éditeur (par exemple de tarot) et sont signalés comme publicité. Nous ne sommes pas responsables du contenu des sites tiers."]
+      - h: Droit applicable
+        p: ["Les présentes conditions sont régies par le droit grec, sans préjudice des droits que vous accorde, en tant que consommateur, la loi de votre pays de résidence. Pour toute question, écrivez-nous à {email}."]
+  privacy:
+    slug: confidentialite
+    title: Politique de confidentialité
+    sections:
+      - h: Responsable du traitement
+        p: ["{trade_name}. Les coordonnées complètes de l'éditeur figurent dans les mentions légales. E-mail : {email}."]
+      - h: Données traitées et finalités
+        p: ["Visite du site : nous n'utilisons ni outil d'analyse ni cookies de suivi. Notre fournisseur réseau (Cloudflare) et notre serveur enregistrent des données techniques comme l'adresse IP pour la sécurité et le bon fonctionnement du site (intérêt légitime).", "Commandes de rapports : nom, date, heure et lieu de naissance (et ceux d'une seconde personne pour la compatibilité), votre question et votre e-mail. Ils servent uniquement à préparer et envoyer votre rapport (exécution du contrat).", "Paiements : ils sont traités par Stripe. Nous recevons la confirmation du paiement, le montant et l'e-mail, jamais les données complètes de la carte.", "E-mails automatiques : confirmation de commande et, 30 jours plus tard, un seul e-mail avec un code de réduction pour une nouvelle commande. Désinscription en un clic."]
+      - h: Durée de conservation
+        p: ["Les données de commande sont conservées pendant la durée exigée par la législation fiscale grecque (en général cinq ans). Les rapports PDF sont supprimés de nos systèmes 12 mois après l'envoi."]
+      - h: Prestataires
+        p: ["Stripe (paiements), Resend (envoi d'e-mails), Cloudflare (réseau et protection) et Fornex (hébergement). Certains peuvent traiter des données hors de l'Espace économique européen avec les garanties prévues par le RGPD."]
+      - h: Vos droits
+        p: ["Vous pouvez demander l'accès, la rectification, l'effacement, la limitation, la portabilité ou vous opposer au traitement en écrivant à {email}. Vous avez également le droit de saisir une autorité de protection des données."]
+  cookies:
+    slug: cookies
+    title: Politique de cookies
+    sections:
+      - h: Ce que nous utilisons
+        p: ["Zodely n'utilise pas de cookies publicitaires ni de mesure d'audience ; c'est pourquoi nous ne vous demandons pas de consentement.", "Nous enregistrons dans votre navigateur (stockage local) le signe que vous choisissez, pour l'afficher en premier la prochaine fois. Il ne quitte pas votre appareil et vous pouvez l'effacer dans les réglages du navigateur.", "Cloudflare peut déposer un cookie technique de sécurité pour protéger le site contre les robots. Il est nécessaire et ne sert pas à vous suivre."]
+      - h: Évolutions
+        p: ["Si nous ajoutons un jour de la mesure d'audience ou de la publicité, nous mettrons cette page à jour et demanderons votre consentement avant d'activer tout cookie non nécessaire."]
+  refunds:
+    slug: remboursement
+    title: Annulation et remboursement
+    sections:
+      - h: Première heure
+        p: ["Vous pouvez annuler votre commande et être remboursé à 100 % dans l'heure qui suit le paiement, si le travail n'a pas encore commencé. Écrivez-nous à {email} en indiquant votre numéro de commande (ZD-…)."]
+      - h: Délai de livraison
+        p: ["Le rapport est rédigé à la main et arrive par e-mail sous 24 heures après le paiement. Si vous ne le recevez pas à temps, vérifiez vos courriers indésirables puis écrivez-nous : nous vous le renverrons ou vous rembourserons."]
+      - h: Erreurs
+        p: ["Si le rapport contient une erreur de notre part, nous la corrigeons gratuitement. Le remboursement est effectué sur le même moyen de paiement, généralement sous 5 à 10 jours selon votre banque."]
+  imprint:
+    slug: mentions-legales
+    title: Mentions légales
+    sections:
+      - h: Éditeur du site
+        p: ["{owner} · {form}", "Nom commercial : {trade_name}", "Adresse : {address}", "Numéro fiscal (ΑΦΜ) : {afm}", "Registre du commerce grec (ΓΕΜΗ) : {gemi}", "Téléphone : {phone}", "E-mail : {email}"]
+      - h: Hébergement
+        p: ["{host}. Le site est protégé par Cloudflare."]
+      - h: Contenu
+        p: ["Les textes sont générés à partir de calculs astronomiques et proposés à titre de divertissement. Les rapports payants sont rédigés à la main."]

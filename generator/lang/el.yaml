@@ -1,0 +1,171 @@
+# Греческий: названия, адреса (латинская транслитерация), подписи интерфейса.
+code: el
+locale: el-GR
+tz: Europe/Athens
+prev_day_for_visitors: false
+name: Ελληνικά
+
+signs:
+  aries:       {name: Κριός,      slug: krios,     in: στον Κριό,       acc: τον Κριό,       dates: "21 Μαρ – 19 Απρ"}
+  taurus:      {name: Ταύρος,     slug: tavros,    in: στον Ταύρο,      acc: τον Ταύρο,      dates: "20 Απρ – 20 Μαΐ"}
+  gemini:      {name: Δίδυμοι,    slug: didymoi,   in: στους Διδύμους,  acc: τους Διδύμους,  dates: "21 Μαΐ – 20 Ιουν"}
+  cancer:      {name: Καρκίνος,   slug: karkinos,  in: στον Καρκίνο,    acc: τον Καρκίνο,    dates: "21 Ιουν – 22 Ιουλ"}
+  leo:         {name: Λέων,       slug: leon,      in: στον Λέοντα,     acc: τον Λέοντα,     dates: "23 Ιουλ – 22 Αυγ"}
+  virgo:       {name: Παρθένος,   slug: parthenos, in: στην Παρθένο,    acc: την Παρθένο,    dates: "23 Αυγ – 22 Σεπ"}
+  libra:       {name: Ζυγός,      slug: zygos,     in: στον Ζυγό,       acc: τον Ζυγό,       dates: "23 Σεπ – 22 Οκτ"}
+  scorpio:     {name: Σκορπιός,   slug: skorpios,  in: στον Σκορπιό,    acc: τον Σκορπιό,    dates: "23 Οκτ – 21 Νοε"}
+  sagittarius: {name: Τοξότης,    slug: toxotis,   in: στον Τοξότη,     acc: τον Τοξότη,     dates: "22 Νοε – 21 Δεκ"}
+  capricorn:   {name: Αιγόκερως,  slug: aigokeros, in: στον Αιγόκερω,   acc: τον Αιγόκερω,   dates: "22 Δεκ – 19 Ιαν"}
+  aquarius:    {name: Υδροχόος,   slug: ydrochoos, in: στον Υδροχόο,    acc: τον Υδροχόο,    dates: "20 Ιαν – 18 Φεβ"}
+  pisces:      {name: Ιχθύες,     slug: ichthyes,  in: στους Ιχθύες,    acc: τους Ιχθύες,    dates: "19 Φεβ – 20 Μαρ"}
+
+bodies:
+  sun: Ήλιος
+  moon: Σελήνη
+  mercury: Ερμής
+  venus: Αφροδίτη
+  mars: Άρης
+  jupiter: Δίας
+  saturn: Κρόνος
+  uranus: Ουρανός
+  neptune: Ποσειδώνας
+  pluto: Πλούτωνας
+
+bodies_nom:   # с артиклем, именительный
+  sun: ο Ήλιος
+  moon: η Σελήνη
+  mercury: ο Ερμής
+  venus: η Αφροδίτη
+  mars: ο Άρης
+  jupiter: ο Δίας
+  saturn: ο Κρόνος
+  uranus: ο Ουρανός
+  neptune: ο Ποσειδώνας
+  pluto: ο Πλούτωνας
+
+bodies_acc:   # с артиклем, винительный (после «με»)
+  sun: τον Ήλιο
+  moon: τη Σελήνη
+  mercury: τον Ερμή
+  venus: την Αφροδίτη
+  mars: τον Άρη
+  jupiter: τον Δία
+  saturn: τον Κρόνο
+  uranus: τον Ουρανό
+  neptune: τον Ποσειδώνα
+  pluto: τον Πλούτωνα
+
+phases:
+  new: Νέα Σελήνη
+  waxing_crescent: Αύξουσα Σελήνη
+  first_quarter: Πρώτο τέταρτο
+  waxing_gibbous: Αύξουσα αμφίκυρτη
+  full: Πανσέληνος
+  waning_gibbous: Φθίνουσα αμφίκυρτη
+  last_quarter: Τελευταίο τέταρτο
+  waning_crescent: Φθίνουσα Σελήνη
+
+months: [Ιανουάριος, Φεβρουάριος, Μάρτιος, Απρίλιος, Μάιος, Ιούνιος, Ιούλιος, Αύγουστος, Σεπτέμβριος, Οκτώβριος, Νοέμβριος, Δεκέμβριος]
+months_gen: [Ιανουαρίου, Φεβρουαρίου, Μαρτίου, Απριλίου, Μαΐου, Ιουνίου, Ιουλίου, Αυγούστου, Σεπτεμβρίου, Οκτωβρίου, Νοεμβρίου, Δεκεμβρίου]
+months_slug: [ianouarios, fevrouarios, martios, aprilios, maios, iounios, ioulios, avgoustos, septemvrios, oktovrios, noemvrios, dekemvrios]
+months_short: [Ιαν, Φεβ, Μαρ, Απρ, Μαΐ, Ιουν, Ιουλ, Αυγ, Σεπ, Οκτ, Νοε, Δεκ]
+date_event: "{day} {month_gen}"
+months_gen_slug: [ianouariou, fevrouariou, martiou, apriliou, maiou, iouniou, iouliou, avgoustou, septemvriou, oktovriou, noemvriou, dekemvriou]
+weekdays: [Δευτέρα, Τρίτη, Τετάρτη, Πέμπτη, Παρασκευή, Σάββατο, Κυριακή]
+weekdays_art: [τη Δευτέρα, την Τρίτη, την Τετάρτη, την Πέμπτη, την Παρασκευή, το Σάββατο, την Κυριακή]
+
+paths:
+  sign_date: "zodia/{sign}/{date}/"
+  sign_week: "zodia/{sign}/evdomada/"
+  sign_month: "zodia/{sign}/{month}/"
+  sign_today: "zodia/{sign}/simera/"
+  sign_tomorrow: "zodia/{sign}/avrio/"
+  sign_hub: "zodia/{sign}/"
+  moon_today: "selini/simera/"
+
+ui:
+  title_date: "Ζώδια {date}: {sign}"
+  meta_date: "Η πρόβλεψη για {sign_acc} στις {date}: έρωτας, δουλειά, οικονομικά και ευεξία με βάση τη Σελήνη {moon_in} και τον πραγματικό ουρανό της ημέρας."
+  title_moon: "Η Σελήνη σήμερα, {date}: φάση, ζώδιο και όψεις"
+  meta_moon: "Η φάση της Σελήνης, το ζώδιο και οι όψεις της σήμερα, {date}, με βάση τον πραγματικό ουρανό. Επόμενη Νέα Σελήνη και Πανσέληνος."
+  h_moon: Η Σελήνη σήμερα
+  prev_day: Προηγούμενη μέρα
+  next_day: Επόμενη μέρα
+  moon_link: Η Σελήνη σήμερα
+  title_week: "Εβδομαδιαίες προβλέψεις {sign}, {d1} – {d2}"
+  title_month: "Ζώδια {month_gen} {year}: {sign}"
+  meta_week: "Η εβδομαδιαία πρόβλεψη για {sign_acc}, {d1} – {d2}: η Σελήνη μέρα με τη μέρα, έρωτας, δουλειά, οικονομικά και οι σημαντικές ημερομηνίες."
+  meta_month: "Οι προβλέψεις {month_gen} {year} για {sign_acc}: Νέα Σελήνη και Πανσέληνος, διελεύσεις, έρωτας, δουλειά, οικονομικά."
+  moon_week: Η Σελήνη αυτή την εβδομάδα
+  key_dates: Σημαντικές ημερομηνίες
+  best_days: Οι καλύτερες μέρες
+  sky_period: Ο ουρανός της περιόδου
+  month_tab: Μήνας
+  weekdays_short: [Δευ, Τρί, Τετ, Πέμ, Παρ, Σάβ, Κυρ]
+  refund_label: Ακύρωση και επιστροφή
+  refund: 100 % επιστροφή μέσα σε 1 ώρα από την πληρωμή, αν η εργασία δεν έχει ξεκινήσει.
+  term_label: Χρόνος
+  term: η ανάλυση γίνεται με το χέρι και φτάνει στο email σου μέσα σε 24 ώρες.
+  disclaimer_label: Σημείωση
+  ad: Διαφήμιση
+  sun: Ήλιος
+  site_tagline: Ζώδια για σήμερα, με βάση τον πραγματικό ουρανό
+  today: Σήμερα
+  tomorrow: Αύριο
+  week: Εβδομάδα
+  month: Μήνας
+  sky_today: Ο ουρανός σήμερα
+  moon: Σελήνη
+  phase: Φάση
+  illumination: Φωτισμός
+  retrograde: Ανάδρομοι
+  none: κανένας
+  until: έως τις
+  moon_changes: "στις {time} μπαίνει {sign_in}"
+  love: Έρωτας
+  work: Δουλειά
+  money: Οικονομικά
+  wellbeing: Ευεξία
+  key_moment: Η κρίσιμη στιγμή
+  advice: Η συμβουλή της ημέρας
+  choose_sign: Διάλεξε το ζώδιό σου
+  your_sign: Το ζώδιό σου
+  how_made: >-
+    Το κείμενο υπολογίζεται από την πραγματική θέση των πλανητών και της Σελήνης
+    για αυτή την ημερομηνία (ώρα {city}). Χωρίς υπογραφές φανταστικών αστρολόγων.
+  city: Αθήνας
+  title_today: "Ζώδια σήμερα: {sign}, {date}"
+  title_tomorrow: "Ζώδια αύριο: {sign}, {date}"
+  meta_today: "Η πρόβλεψη για {sign_acc} σήμερα, {date}: έρωτας, δουλειά, οικονομικά και ευεξία με βάση τη Σελήνη {moon_in} και τον πραγματικό ουρανό της ημέρας."
+  h_sky_table: Οι θέσεις των πλανητών σήμερα
+  planet: Πλανήτης
+  sign: Ζώδιο
+  house_for: "Οίκος για {sign_acc}"
+  tarot_card: Η κάρτα Ταρώ της ημέρας
+  tarot_cta: "Έχεις μια ερώτηση; Χειροποίητη ανάγνωση Ταρώ, −10 % με τον κωδικό {code}"
+  tarot_btn: Κάνε την ερώτησή σου
+  services: Αστρολογικές υπηρεσίες
+  disclaimer: >-
+    Τα ωροσκόπια, οι αστρολογικές αναλύσεις και το Ταρώ προσφέρονται μόνο για ψυχαγωγία.
+    Δεν αντικαθιστούν ψυχολογική, ιατρική, νομική ή οικονομική συμβουλή.
+  made_by: Ο ιστότοπος δημιουργήθηκε από
+  all_signs: Όλα τα ζώδια
+  read_more: Διάβασε περισσότερα
+  date_long: "{weekday} {day} {month_gen} {year}"
+  date_short: "{day} {month_gen} {year}"
+  home_title: "Ζώδια σήμερα για όλα τα ζώδια | Zodely"
+  home_h1: Τα ζώδια σήμερα
+  home_intro: >-
+    Κάθε μέρα υπολογίζουμε πού βρίσκονται η Σελήνη και οι πλανήτες και γράφουμε
+    την πρόβλεψη για τα 12 ζώδια με βάση αυτόν τον ουρανό. Διάλεξε το ζώδιό σου.
+  remember: Θα θυμόμαστε το ζώδιό σου σε αυτή τη συσκευή.
+  moon_until_long: "Η Σελήνη μένει {moon_in} έως {weekday_art} {date} στις {time}."
+  next_new: Επόμενη Νέα Σελήνη
+  next_full: Επόμενη Πανσέληνος
+
+tarot_site:
+  name: SELÉNE
+  url: https://seleneastrotaro.com/el/
+  code: SELENE10
+
+maxweb_url: https://maxwebcreative.com/

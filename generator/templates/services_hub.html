@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="head">
+  <h1>{{ H.h1 }}</h1>
+  <p class="intro">{{ intro }}</p>
+</section>
+<section class="svc-grid">
+  {% for s in cards %}{% include "_svc_card.html" %}{% endfor %}
+</section>
+<section class="key"><h2>{{ Lb.how }}</h2>{% for s in steps %}<p><strong>{{ loop.index }}.</strong> {{ s }}</p>{% endfor %}</section>
+{% include "_tarot.html" %}
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "_icons.html" import theme_icon %}
+{% block main %}
+{% set col, tint = meta[sign][0], meta[sign][1] %}
+<nav class="tabs" aria-label="{{ sign_name }}">
+{% for label, href, cur in tabs %}<a href="{{ href }}"{% if cur %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+{% if img %}<picture class="hero"><source type="image/webp" srcset="{{ img.w600 }} 600w, {{ img.w1200 }} 1200w" sizes="(max-width: 700px) 100vw, 680px"><img src="{{ img.w1200 }}" width="1200" height="675" alt="{{ sign_name }}" fetchpriority="high" decoding="async"></picture>{% endif %}
+<article class="day period" data-sign-page="{{ sign }}">
+  <p class="sign-label" style="color:{{ col }}"><span class="chip" style="background:{{ tint }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ col }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ meta[sign][2] }}"/></svg></span>{{ sign_name }} · {{ sign_dates }}</p>
+  <h1>{{ title }}</h1>
+  <p class="intro">{{ T.intro }}</p>
+  {% if T.moon %}
+  <section class="list-card dark" aria-label="{{ ui.moon_week }}">
+    <h2>{{ ui.moon_week }}</h2>
+    <ul>{% for x in T.moon %}<li>{{ x }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if T.weeks %}
+  <section class="list-card dark" aria-label="{{ weeks_title }}">
+    <h2>{{ weeks_title }}</h2>
+    <ul>{% for x in T.weeks %}<li>{{ x }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  <div class="themes">
+  {% for key in ['love', 'work', 'money', 'wellbeing'] %}
+    {% set tp = T.theme_parts[key] %}
+    <section class="theme"><h2>{{ theme_icon(key) }}{{ ui[key] }}</h2><p>{{ tp.lead }}</p>
+    {% if tp['items'] %}<ul class="ev">{% for x in tp['items'] %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}</section>
+  {% endfor %}
+  </div>
+  {% if T.best %}
+  <section class="key"><h2>{{ ui.best_days }}</h2>{% for x in T.best %}<p>{{ x }}</p>{% endfor %}</section>
+  {% endif %}
+  {% if T.key_dates %}
+  <section class="table dates">
+    <h2>{{ ui.key_dates }}</h2>
+    <table><tbody>{% for d, t in T.key_dates %}<tr><td class="d">{{ d }}</td><td>{{ t }}</td></tr>
+    {% endfor %}</tbody></table>
+  </section>
+  {% endif %}
+  {% if T.retro %}<p class="how retro">{{ T.retro }}</p>{% endif %}
+  <p class="advice">{{ T.advice }}</p>
+  <p class="how">{{ ui.how_made.format(city=ui.city) }}</p>
+</article>
+{% include "_services_cta.html" %}
+{% include "_tarot.html" %}
+<nav class="all" aria-label="{{ ui.all_signs }}">
+  <h2>{{ ui.all_signs }}</h2>
+  <div>{% for s in same_kind %}<a href="{{ s.url }}"{% if s.key == sign %} aria-current="page"{% endif %}>{{ s.name }}</a>{% endfor %}</div>
+</nav>
+{% endblock %}

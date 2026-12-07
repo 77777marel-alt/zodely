@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="day legal">
+  <h1>{{ page.title }}</h1>
+  {% for sec in page.sections %}
+  <section><h2>{{ sec.h }}</h2>{% for p in sec.p %}<p>{{ p }}</p>{% endfor %}</section>
+  {% endfor %}
+  <p class="how">{{ updated }}</p>
+</article>
+{% endblock %}

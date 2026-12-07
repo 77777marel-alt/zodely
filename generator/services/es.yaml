@@ -1,0 +1,171 @@
+# Платные услуги — испанский. {price} и {hours} подставляет сборка.
+hub:
+  slug: servicios/
+  title: "Informes astrológicos personalizados | Zodely"
+  meta: "Carta natal, compatibilidad, previsión mensual y anual: informes en PDF preparados a mano a partir de tus datos de nacimiento, en tu email en {hours} horas."
+  h1: Informes astrológicos personalizados
+  intro: >-
+    El horóscopo diario habla de tu signo solar. Un informe personal parte de tu fecha, hora y lugar
+    de nacimiento: la posición exacta de cada planeta en tu carta. Lo prepara una persona a mano y
+    te llega en PDF por email en {hours} horas.
+  cta_home: "Informes personalizados"
+  cta_text: "¿Quieres ir más allá de tu signo? Informes en PDF preparados a mano con tus datos de nacimiento."
+  cta_btn: Ver informes
+  cta_month: "Este texto es el mismo para todo el signo. La previsión mensual personal se calcula con tu carta natal: {price} €, en tu email en {hours} horas."
+  cta_month_btn: Previsión mensual personal
+
+labels:
+  from: desde
+  includes: Qué recibes
+  needs: Qué datos necesitamos
+  how: Cómo funciona
+  faq: Preguntas frecuentes
+  order: Haz tu pedido
+  price_note: "IVA incluido · pago seguro con Stripe"
+  more: Ver informe
+  other: Otros informes
+  steps:
+    - "Rellenas el formulario con los datos de nacimiento y pagas con tarjeta a través de Stripe."
+    - "Una persona calcula tu carta y escribe el informe a mano. No es un texto automático."
+    - "Recibes el PDF en tu email en {hours} horas como máximo. Revisa también la carpeta de spam."
+
+form:
+  you: Tus datos de nacimiento
+  partner: Datos de la otra persona
+  name: Nombre
+  birth_date: Fecha de nacimiento
+  birth_time: Hora de nacimiento
+  time_unknown: No sé la hora exacta
+  time_hint: "Mira tu partida de nacimiento. Sin la hora no podemos calcular las casas ni el ascendente; el resto del informe sí."
+  birth_place: Lugar de nacimiento
+  place_hint: "Ciudad y país, por ejemplo: Valencia, España"
+  month: Mes de la previsión
+  question: "Tu pregunta o tema principal (opcional)"
+  question_hint: "Por ejemplo: trabajo, pareja, mudanza. Lo tendremos en cuenta en el informe."
+  email: Email
+  email_hint: Aquí te enviaremos el PDF.
+  consent: >-
+    Acepto las <a href="{terms}">condiciones</a> y pido que empecemos a preparar el informe de
+    inmediato. Sé que, una vez entregado, pierdo el derecho de desistimiento de 14 días.
+  submit: "Pagar {price} €"
+  secure: "Te llevaremos a la página de pago de Stripe. No guardamos los datos de tu tarjeta."
+  privacy: "Usamos tus datos solo para preparar el informe. <a href=\"{privacy}\">Privacidad</a>."
+  this_month: este mes
+  next_month: el mes que viene
+
+thanks:
+  slug: gracias/
+  title: "Gracias por tu pedido | Zodely"
+  h1: ¡Gracias! Hemos recibido tu pedido
+  p:
+    - "En unos minutos te llegará un email de confirmación con tu código de pedido (ZD-…)."
+    - "El informe se prepara a mano y llegará a tu email en {hours} horas como máximo. Si no lo ves, revisa la carpeta de spam."
+    - "¿Algún dato estaba mal? Escríbenos cuanto antes a info@zodely.com indicando tu código de pedido."
+  back: Volver al horóscopo de hoy
+
+products:
+  natal:
+    slug: carta-natal/
+    name: Carta natal
+    short: "Tu carácter, tus talentos y tus temas de vida según el cielo del día en que naciste."
+    title: "Carta natal personalizada en PDF, preparada a mano | Zodely"
+    meta: "Carta natal personalizada: planetas, casas y aspectos de tu nacimiento explicados en un PDF preparado a mano. {price} €, en tu email en {hours} horas."
+    h1: Carta natal personalizada
+    lead: >-
+      Tu carta natal es el mapa del cielo en el momento exacto de tu nacimiento. Calculamos dónde
+      estaban el Sol, la Luna y los planetas y explicamos qué dice cada uno de ti, en un lenguaje claro
+      y sin fórmulas vacías.
+    includes:
+      - "El dibujo de tu carta natal con las posiciones de los planetas."
+      - "El Sol, la Luna y el ascendente: tu esencia, tus emociones y cómo te ven los demás."
+      - "Cada planeta en su signo y en su casa: amor, trabajo, dinero, comunicación."
+      - "Los aspectos principales entre planetas: tus puntos fuertes y tus tensiones."
+      - "Una respuesta a tu pregunta, si la escribes en el formulario."
+    needs:
+      - "Fecha, hora y lugar de nacimiento. La hora es importante para las casas y el ascendente."
+      - "El email donde quieres recibir el PDF."
+    faq:
+      - q: ¿Qué pasa si no sé mi hora de nacimiento?
+        a: "Marca «No sé la hora exacta». Prepararemos la carta para el mediodía y te diremos qué partes dependen de la hora. Las casas y el ascendente no se pueden calcular sin ella."
+      - q: ¿El informe es automático?
+        a: "No. El programa solo dibuja la carta. El texto lo escribe una persona para tu carta concreta."
+      - q: ¿En qué idioma llega?
+        a: "En español, en PDF, al email que indiques."
+
+  synastry:
+    slug: compatibilidad/
+    name: Compatibilidad de pareja
+    short: "Dos cartas natales comparadas: atracción, comunicación, puntos de roce."
+    title: "Compatibilidad de pareja por carta natal (sinastría) en PDF | Zodely"
+    meta: "Informe de compatibilidad de pareja: comparamos dos cartas natales a mano. Amor, comunicación y conflictos en un PDF. {price} €, en {hours} horas."
+    h1: Compatibilidad de pareja (sinastría)
+    lead: >-
+      La sinastría compara dos cartas natales planeta por planeta. Muestra qué os atrae, dónde os
+      entendéis sin palabras y qué temas pueden crear roces, para que podáis hablar de ellos a tiempo.
+    includes:
+      - "Las dos cartas natales comparadas en un dibujo."
+      - "Venus y Marte: atracción, deseo y forma de querer de cada uno."
+      - "La Luna y Mercurio: emociones, convivencia y comunicación."
+      - "Los aspectos de tensión entre las cartas y cómo manejarlos."
+      - "Una respuesta a vuestra pregunta, si la escribes."
+    needs:
+      - "Fecha, hora y lugar de nacimiento de las dos personas."
+      - "El email donde quieres recibir el PDF."
+    faq:
+      - q: ¿Sirve también para amistades o familia?
+        a: "Sí. Indícalo en la pregunta y centraremos el informe en ese tipo de relación."
+      - q: ¿La otra persona tiene que saberlo?
+        a: "Solo necesitamos sus datos de nacimiento. Te recomendamos usarlos con su permiso."
+      - q: ¿El informe dice si la relación va a funcionar?
+        a: "No hacemos promesas ni predicciones de ese tipo. El informe describe tendencias para entenderos mejor."
+
+  month:
+    slug: prevision-mensual/
+    name: Previsión mensual personal
+    short: "Los tránsitos del mes sobre tu carta natal, con las fechas clave."
+    title: "Previsión mensual personal según tu carta natal | Zodely"
+    meta: "Previsión mensual personal: los tránsitos del mes sobre tu carta natal, con fechas clave para el amor, el trabajo y el dinero. {price} €, en {hours} horas."
+    h1: Previsión mensual personal
+    lead: >-
+      El horóscopo mensual de Zodely es el mismo para todas las personas de un signo. La previsión
+      personal se calcula con tu propia carta natal: qué planetas tocan tus puntos sensibles este mes y
+      en qué fechas.
+    includes:
+      - "Los tránsitos del mes sobre tu carta natal, día a día."
+      - "Las fechas clave para el amor, el trabajo, el dinero y la salud."
+      - "La luna nueva y la luna llena del mes en tu carta."
+      - "Consejos prácticos para cada semana."
+      - "Una respuesta a tu pregunta, si la escribes."
+    needs:
+      - "Fecha, hora y lugar de nacimiento."
+      - "El mes de la previsión: este mes o el siguiente."
+    faq:
+      - q: ¿En qué se diferencia del horóscopo mensual gratuito?
+        a: "El gratuito se escribe para un signo. Este se calcula con tu fecha, hora y lugar de nacimiento, así que solo vale para ti."
+      - q: ¿Puedo pedirlo para el mes siguiente?
+        a: "Sí, elige «el mes que viene» en el formulario."
+
+  year:
+    slug: prevision-anual/
+    name: Previsión anual personal
+    short: "Los 12 meses siguientes mes a mes, con los grandes tránsitos de tu año."
+    title: "Previsión anual personal: tu año mes a mes | Zodely"
+    meta: "Previsión anual personal: los 12 meses siguientes según tu carta natal, mes a mes, con los grandes tránsitos y las fechas clave. {price} €, en {hours} horas."
+    h1: Previsión anual personal
+    lead: >-
+      Una visión de los 12 meses siguientes a tu pedido, calculada con tu carta natal. Te ayuda a
+      planificar: cuándo empezar proyectos, cuándo cuidar la pareja o el dinero, cuándo descansar.
+    includes:
+      - "Los grandes tránsitos del año (Júpiter, Saturno y los planetas lentos) sobre tu carta."
+      - "Un resumen de cada uno de los 12 meses."
+      - "Los periodos retrógrados y cómo te afectan."
+      - "Las fechas clave del año para el amor, el trabajo y el dinero."
+      - "Una respuesta a tu pregunta, si la escribes."
+    needs:
+      - "Fecha, hora y lugar de nacimiento."
+      - "El email donde quieres recibir el PDF."
+    faq:
+      - q: ¿Desde qué mes empieza?
+        a: "Desde el mes en que haces el pedido y durante los 12 meses siguientes."
+      - q: ¿Es lo mismo que la revolución solar?
+        a: "Usamos los tránsitos sobre tu carta natal, que se pueden pedir en cualquier momento del año. Si prefieres la revolución solar desde tu cumpleaños, escríbelo en la pregunta."

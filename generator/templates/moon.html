@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block main %}
+{% set sk = summary %}
+<section class="head">
+  <p class="date">{{ date_long }}</p>
+  <h1>{{ ui.h_moon }}</h1>
+</section>
+<section class="sky-big" aria-label="{{ ui.sky_today }}">
+  <div class="sky-top">
+    <div>
+      <p class="eyebrow">{{ ui.moon }}</p>
+      <p class="pct">{{ sk.illum }}%</p>
+      <p class="phase">{{ sk.phase }}</p>
+    </div>
+    {% with size=88 %}{% include "_moon.html" %}{% endwith %}
+  </div>
+  <div class="tiles">
+    <div class="tile"><p class="k">{{ ui.moon }}</p><p class="v">{{ sk.moon_in }}</p>{% for t, s in sk.ingress %}<p class="k">{{ t }} → {{ s }}</p>{% endfor %}</div>
+    <div class="tile"><p class="k">{{ sk.next_label }}</p><p class="v">{{ sk.next_value }}</p></div>
+  </div>
+</section>
+<article class="day">
+  {% for p in moon_text %}<p class="intro">{{ p }}</p>{% endfor %}
+  <section class="key"><h2>{{ B.moon_page_aspects }}</h2>
+  {% if aspects %}<ul class="ev">{% for t, x in aspects %}<li><strong>{{ t }}</strong> · {{ x }}</li>{% endfor %}</ul>
+  {% else %}<p>{{ B.moon_page_none }}</p>{% endif %}
+  </section>
+  <section class="table dates">
+    <h2>{{ B.moon_page_next }}</h2>
+    <table><tbody>{% for d, t in lunations %}<tr><td class="d">{{ d }}</td><td>{{ t }}</td></tr>
+    {% endfor %}</tbody></table>
+  </section>
+  <p class="how">{{ ui.how_made.format(city=ui.city) }}</p>
+</article>
+{% include "_tarot.html" %}
+<nav class="all" aria-label="{{ B.moon_page_signs }}">
+  <h2>{{ B.moon_page_signs }}</h2>
+  <div>{% for s in signs_nav %}<a href="{{ s.today }}">{{ s.name }}</a>{% endfor %}</div>
+</nav>
+{% endblock %}

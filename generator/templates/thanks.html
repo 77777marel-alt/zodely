@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="day legal">
+  <h1>{{ T.h1 }}</h1>
+  {% for p in paras %}<p>{{ p }}</p>{% endfor %}
+  <a class="btn" href="{{ home_url }}">{{ T.back }}</a>
+</article>
+{% endblock %}

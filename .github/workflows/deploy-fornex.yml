@@ -1,0 +1,62 @@
+name: Deploy to Fornex
+
+# Выкладка Zodely на общий сервер 5.187.7.227 (Caddy + PHP-FPM, статичный сайт).
+# Сайт пересобирается на сервере каждую ночь сам (cron 00:30), этот workflow — только для нового кода.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+
+concurrency: deploy-fornex-zodely
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HOST: 5.187.7.227
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets
+        env:
+          KEY: ${{ secrets.FORNEX_SSH_KEY }}
+          RESEND: ${{ secrets.RESEND_API_KEY }}
+          WHSEC: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+          BIZ: ${{ secrets.BUSINESS_YAML }}
+        run: |
+          [ -n "$BIZ" ] || { echo "Нет секрета BUSINESS_YAML (реквизиты)"; exit 1; }
+          [ -n "$KEY" ] || { echo "Нет секрета FORNEX_SSH_KEY"; exit 1; }
+          if [ -n "$RESEND" ] && [[ "$RESEND" != re_* ]]; then echo "RESEND_API_KEY должен начинаться с re_"; exit 1; fi
+          if [ -n "$WHSEC" ] && [[ "$WHSEC" != whsec_* ]]; then echo "STRIPE_WEBHOOK_SECRET должен начинаться с whsec_"; exit 1; fi
+          echo "Resend: $([ -n "$RESEND" ] && echo есть || echo нет), webhook: $([ -n "$WHSEC" ] && echo есть || echo нет)"
+
+      - name: Package
+        env:
+          BIZ: ${{ secrets.BUSINESS_YAML }}
+        run: |
+          printf '%s\n' "$BIZ" > generator/legal/business.yaml
+          tar czf /tmp/zodely-release.tgz --exclude='__pycache__' --exclude='server/config.php' \
+            generator server deploy requirements.txt
+          ls -lh /tmp/zodely-release.tgz
+
+      - name: SSH key
+        env:
+          KEY: ${{ secrets.FORNEX_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H $HOST >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Upload and deploy
+        env:
+          RESEND: ${{ secrets.RESEND_API_KEY }}
+          WHSEC: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+        run: |
+          scp -q /tmp/zodely-release.tgz deploy/server-deploy.sh root@$HOST:/tmp/
+          if [ -n "$RESEND" ]; then printf '%s' "$RESEND" | ssh root@$HOST 'umask 077; cat > /tmp/zodely-resend-key'; fi
+          if [ -n "$WHSEC" ]; then printf '%s' "$WHSEC" | ssh root@$HOST 'umask 077; cat > /tmp/zodely-stripe-webhook-secret'; fi
+          ssh root@$HOST 'bash /tmp/server-deploy.sh'

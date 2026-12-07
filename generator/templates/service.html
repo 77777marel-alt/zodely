@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="day svc">
+  <p class="sign-label"><a href="{{ hub_url }}">{{ H.h1 }}</a></p>
+  <h1>{{ P.h1 }}</h1>
+  <p class="price-big">{{ price }} €<span>{{ Lb.price_note }}</span></p>
+  <p class="intro">{{ P.lead }}</p>
+  <section class="list-card dark"><h2>{{ Lb.includes }}</h2><ul>{% for x in P.includes %}<li>{{ x }}</li>{% endfor %}</ul></section>
+  <section class="theme svc-block"><h2>{{ Lb.needs }}</h2><ul class="plain">{% for x in P.needs %}<li>{{ x }}</li>{% endfor %}</ul></section>
+  <section class="key"><h2>{{ Lb.how }}</h2>{% for s in steps %}<p><strong>{{ loop.index }}.</strong> {{ s }}</p>{% endfor %}</section>
+
+  <form class="order" id="order" method="post" action="/api/order.php" accept-charset="utf-8">
+    <h2>{{ Lb.order }}</h2>
+    <input type="hidden" name="product" value="{{ key }}">
+    <input type="hidden" name="lang" value="{{ code }}">
+    <input type="hidden" name="t" value="" data-ts>
+    <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    {% with legend=F.you, p="" %}{% include "_person.html" %}{% endwith %}
+    {% if key == "synastry" %}{% with legend=F.partner, p="p_" %}{% include "_person.html" %}{% endwith %}{% endif %}
+    {% if key == "month" %}
+    <label>{{ F.month }}<select name="month" required>{% for v, t in month_opts %}<option value="{{ v }}">{{ t }}</option>{% endfor %}</select></label>
+    {% endif %}
+    <label>{{ F.question }}<textarea name="question" rows="3" maxlength="600" placeholder="{{ F.question_hint }}"></textarea></label>
+    <label>{{ F.email }}<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+    <p class="hint">{{ F.email_hint }}</p>
+    <label class="check"><input type="checkbox" name="consent" value="1" required> <span>{{ consent | safe }}</span></label>
+    <div class="terms3">
+      <p><strong>{{ ui.refund_label }}:</strong> {{ ui.refund }}</p>
+      <p><strong>{{ ui.term_label }}:</strong> {{ ui.term }}</p>
+      <p><strong>{{ ui.disclaimer_label }}:</strong> {{ ui.disclaimer }}</p>
+    </div>
+    <button class="btn big" type="submit">{{ F.submit.format(price=price) }}</button>
+    <p class="hint">{{ F.secure }} {{ privacy | safe }}</p>
+  </form>
+
+  <section class="faq"><h2>{{ Lb.faq }}</h2>
+  {% for f in P.faq %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}
+  </section>
+</article>
+<section class="svc-grid">
+  <h2>{{ Lb.other }}</h2>
+  {% for s in others %}{% include "_svc_card.html" %}{% endfor %}
+</section>
+{% endblock %}

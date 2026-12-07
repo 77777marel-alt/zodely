@@ -1,0 +1,168 @@
+# Французский: названия, адреса, подписи интерфейса. Обращение на «vous».
+code: fr
+locale: fr-FR
+tz: Europe/Paris
+prev_day_for_visitors: true   # Квебек на 6 часов позже Франции
+name: Français
+
+signs:
+  aries:       {name: Bélier,     slug: belier,     in: en Bélier, acc: le Bélier,     dates: "21 mars – 19 avr."}
+  taurus:      {name: Taureau,    slug: taureau,    in: en Taureau, acc: le Taureau,    dates: "20 avr. – 20 mai"}
+  gemini:      {name: Gémeaux,    slug: gemeaux,    in: en Gémeaux, acc: les Gémeaux,    dates: "21 mai – 20 juin"}
+  cancer:      {name: Cancer,     slug: cancer,     in: en Cancer, acc: le Cancer,     dates: "21 juin – 22 juil."}
+  leo:         {name: Lion,       slug: lion,       in: en Lion, acc: le Lion,       dates: "23 juil. – 22 août"}
+  virgo:       {name: Vierge,     slug: vierge,     in: en Vierge, acc: la Vierge,     dates: "23 août – 22 sept."}
+  libra:       {name: Balance,    slug: balance,    in: en Balance, acc: la Balance,    dates: "23 sept. – 22 oct."}
+  scorpio:     {name: Scorpion,   slug: scorpion,   in: en Scorpion, acc: le Scorpion,   dates: "23 oct. – 21 nov."}
+  sagittarius: {name: Sagittaire, slug: sagittaire, in: en Sagittaire, acc: le Sagittaire, dates: "22 nov. – 21 déc."}
+  capricorn:   {name: Capricorne, slug: capricorne, in: en Capricorne, acc: le Capricorne, dates: "22 déc. – 19 janv."}
+  aquarius:    {name: Verseau,    slug: verseau,    in: en Verseau, acc: le Verseau,    dates: "20 janv. – 18 févr."}
+  pisces:      {name: Poissons,   slug: poissons,   in: en Poissons, acc: les Poissons,   dates: "19 févr. – 20 mars"}
+
+bodies:
+  sun: Soleil
+  moon: Lune
+  mercury: Mercure
+  venus: Vénus
+  mars: Mars
+  jupiter: Jupiter
+  saturn: Saturne
+  uranus: Uranus
+  neptune: Neptune
+  pluto: Pluton
+
+bodies_nom:
+  sun: le Soleil
+  moon: la Lune
+  mercury: Mercure
+  venus: Vénus
+  mars: Mars
+  jupiter: Jupiter
+  saturn: Saturne
+  uranus: Uranus
+  neptune: Neptune
+  pluto: Pluton
+
+bodies_acc:
+  sun: le Soleil
+  moon: la Lune
+  mercury: Mercure
+  venus: Vénus
+  mars: Mars
+  jupiter: Jupiter
+  saturn: Saturne
+  uranus: Uranus
+  neptune: Neptune
+  pluto: Pluton
+
+phases:
+  new: Nouvelle lune
+  waxing_crescent: Premier croissant
+  first_quarter: Premier quartier
+  waxing_gibbous: Gibbeuse croissante
+  full: Pleine lune
+  waning_gibbous: Gibbeuse décroissante
+  last_quarter: Dernier quartier
+  waning_crescent: Dernier croissant
+
+months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+months_slug: [janvier, fevrier, mars, avril, mai, juin, juillet, aout, septembre, octobre, novembre, decembre]
+months_short: [janv., févr., mars, avr., mai, juin, juil., août, sept., oct., nov., déc.]
+date_event: "{day} {month}"
+weekdays: [lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche]
+weekdays_art: [lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche]
+
+paths:
+  sign_date: "horoscope/{sign}/{date}/"
+  sign_week: "horoscope/{sign}/semaine/"
+  sign_month: "horoscope/{sign}/{month}/"
+  sign_today: "horoscope/{sign}/aujourdhui/"
+  sign_tomorrow: "horoscope/{sign}/demain/"
+  sign_hub: "signes/{sign}/"
+  moon_today: "lune/aujourdhui/"
+
+ui:
+  title_date: "Horoscope de {sign_acc} du {date_long}"
+  meta_date: "Horoscope de {sign_acc} du {date} : amour, travail, argent et bien-être d'après la Lune {moon_in} et le vrai ciel de ce jour."
+  title_moon: "La Lune aujourd'hui, {date_long} : phase, signe et aspects"
+  meta_moon: "Phase de la Lune, signe lunaire et aspects du {date}, calculés avec le vrai ciel. Prochaines nouvelle et pleine lunes."
+  h_moon: La Lune aujourd'hui
+  prev_day: Jour précédent
+  next_day: Jour suivant
+  moon_link: La Lune aujourd'hui
+  title_week: "Horoscope de {sign_acc} de la semaine, du {d1} au {d2}"
+  title_month: "Horoscope de {sign_acc} : {month_name} {year}"
+  meta_week: "Horoscope de la semaine pour {sign}, du {d1} au {d2} : la Lune jour par jour, amour, travail, argent et dates clés d'après le vrai ciel."
+  meta_month: "Horoscope {sign} pour {month_name} {year} : nouvelle et pleine lune, transits, amour, travail, argent et dates clés."
+  moon_week: La Lune cette semaine
+  key_dates: Dates clés
+  best_days: Les meilleurs jours
+  sky_period: Le ciel de la période
+  month_tab: Mois
+  weekdays_short: [lun., mar., mer., jeu., ven., sam., dim.]
+  refund_label: Annulation et remboursement
+  refund: remboursement à 100 % dans l'heure qui suit le paiement, si le travail n'a pas encore commencé.
+  term_label: Délai
+  term: le rapport est rédigé à la main et arrive par e-mail sous 24 heures.
+  disclaimer_label: Avertissement
+  ad: Publicité
+  sun: Soleil
+  site_tagline: L'horoscope du jour calculé avec le vrai ciel
+  today: Aujourd'hui
+  tomorrow: Demain
+  week: Semaine
+  month: Mois
+  sky_today: Le ciel aujourd'hui
+  moon: Lune
+  phase: Phase
+  illumination: Illumination
+  retrograde: Rétrogrades
+  none: aucune
+  until: jusqu'à
+  moon_changes: "à {time}, elle entre {sign_in}"
+  love: Amour
+  work: Travail
+  money: Argent
+  wellbeing: Bien-être
+  key_moment: Moment clé
+  advice: Conseil du jour
+  choose_sign: Choisissez votre signe
+  your_sign: Votre signe
+  how_made: >-
+    Texte calculé d'après la position réelle des planètes et de la Lune à cette date
+    (heure de {city}). Aucune signature d'astrologue inventé.
+  city: Paris
+  title_today: "Horoscope de {sign_acc} aujourd'hui, {date_long}"
+  title_tomorrow: "Horoscope de {sign_acc} demain, {date_long}"
+  meta_today: "Horoscope de {sign_acc} du {date} : amour, travail, argent et bien-être d'après la Lune {moon_in} et le vrai ciel du jour."
+  h_sky_table: Position des planètes aujourd'hui
+  planet: Planète
+  sign: Signe
+  house_for: "Maison pour {sign}"
+  tarot_card: La carte de tarot du jour
+  tarot_cta: "Une question ? Tirage de tarot fait à la main, −10 % avec le code {code}"
+  tarot_btn: Posez votre question
+  services: Services d'astrologie
+  disclaimer: >-
+    Les horoscopes, les rapports astrologiques et le tarot sont proposés à titre de divertissement uniquement.
+    Ils ne remplacent pas un avis psychologique, médical, juridique ou financier.
+  made_by: Site créé par
+  all_signs: Tous les signes
+  read_more: Lire la suite
+  date_long: "{weekday} {day} {month} {year}"
+  date_short: "{day} {month} {year}"
+  home_title: "Horoscope du jour pour les 12 signes | Zodely"
+  home_h1: Horoscope du jour
+  home_intro: >-
+    Chaque jour, nous calculons la position de la Lune et des planètes, puis nous écrivons
+    l'horoscope des 12 signes à partir de ce ciel. Choisissez votre signe.
+  remember: Nous retiendrons votre signe sur cet appareil.
+  next_new: Prochaine nouvelle lune
+  next_full: Prochaine pleine lune
+
+tarot_site:
+  name: Tarot Azur
+  url: https://tarotazur.com/
+  code: AZUR10
+
+maxweb_url: https://maxwebcreative.com/fr/

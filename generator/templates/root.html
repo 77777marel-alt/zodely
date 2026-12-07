@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zodely · Horóscopo · Ζώδια</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{ site }}/">
+{% for c, u in alt.items() %}<link rel="alternate" hreflang="{{ c }}" href="{{ site }}{{ u }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ site }}/">
+<link rel="stylesheet" href="/static/fonts.css">
+<link rel="stylesheet" href="/static/site.css">
+</head>
+<body class="root">
+<main>
+  <h1 class="logo big">Zodely</h1>
+  <nav class="choose">
+  {% for c, name, u in langs %}<a href="{{ u }}" hreflang="{{ c }}">{{ name }}</a>{% endfor %}
+  </nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,521 @@
+# Банк фраз — испанский (нейтральный, на «tú», без vosotros).
+# Ключи домов 1..12 — солнечные дома от знака читателя.
+# Подстановки: {moon_in} «en Escorpio», {time} «16:06», {planet} «Mercurio»,
+# {sign_in} «en Sagitario», {topic} тема дома, {sign} название знака читателя.
+
+house_topic:
+  1: tu imagen y tu energía personal
+  2: tu dinero y lo que valoras
+  3: las conversaciones, los trámites y los trayectos cortos
+  4: tu casa y tu familia
+  5: el amor, el juego y la creatividad
+  6: la rutina, el trabajo diario y la salud
+  7: la pareja y los acuerdos con otras personas
+  8: lo compartido, la intimidad y las deudas
+  9: los viajes, los estudios y las grandes ideas
+  10: tu carrera y tu imagen pública
+  11: los amigos, los grupos y los planes de futuro
+  12: el descanso, la vida interior y lo que cierras
+
+ordinal:
+  1: primera
+  2: segunda
+  3: tercera
+  4: cuarta
+  5: quinta
+  6: sexta
+  7: séptima
+  8: octava
+  9: novena
+  10: décima
+  11: undécima
+  12: duodécima
+
+# ── Абзац 1: Луна в солнечном доме ────────────────────────────────
+moon_intro:
+  1:
+    - "La Luna está {moon_in}, en tu primera casa, y eso pone el foco en ti. Tus emociones se notan más de lo habitual y reaccionas rápido. Es un buen día para decidir qué quieres tú, sin esperar a que otros marquen el ritmo."
+    - "Con la Luna {moon_in}, justo en tu primera casa, el día gira alrededor de tu persona: cómo te sientes, cómo te ves y cómo te perciben. Escucha a tu cuerpo antes de comprometerte con nada."
+    - "La Luna recorre tu primera casa {moon_in}. Te sientes más visible y también más sensible. Lo que hoy empieces por iniciativa propia tiene más fuerza que lo que hagas por obligación."
+  2:
+    - "La Luna está {moon_in}, en tu segunda casa, la del dinero y lo que valoras. Necesitas sentir que pisas suelo firme. Revisar cuentas o ordenar tus cosas te dará más calma de la que imaginas."
+    - "Con la Luna {moon_in}, en tu segunda casa, las emociones se mezclan con la seguridad material. Puede apetecerte un capricho; pregúntate si lo quieres o si solo buscas consuelo."
+    - "La Luna pasa por tu segunda casa {moon_in}. Es un día para cuidar lo que ya tienes: tu dinero, tu tiempo y tu energía. Lo sencillo y lo concreto te sienta mejor que lo improvisado."
+  3:
+    - "La Luna está {moon_in}, en tu tercera casa, y la cabeza va deprisa. Mensajes, llamadas y pequeños recados llenan el día. Di lo que piensas, pero elige bien el momento."
+    - "Con la Luna {moon_in}, en tu tercera casa, apetece hablar, preguntar y moverse. Es un buen día para resolver trámites pendientes y retomar el contacto con hermanos o vecinos."
+    - "La Luna recorre tu tercera casa {moon_in}. Tu curiosidad se despierta y cualquier conversación puede darte una idea útil. Anota lo que se te ocurra: mañana no lo recordarás igual."
+  4:
+    - "La Luna está {moon_in}, en tu cuarta casa, la del hogar. Necesitas refugio y gente de confianza. Si puedes, pasa más tiempo en casa o con tu familia y deja lo social para otro día."
+    - "Con la Luna {moon_in}, en tu cuarta casa, salen a la luz emociones antiguas y temas de familia. No es un día para grandes exposiciones, sino para ordenar tu espacio y recargar."
+    - "La Luna pasa por tu cuarta casa {moon_in}. Lo doméstico pide atención: una conversación en familia, un arreglo en casa o simplemente una tarde tranquila te harán bien."
+  5:
+    - "La Luna está {moon_in}, en tu quinta casa, la del placer y la creatividad. Tienes ganas de disfrutar, de jugar y de mostrar lo que sabes hacer. Date permiso para algo que te divierta."
+    - "Con la Luna {moon_in}, en tu quinta casa, el corazón manda un poco más que la cabeza. Es un día alegre para el amor, los hijos y cualquier afición que te llene de vida."
+    - "La Luna recorre tu quinta casa {moon_in}. La inspiración llega con facilidad y te apetece expresarte. Lo que hagas con gusto hoy saldrá mejor que lo que hagas por cumplir."
+  6:
+    - "La Luna está {moon_in}, en tu sexta casa, la de la rutina y la salud. Es un día práctico: ordenar tareas, cumplir con lo pendiente y cuidar tus horarios te dejará una buena sensación."
+    - "Con la Luna {moon_in}, en tu sexta casa, el cuerpo y el trabajo diario piden atención. Pequeños hábitos, como comer a su hora o caminar un rato, marcan hoy la diferencia."
+    - "La Luna pasa por tu sexta casa {moon_in}. Te sentirás mejor si avanzas paso a paso. Las listas, los detalles y la organización juegan a tu favor."
+  7:
+    - "La Luna está {moon_in}, en tu séptima casa, la de la pareja y los acuerdos. Hoy las demás personas tienen mucho peso. Escuchar antes de responder te ahorrará malentendidos."
+    - "Con la Luna {moon_in}, en tu séptima casa, buscas compañía y equilibrio. Es un buen día para hablar con tu pareja, cerrar un trato o pedir la opinión de alguien de confianza."
+    - "La Luna recorre tu séptima casa {moon_in}. Lo que sientes depende en parte de cómo te tratan los demás. Busca acuerdos en lugar de tener la razón."
+  8:
+    - "La Luna está {moon_in}, en tu octava casa, la de lo compartido y lo profundo. Las emociones son intensas y difíciles de ocultar. Es un buen momento para hablar de dinero en común o de lo que te preocupa de verdad."
+    - "Con la Luna {moon_in}, en tu octava casa, el día invita a mirar debajo de la superficie. Confía en tu intuición, pero no saques conclusiones con prisa."
+    - "La Luna pasa por tu octava casa {moon_in}. Temas de confianza, deudas o herencias pueden pedir atención. Lo que dejes ir hoy te liberará espacio para lo nuevo."
+  9:
+    - "La Luna está {moon_in}, en tu novena casa, la de los viajes y las ideas. Te apetece salir de lo conocido. Un libro, un curso o un plan de viaje pueden levantarte el ánimo."
+    - "Con la Luna {moon_in}, en tu novena casa, miras más lejos de lo habitual. Es un buen día para estudiar, pensar en el futuro o hablar con alguien de otra cultura."
+    - "La Luna recorre tu novena casa {moon_in}. El optimismo crece y las preocupaciones pequeñas pesan menos. Aprovecha para dar sentido a lo que estás viviendo."
+  10:
+    - "La Luna está {moon_in}, en tu décima casa, la de la carrera. Tu trabajo está a la vista de todos. Muestra resultados y evita los gestos de mal humor delante de jefes o clientes."
+    - "Con la Luna {moon_in}, en tu décima casa, las metas profesionales se vuelven emocionales: quieres reconocimiento. Es un buen día para dar un paso visible en tu trabajo."
+    - "La Luna pasa por tu décima casa {moon_in}. Las responsabilidades pesan, pero también te dan ocasión de lucirte. Decide qué es prioritario y actúa con calma."
+  11:
+    - "La Luna está {moon_in}, en tu undécima casa, la de los amigos. Te sienta bien la compañía de gente afín. Un mensaje a un amigo o un plan en grupo puede cambiarte el día."
+    - "Con la Luna {moon_in}, en tu undécima casa, piensas en el futuro y en lo que deseas. Comparte tus planes: alguien puede ayudarte a avanzar."
+    - "La Luna recorre tu undécima casa {moon_in}. Las redes, los grupos y las causas comunes te motivan. Es un día más social que íntimo."
+  12:
+    - "La Luna está {moon_in}, en tu duodécima casa, la del descanso. Tu energía va hacia dentro. No te exijas brillar: dormir bien y cerrar temas pendientes es hoy lo más útil."
+    - "Con la Luna {moon_in}, en tu duodécima casa, estás más sensible y necesitas silencio. Escucha tus sueños y tus corazonadas; dicen más de lo que parece."
+    - "La Luna pasa por tu duodécima casa {moon_in}, justo antes de volver a tu signo. Es un día para soltar, descansar y prepararte para un nuevo comienzo."
+
+moon_ingress:
+  - "A las {time} la Luna entra {sign_in}, en tu {ord} casa: a partir de ese momento el foco se desplaza hacia {topic}."
+  - "Desde las {time} la Luna está {sign_in}, en tu {ord} casa, y la segunda mitad del día habla de {topic}."
+  - "El ambiente cambia a las {time}, cuando la Luna entra {sign_in}: tu {ord} casa pone sobre la mesa {topic}."
+
+moon_stay:
+  - "La Luna seguirá {moon_in} hasta el {weekday} a las {time}."
+  - "Este clima dura hasta el {weekday}: la Luna no cambia de signo hasta las {time}."
+  - "Tienes hasta el {weekday} a las {time}, cuando la Luna deja {moon_sign_acc}."
+
+phase:
+  new:
+    - "Hoy es luna nueva: buen momento para fijar una intención clara y empezar algo pequeño."
+    - "La luna nueva abre un ciclo. Siembra ahora lo que quieras ver crecer en las próximas semanas."
+  waxing_crescent:
+    - "La Luna está creciendo: las cosas que empiezas ganan impulso si les dedicas constancia."
+    - "Con la Luna en fase creciente conviene sumar, aprender y dar los primeros pasos."
+  first_quarter:
+    - "El cuarto creciente trae algún obstáculo que pide una decisión. No lo evites: resuélvelo."
+    - "Cuarto creciente: momento de actuar y corregir el rumbo de lo que empezaste en luna nueva."
+  waxing_gibbous:
+    - "La Luna casi está llena: revisa los detalles y pule lo que tienes entre manos."
+    - "En esta fase creciente gibosa todo se acelera. Ajusta en lugar de empezar de cero."
+  full:
+    - "Hay luna llena: las emociones están a flor de piel y salen a la luz los resultados."
+    - "La luna llena ilumina lo que estaba escondido. Celebra lo logrado y suelta lo que ya no sirve."
+  waning_gibbous:
+    - "La Luna empieza a menguar: es momento de compartir lo aprendido y agradecer."
+    - "En la fase menguante gibosa conviene ordenar, explicar y repartir tareas."
+  last_quarter:
+    - "El cuarto menguante pide limpieza: cierra lo que se ha alargado demasiado."
+    - "Cuarto menguante: revisa qué hábitos y compromisos quieres dejar atrás."
+  waning_crescent:
+    - "La Luna está menguando: baja el ritmo, descansa y prepara el próximo ciclo."
+    - "Con la Luna menguante, menos es más. Termina, descansa y no fuerces comienzos."
+
+# ── Темы: планета в солнечном доме ───────────────────────────────
+love:   # по дому Венеры
+  1: ["Venus está en tu primera casa y aumenta tu atractivo: cuida tu imagen y deja que te vean.", "Con Venus en tu signo, tu encanto se nota. Es fácil gustar sin esforzarte demasiado.", "Venus en tu primera casa suaviza tu carácter. Te acercas a los demás con más dulzura."]
+  2: ["Venus en tu segunda casa une amor y estabilidad: valoras los gestos concretos más que las palabras.", "En el amor buscas seguridad. Venus en tu segunda casa te pide demostrar el cariño con hechos.", "Venus recorre tu segunda casa: un regalo sencillo o una cena en casa dicen mucho hoy."]
+  3: ["Venus en tu tercera casa hace que el amor pase por la conversación: un mensaje bonito vale mucho.", "Con Venus en tu tercera casa coquetear con palabras te sale natural. Escribe lo que sientes.", "Venus pasa por tu tercera casa: los encuentros casuales cerca de casa pueden tener chispa."]
+  4: ["Venus en tu cuarta casa pide intimidad tranquila: una noche en casa puede ser el mejor plan.", "El amor se vive en lo cotidiano. Con Venus en tu cuarta casa, cuidar el hogar es cuidar la relación.", "Venus en tu cuarta casa acerca el amor a la familia: presentaciones o planes en casa salen bien."]
+  5: ["Venus está en tu quinta casa, la más romántica: es tiempo de citas, juego y seducción.", "Con Venus en tu quinta casa el corazón se anima. Si no tienes pareja, sal y déjate ver.", "Venus en tu quinta casa trae ligereza al amor. Divertirse juntos fortalece el vínculo."]
+  6: ["Venus en tu sexta casa muestra el amor en los pequeños cuidados del día a día.", "Con Venus en tu sexta casa, ayudar a tu pareja con algo práctico es la mejor declaración.", "Venus pasa por tu sexta casa: una relación puede nacer en el trabajo o en tu rutina."]
+  7: ["Venus está en tu séptima casa, la de la pareja: los vínculos se armonizan y los acuerdos llegan solos.", "Con Venus en tu séptima casa, el amor busca compromiso. Habla del futuro con quien quieres.", "Venus en tu séptima casa favorece la reconciliación. Da el primer paso si hay tensión."]
+  8: ["Venus en tu octava casa intensifica el deseo. Las relaciones se vuelven más profundas.", "Con Venus en tu octava casa no te basta lo superficial: buscas complicidad real.", "Venus recorre tu octava casa: la confianza y la vulnerabilidad fortalecen el vínculo más que cualquier gesto."]
+  9: ["Venus en tu novena casa despierta el gusto por lo distinto: alguien de lejos puede atraerte.", "Con Venus en tu novena casa, un viaje o una charla profunda reaviva la pareja.", "Venus pasa por tu novena casa: compartir ideales es hoy la base del amor."]
+  10: ["Venus en tu décima casa mezcla amor y estatus: tu pareja puede ayudarte en tu carrera.", "Con Venus en tu décima casa te muestras con elegancia en público; alguien lo nota.", "Venus en tu décima casa pide equilibrio entre el trabajo y la vida en pareja."]
+  11: ["Venus en tu undécima casa hace que la amistad y el amor se crucen: presta atención a tu círculo.", "Con Venus en tu undécima casa, un amigo puede presentarte a alguien especial.", "Venus recorre tu undécima casa: los planes en grupo son buenos para el corazón."]
+  12: ["Venus en tu duodécima casa vuelve el amor más discreto. Lo que sientes no necesita público.", "Con Venus en tu duodécima casa pueden surgir sentimientos secretos o nostalgias. Habla con honestidad contigo.", "Venus pasa por tu duodécima casa: cuidar a alguien en silencio es hoy una forma de amar."]
+
+work:   # по дому Меркурия
+  1: ["Mercurio está en tu primera casa: piensas rápido y te expresas con claridad. Presenta tus ideas.", "Con Mercurio en tu signo, eres tú quien lleva la voz en las reuniones.", "Mercurio en tu primera casa te pide decir lo que piensas, sin rodeos."]
+  2: ["Mercurio en tu segunda casa favorece negociar sueldos, presupuestos y precios.", "Con Mercurio en tu segunda casa, piensa en cómo convertir tus ideas en ingresos.", "Mercurio pasa por tu segunda casa: revisa contratos y cifras antes de firmar."]
+  3: ["Mercurio en tu tercera casa llena la agenda de correos y llamadas: responde con orden.", "Con Mercurio en tu tercera casa escribes y explicas mejor que nunca.", "Mercurio está en su terreno, tu tercera casa: aprovecha para cerrar trámites."]
+  4: ["Mercurio en tu cuarta casa favorece trabajar desde casa o planificar en tranquilidad.", "Con Mercurio en tu cuarta casa, asuntos de vivienda o familia piden papeles y decisiones.", "Mercurio pasa por tu cuarta casa: piensa la estrategia antes de mostrarla."]
+  5: ["Mercurio en tu quinta casa trae ideas creativas: propón algo original.", "Con Mercurio en tu quinta casa, el trabajo que te divierte rinde el doble.", "Mercurio en tu quinta casa favorece presentaciones y proyectos personales."]
+  6: ["Mercurio en tu sexta casa te hace eficaz: organiza, delega y simplifica procesos.", "Con Mercurio en tu sexta casa los detalles importan; revisa antes de entregar.", "Mercurio pasa por tu sexta casa: una buena lista de tareas te ahorra horas."]
+  7: ["Mercurio en tu séptima casa favorece negociar y firmar acuerdos con socios o clientes.", "Con Mercurio en tu séptima casa, escuchar al otro es tu mejor herramienta de trabajo.", "Mercurio en tu séptima casa: una conversación a dos puede desbloquear un proyecto."]
+  8: ["Mercurio en tu octava casa te da olfato para investigar y detectar lo que otros no ven.", "Con Mercurio en tu octava casa, temas de impuestos, seguros o inversiones piden atención.", "Mercurio pasa por tu octava casa: profundiza en un asunto en lugar de abrir varios."]
+  9: ["Mercurio en tu novena casa favorece los estudios, la formación y la colaboración con personas de otros países.", "Con Mercurio en tu novena casa piensas en grande: escribe tu plan a largo plazo.", "Mercurio en tu novena casa: publicar, enseñar o presentar ideas tiene buena acogida."]
+  10: ["Mercurio en tu décima casa pone tu trabajo bajo el foco: comunica tus logros.", "Con Mercurio en tu décima casa, una conversación con un superior puede abrir puertas.", "Mercurio pasa por tu décima casa: planifica tu carrera con datos y no con impulsos."]
+  11: ["Mercurio en tu undécima casa favorece el trabajo en equipo y los contactos.", "Con Mercurio en tu undécima casa, una idea compartida en grupo crece más rápido.", "Mercurio en tu undécima casa: escribe a ese contacto que puede ayudarte."]
+  12: ["Mercurio en tu duodécima casa pide trabajar en silencio y sin distracciones.", "Con Mercurio en tu duodécima casa conviene revisar lo pendiente antes de lanzarte a lo nuevo.", "Mercurio pasa por tu duodécima casa: tus mejores ideas llegan en soledad."]
+
+money:  # по дому Юпитера
+  1: ["Júpiter en tu primera casa te da confianza: aprovecha para proponerte y negociar.", "Con Júpiter en tu signo las oportunidades llegan por iniciativa propia, no por suerte.", "Júpiter en tu primera casa amplía tu margen, pero evita gastar por exceso de optimismo."]
+  2: ["Júpiter en tu segunda casa favorece los ingresos: es buen periodo para pedir lo que mereces.", "Con Júpiter en tu segunda casa el dinero fluye mejor, aunque también salen más gastos.", "Júpiter en tu segunda casa premia la constancia: ahorra una parte de lo que ganes."]
+  3: ["Júpiter en tu tercera casa trae dinero a través de contactos, ventas o escritura.", "Con Júpiter en tu tercera casa, un curso corto puede aumentar tus ingresos.", "Júpiter en tu tercera casa favorece compras prácticas, como un vehículo o equipo."]
+  4: ["Júpiter en tu cuarta casa favorece temas de vivienda: comprar, alquilar o reformar.", "Con Júpiter en tu cuarta casa, la familia puede apoyarte económicamente.", "Júpiter en tu cuarta casa: invertir en tu hogar es invertir en tu tranquilidad."]
+  5: ["Júpiter en tu quinta casa puede ayudarte a obtener ingresos con tus talentos y aficiones; evita las apuestas.", "Con Júpiter en tu quinta casa, gastar en ocio es fácil: pon un límite.", "Júpiter en tu quinta casa favorece proyectos creativos que pueden dar dinero."]
+  6: ["Júpiter en tu sexta casa mejora las condiciones de trabajo: pide lo que necesitas.", "Con Júpiter en tu sexta casa, más organización significa más ingresos.", "Júpiter en tu sexta casa favorece un trabajo extra o una mejora de puesto."]
+  7: ["Júpiter en tu séptima casa favorece sociedades y acuerdos económicos.", "Con Júpiter en tu séptima casa, un socio o tu pareja pueden aportar estabilidad.", "Júpiter en tu séptima casa: firma con alguien de confianza y por escrito."]
+  8: ["Júpiter en tu octava casa favorece créditos, herencias o dinero compartido.", "Con Júpiter en tu octava casa, es buen momento para reorganizar deudas.", "Júpiter en tu octava casa: lee la letra pequeña antes de cualquier inversión."]
+  9: ["Júpiter en tu novena casa trae oportunidades lejos de casa o por estudios.", "Con Júpiter en tu novena casa, invertir en formación es una buena apuesta.", "Júpiter en tu novena casa favorece clientes o ingresos del extranjero."]
+  10: ["Júpiter en tu décima casa impulsa tu carrera: un ascenso o un nuevo cargo es posible.", "Con Júpiter en tu décima casa, tu reputación vale dinero; cuídala.", "Júpiter en tu décima casa favorece negociar condiciones profesionales."]
+  11: ["Júpiter en tu undécima casa trae ingresos a través de amigos y redes.", "Con Júpiter en tu undécima casa, un proyecto colectivo puede ser rentable.", "Júpiter en tu undécima casa: tus contactos son hoy tu mejor capital."]
+  12: ["Júpiter en tu duodécima casa pide prudencia: revisa gastos que no ves.", "Con Júpiter en tu duodécima casa, ayudar a otros sin esperar nada te protege.", "Júpiter en tu duodécima casa: ahorra para imprevistos y no prestes sin garantías."]
+
+wellbeing:  # по дому Марса
+  1: ["Marte en tu primera casa te carga de energía: haz deporte, pero cuidado con los golpes y las prisas.", "Con Marte en tu signo tienes fuerza de sobra; canalízala en algo físico.", "Marte en tu primera casa acelera tu ritmo: respira antes de reaccionar."]
+  2: ["Marte en tu segunda casa pide un ritmo constante: caminar o nadar te sientan bien.", "Con Marte en tu segunda casa, cuida la garganta y no comas con prisa.", "Marte en tu segunda casa: el ejercicio regular te da más que un esfuerzo puntual."]
+  3: ["Marte en tu tercera casa acelera la mente: desconecta del móvil antes de dormir.", "Con Marte en tu tercera casa, conduce con calma y evita discusiones por tonterías.", "Marte en tu tercera casa: moverte a pie o en bici te despeja la cabeza."]
+  4: ["Marte en tu cuarta casa puede traer tensión en casa: libérala con actividad física.", "Con Marte en tu cuarta casa, ordenar o reformar algo en casa te sienta bien.", "Marte en tu cuarta casa pide que no te guardes el enfado."]
+  5: ["Marte en tu quinta casa te da ganas de jugar y competir: elige un deporte divertido.", "Con Marte en tu quinta casa, la energía sale mejor en algo creativo.", "Marte en tu quinta casa: baila, juega, muévete con alegría."]
+  6: ["Marte en tu sexta casa te empuja a trabajar de más: cuida la espalda y las pausas.", "Con Marte en tu sexta casa, una rutina de ejercicio nueva se mantiene bien.", "Marte en tu sexta casa: no ignores las señales de cansancio."]
+  7: ["Marte en tu séptima casa puede traer roces con otros: descarga la tensión con deporte.", "Con Marte en tu séptima casa, entrenar en pareja o en equipo te motiva.", "Marte en tu séptima casa pide no tomarse los conflictos como algo personal."]
+  8: ["Marte en tu octava casa intensifica todo: el descanso profundo es tu prioridad.", "Con Marte en tu octava casa, un ejercicio intenso y breve te libera de tensiones.", "Marte en tu octava casa: evita los riesgos innecesarios."]
+  9: ["Marte en tu novena casa te pide aire libre: una excursión te recarga.", "Con Marte en tu novena casa, probar un deporte nuevo te motiva.", "Marte en tu novena casa: moverte lejos de la rutina te devuelve el ánimo."]
+  10: ["Marte en tu décima casa te empuja a rendir: cuida el estrés laboral.", "Con Marte en tu décima casa, la ambición es alta; no te olvides de dormir.", "Marte en tu décima casa: marca un horario de fin de jornada y respétalo."]
+  11: ["Marte en tu undécima casa favorece el deporte en grupo o con amigos.", "Con Marte en tu undécima casa, apuntarte a una actividad colectiva te sienta bien.", "Marte en tu undécima casa: no cargues con los problemas de todos."]
+  12: ["Marte en tu duodécima casa baja tu energía visible: descansa sin culpa.", "Con Marte en tu duodécima casa, el yoga o los estiramientos te ayudan más que el esfuerzo.", "Marte en tu duodécima casa: duerme más y no te fuerces."]
+
+retro:
+  mercury: ["Mercurio está retrógrado: revisa mensajes, contratos y horarios dos veces.", "Con Mercurio retrógrado conviene repasar antes que empezar; los malentendidos son frecuentes."]
+  venus: ["Venus está retrógrada: pueden volver personas del pasado. Piensa antes de reabrir historias.", "Con Venus retrógrada, evita gastos grandes en estética y lujos."]
+  mars: ["Marte está retrógrado: la energía va más lenta; no fuerces los resultados.", "Con Marte retrógrado, retoma proyectos parados en lugar de iniciar batallas nuevas."]
+  jupiter: ["Júpiter está retrógrado: es tiempo de revisar planes de crecimiento, no de ampliarlos.", "Con Júpiter retrógrado, el progreso es más interior que visible."]
+  saturn: ["Saturno está retrógrado: revisa responsabilidades y compromisos pendientes.", "Con Saturno retrógrado, toca corregir estructuras que no funcionan."]
+  uranus: ["Urano está retrógrado: los cambios se gestan por dentro antes de mostrarse.", "Con Urano retrógrado, repiensa cómo quieres ser más libre."]
+  neptune: ["Neptuno está retrógrado: ves con más claridad lo que antes idealizabas.", "Con Neptuno retrógrado, las ilusiones se ajustan a la realidad."]
+  pluto: ["Plutón está retrógrado: es tiempo de transformaciones lentas y profundas.", "Con Plutón retrógrado, revisa dónde has cedido tu poder."]
+
+retro_house: "En tu caso, {planet} recorre tu {ord} casa, la de {topic}."
+
+# ── Ключевой момент: точный аспект Луны ──────────────────────────
+aspect_verb:
+  conjunction: "la Luna se une a {planet}"
+  sextile: "la Luna forma un sextil con {planet}"
+  square: "la Luna forma una cuadratura con {planet}"
+  trine: "la Luna forma un trígono con {planet}"
+  opposition: "la Luna se opone a {planet}"
+
+aspect_tone:
+  conjunction: ["En todo lo relacionado con {domain}, lo que sientes y lo que haces van en la misma dirección.", "Es un momento intenso para {domain}; te implicas al cien por cien."]
+  sextile: ["Una pequeña oportunidad relacionada con {domain}: basta con dar un paso.", "Buen momento para {domain}: las cosas salen con poco esfuerzo si te mueves."]
+  square: ["Puede haber fricción en {domain}. No reacciones en caliente: la tensión dura poco.", "Un roce relacionado con {domain} te obliga a ajustar algo. Tómalo como información."]
+  trine: ["Fluidez en {domain}: es uno de los mejores momentos del día para ello.", "Hoy te resulta más fácil todo lo relacionado con {domain}. Aprovéchalo."]
+  opposition: ["Lo que quieres y lo que otros esperan chocan en {domain}. Busca el punto medio.", "Puede que veas con más claridad un asunto de {domain} al reflejarte en otra persona."]
+
+domain:
+  sun: tus metas y tu voluntad
+  mercury: la comunicación y los papeles
+  venus: el amor y el placer
+  mars: la acción y el deseo
+  jupiter: la confianza y las oportunidades
+  saturn: las responsabilidades y los límites
+  uranus: los cambios y las sorpresas
+  neptune: la intuición y los sueños
+  pluto: las transformaciones profundas
+
+key_moment: "Hacia las {time}, {verb}. {planet_cap} está en tu {ord} casa, la de {topic}. {tone}"
+no_moment: "Hoy la Luna no forma aspectos exactos importantes: es un día de ritmo propio, sin grandes giros."
+
+# ── Совет дня (по дому Луны) ──────────────────────────────────────
+advice:
+  1: ["Ponte tú primero, sin culpa.", "Empieza algo solo porque te apetece.", "Cuida tu imagen: te ayudará a sentirte mejor."]
+  2: ["Haz cuentas antes de comprar.", "Valora lo que ya tienes.", "Dedica tiempo a algo que te dé seguridad."]
+  3: ["Escribe esa respuesta pendiente.", "Pregunta en lugar de suponer.", "Sal a caminar por tu barrio."]
+  4: ["Llama a alguien de tu familia.", "Ordena un rincón de tu casa.", "Quédate en casa si lo necesitas."]
+  5: ["Haz algo solo por diversión.", "Expresa lo que sientes sin miedo al ridículo.", "Dedica un rato a tu afición favorita."]
+  6: ["Termina una tarea antes de empezar otra.", "Come y descansa a tus horas.", "Haz una lista corta y cúmplela."]
+  7: ["Escucha hasta el final antes de opinar.", "Busca un acuerdo, no una victoria.", "Dedica tiempo de calidad a tu pareja."]
+  8: ["Di la verdad, aunque cueste.", "Suelta algo que ya no te sirve.", "Revisa una deuda o un gasto compartido."]
+  9: ["Aprende algo nuevo, aunque sea poco.", "Planea un viaje, aunque sea corto.", "Mira el problema desde lejos."]
+  10: ["Muestra tu trabajo.", "Da un paso concreto hacia tu meta.", "Habla con calma con quien decide."]
+  11: ["Escribe a un amigo.", "Comparte tu idea con el grupo.", "Piensa en lo que quieres para el próximo año."]
+  12: ["Duerme una hora más.", "Desconéctate un rato del móvil.", "Cierra un asunto pendiente antes de empezar otro."]
+
+# ── Вторая фраза темы: по дому Луны (меняется каждые 2–3 дня) ─────
+love_today:
+  1: "Tu estado de ánimo se nota enseguida: muestra lo que sientes sin dramatizar."
+  2: "El cariño hoy se demuestra con detalles concretos más que con promesas."
+  3: "Una conversación ligera puede acercarte a alguien más de lo que esperas."
+  4: "Apetece intimidad en casa, lejos de planes ruidosos."
+  5: "La Luna enciende tu lado romántico: buen día para una cita."
+  6: "Un gesto práctico, como ayudar con una tarea, vale hoy más que mil palabras."
+  7: "La pareja ocupa el centro del día: escucha lo que necesita la otra persona."
+  8: "Las emociones van a fondo; evita los celos y habla con franqueza."
+  9: "Te atrae lo diferente: un plan fuera de lo habitual reaviva la chispa."
+  10: "El trabajo puede robarle tiempo al amor; avisa si vas a llegar tarde."
+  11: "Amistad y amor se mezclan: un plan en grupo puede traer sorpresas."
+  12: "Necesitas espacio propio; no lo confundas con falta de cariño."
+work_today:
+  1: "Toma la iniciativa en lugar de esperar instrucciones."
+  2: "Da prioridad a las tareas con resultados medibles y a las que tienen que ver con dinero."
+  3: "La agenda se llena de mensajes: responde primero lo urgente."
+  4: "Rindes más en un entorno tranquilo; si puedes, trabaja desde casa."
+  5: "Tus ideas creativas tienen buena acogida; preséntalas con entusiasmo."
+  6: "Es un día perfecto para poner orden en lo pendiente."
+  7: "Funcionan mejor las tareas en pareja o con un cliente concreto."
+  8: "Investigar y revisar a fondo da mejores resultados que improvisar."
+  9: "Piensa a largo plazo: formación, contactos en el extranjero, nuevos enfoques."
+  10: "Tu trabajo está a la vista; cuida la puntualidad y las formas."
+  11: "El trabajo en equipo te da más que el esfuerzo en solitario."
+  12: "No es día de exponerse: termina, revisa y prepara."
+money_today:
+  1: "Evita las compras impulsivas solo para darte un gusto."
+  2: "Buen día para revisar cuentas y ajustar el presupuesto."
+  3: "Compara precios antes de pagar; no todas las ofertas lo son."
+  4: "Los gastos de la casa piden atención; planifícalos."
+  5: "El ocio puede salir caro; decide de antemano cuánto vas a gastar."
+  6: "Los pequeños ahorros diarios suman más de lo que crees."
+  7: "Habla claro de dinero con tu pareja o con tus socios."
+  8: "Revisa deudas, préstamos o pagos compartidos."
+  9: "Lo que inviertas en aprender algo útil es dinero bien gastado."
+  10: "Tu reputación profesional puede convertirse en una oportunidad."
+  11: "Un contacto puede darte una pista económica interesante."
+  12: "No prestes dinero ni firmes nada sin leerlo dos veces."
+wellbeing_today:
+  1: "Tu cuerpo reacciona rápido a lo que sientes; respira hondo."
+  2: "Come con calma y elige alimentos sencillos."
+  3: "La mente va acelerada; un paseo corto te ayudará a bajar el ritmo."
+  4: "Necesitas recogerte; un baño caliente o una siesta te recargan."
+  5: "Moverte por diversión te sienta mejor que entrenar por obligación."
+  6: "Cuida los horarios de comida y de sueño: tu cuerpo lo agradecerá."
+  7: "Busca el equilibrio entre dar y recibir; no te olvides de ti."
+  8: "La energía es intensa; libera la tensión con ejercicio o escribiendo."
+  9: "El aire libre y el movimiento te devuelven el optimismo."
+  10: "El estrés del trabajo puede pasarte factura; haz pausas."
+  11: "Compartir una actividad con amigos te carga las pilas."
+  12: "Descansa más de lo habitual; tu cuerpo te lo pide."
+
+# ── Фон дня: самый точный аспект между планетами (орбис < 1.5°) ───
+bg_aspect: "De fondo, {a} y {b} están {aspect_np}. {tone}"
+bg_aspect_np: {conjunction: en conjunción casi exacta, sextile: en sextil casi exacto, square: en cuadratura casi exacta, trine: en trígono casi exacto, opposition: en oposición casi exacta}
+bg_tone:
+  soft: "Se favorece todo lo que une {domain_a} con {domain_b}."
+  hard: "Cuidado con la tensión entre {domain_a} y {domain_b}."
+  conj: "Van de la mano {domain_a} y {domain_b}."
+
+# ══ НЕДЕЛЯ И МЕСЯЦ ══════════════════════════════════════════════════
+# Солнце в солнечном доме: главный фон периода (2 варианта: недели чередуют, месяц берёт по номеру месяца)
+period_sun:
+  1: ["El Sol recorre tu primera casa: es tu temporada. Tienes más energía y ganas de empezar cosas a tu manera.", "Con el Sol en tu primera casa, todo invita a ponerte en el centro: tu imagen, tu salud y tus planes personales."]
+  2: ["El Sol pasa por tu segunda casa: el foco está en el dinero, los recursos y lo que de verdad valoras.", "Con el Sol en tu segunda casa, es tiempo de consolidar: ingresos, ahorro y seguridad material."]
+  3: ["El Sol ilumina tu tercera casa: es una etapa de mucha comunicación, trámites, mensajes y desplazamientos cortos.", "Con el Sol en tu tercera casa aprendes rápido y te expresas mejor. Buen momento para escribir, estudiar o negociar."]
+  4: ["El Sol está en tu cuarta casa: la familia, el hogar y tus raíces piden atención.", "Con el Sol en tu cuarta casa, el periodo invita a mirar hacia dentro y cuidar tu espacio privado."]
+  5: ["El Sol recorre tu quinta casa: es temporada de disfrutar, crear, enamorarte y jugar.", "Con el Sol en tu quinta casa tu lado creativo y romántico se enciende. Date permiso para el placer."]
+  6: ["El Sol pasa por tu sexta casa: toca ordenar la rutina, el trabajo diario y la salud.", "Con el Sol en tu sexta casa, los pequeños hábitos marcan la diferencia. Organízate y cuida el cuerpo."]
+  7: ["El Sol ilumina tu séptima casa: la pareja, los socios y los acuerdos ocupan el primer plano.", "Con el Sol en tu séptima casa, los demás te muestran lo que necesitas ver. Es un periodo para colaborar."]
+  8: ["El Sol está en tu octava casa: es una etapa intensa, de transformación, intimidad y finanzas compartidas.", "Con el Sol en tu octava casa toca soltar lo que ya no sirve y mirar de frente los temas de confianza y dinero común."]
+  9: ["El Sol recorre tu novena casa: viajes, estudios y nuevas ideas amplían tu horizonte.", "Con el Sol en tu novena casa buscas sentido y aventura. Buen periodo para formarte o salir de lo conocido."]
+  10: ["El Sol pasa por tu décima casa: tu carrera y tu reputación están bajo el foco.", "Con el Sol en tu décima casa, es momento de mostrar resultados y avanzar en tus metas profesionales."]
+  11: ["El Sol ilumina tu undécima casa: los amigos, los grupos y los planes de futuro te dan impulso.", "Con el Sol en tu undécima casa, tu red de contactos es tu mejor recurso. Comparte tus proyectos."]
+  12: ["El Sol está en tu duodécima casa: es un periodo de cierre, descanso y preparación antes de tu nuevo ciclo.", "Con el Sol en tu duodécima casa conviene bajar el ritmo, cerrar asuntos pendientes y escuchar tu intuición."]
+
+sun_ingress: "El {date}, el Sol entra {sign_in} y pasa a tu {ord} casa: el foco se desplaza hacia {topic}."
+
+lunation_line:
+  new: "El {date} hay luna nueva {sign_in}, en tu {ord} casa."
+  full: "El {date} hay luna llena {sign_in}, en tu {ord} casa."
+lunation_new:
+  1: "Es el mejor momento del mes para empezar algo personal: un hábito, un proyecto o un cambio de imagen."
+  2: "Siembra una intención relacionada con el dinero: un plan de ahorro, un precio nuevo o una fuente de ingresos."
+  3: "Abre conversaciones, apúntate a un curso corto o empieza a escribir aquello que tienes pendiente."
+  4: "Buen arranque para temas de casa y familia: una mudanza, un arreglo o una reconciliación."
+  5: "Empieza algo que te haga disfrutar: una afición, una historia de amor o un proyecto creativo."
+  6: "Ideal para cambiar rutinas: horarios, alimentación, ejercicio o forma de organizar el trabajo."
+  7: "Momento para iniciar una colaboración o dar un paso nuevo en la pareja."
+  8: "Buen comienzo para reorganizar deudas, inversiones o temas de confianza con alguien cercano."
+  9: "Piensa en grande: planea un viaje, retoma una idea que te saque de la rutina o plantéate estudiar algo nuevo."
+  10: "Fija una meta profesional clara y da el primer paso visible para alcanzarla."
+  11: "Comparte tus planes con tu grupo: una nueva amistad o un proyecto colectivo puede empezar ahora."
+  12: "Empieza en silencio: descanso, meditación o un proyecto que todavía no quieres mostrar."
+lunation_full:
+  1: "Lo que sientes sobre tu propia vida sale a la luz. Celebra lo logrado y ajusta lo que no te representa."
+  2: "Culminan asuntos de dinero: un cobro, un gasto o una decisión sobre lo que valoras."
+  3: "Se aclara una conversación o un trámite. Di lo que piensas, pero sin prisa."
+  4: "Los asuntos familiares o del hogar llegan a un momento decisivo. Escucha antes de decidir."
+  5: "Un asunto del corazón o un proyecto creativo llega a su momento de verdad."
+  6: "Se nota el resultado de tus hábitos. Escucha a tu cuerpo y ajusta la rutina."
+  7: "La relación de pareja o una sociedad se pone a prueba. Busca el equilibrio."
+  8: "Salen a la luz temas de confianza o de dinero compartido. Es momento de soltar."
+  9: "Culmina algo relacionado con viajes, estudios o creencias. Verás hasta dónde has llegado."
+  10: "Tu trabajo recibe reconocimiento o pide un cambio de rumbo. Mira tus metas con honestidad."
+  11: "Un grupo, una amistad o un plan de futuro llega a un punto de decisión."
+  12: "Momento de cerrar un ciclo interior. Descansa y deja ir lo que pesa."
+
+
+period_love:  # дом Венеры
+  1: ["Venus en tu primera casa te da encanto y facilidad para atraer: es buen periodo para gustar y gustarte.", "Venus recorre tu signo y suaviza tu manera de relacionarte; las personas se acercan con más facilidad."]
+  2: ["Venus en tu segunda casa te hace buscar estabilidad en el amor: valoras los gestos concretos y la lealtad.", "Con Venus en tu segunda casa, el cariño se demuestra con hechos y con tiempo compartido."]
+  3: ["Venus en tu tercera casa favorece las conversaciones bonitas, los mensajes y las citas cerca de casa.", "Con Venus en tu tercera casa, una palabra amable o una charla ligera pueden abrir puertas en el amor."]
+  4: ["Venus en tu cuarta casa trae armonía al hogar: periodo ideal para la intimidad tranquila y los planes en familia.", "Con Venus en tu cuarta casa, el amor se vive en lo cotidiano y en la casa compartida."]
+  5: ["Venus en tu quinta casa activa el romance: citas, coqueteo y ganas de disfrutar con alguien.", "Con Venus en tu quinta casa el amor se vuelve juego y alegría; es una de las mejores etapas para enamorarse."]
+  6: ["Venus en tu sexta casa muestra el amor en los pequeños cuidados del día a día.", "Con Venus en tu sexta casa, el trabajo o la rutina pueden traerte un encuentro agradable."]
+  7: ["Venus en tu séptima casa favorece la armonía en la relación, los compromisos y las reconciliaciones.", "Con Venus en tu séptima casa, las relaciones fluyen y es más fácil llegar a acuerdos."]
+  8: ["Venus en tu octava casa intensifica el deseo y busca vínculos profundos, sin medias tintas.", "Con Venus en tu octava casa, la confianza y la intimidad ocupan un lugar central en tu vida amorosa."]
+  9: ["Venus en tu novena casa te atrae hacia personas diferentes, de lejos o con otra visión del mundo.", "Con Venus en tu novena casa, un viaje o una charla profunda reavivan el amor."]
+  10: ["Venus en tu décima casa mezcla amor y vida pública: tu encanto ayuda también en el trabajo.", "Con Venus en tu décima casa, tu imagen gana atractivo y alguien importante se fija en ti."]
+  11: ["Venus en tu undécima casa une amistad y amor: un amigo puede convertirse en algo más.", "Con Venus en tu undécima casa, los planes en grupo traen encuentros agradables."]
+  12: ["Venus en tu duodécima casa vuelve el amor discreto, casi secreto; los sentimientos crecen en silencio.", "Con Venus en tu duodécima casa conviene sanar heridas del pasado antes de abrir una nueva historia."]
+period_work:  # дом Меркурия
+  1: ["Mercurio en tu primera casa te hace rápido y convincente: presenta tus ideas sin esperar.", "Con Mercurio en tu signo, eres tú quien marca el ritmo de las conversaciones de trabajo."]
+  2: ["Mercurio en tu segunda casa favorece negociar sueldos, precios y presupuestos.", "Con Mercurio en tu segunda casa, piensa en cómo convertir lo que sabes en ingresos."]
+  3: ["Mercurio en tu tercera casa llena la agenda de llamadas, correos y reuniones cortas.", "Con Mercurio en tu tercera casa, escribir, enseñar o vender se te da especialmente bien."]
+  4: ["Mercurio en tu cuarta casa favorece trabajar desde casa y planificar con calma.", "Con Mercurio en tu cuarta casa, asuntos de vivienda o familia pueden requerir papeles."]
+  5: ["Mercurio en tu quinta casa trae ideas creativas y ganas de proponer algo original.", "Con Mercurio en tu quinta casa, el trabajo que te divierte es el que mejor sale."]
+  6: ["Mercurio en tu sexta casa te hace eficaz con los detalles, las listas y los procesos.", "Con Mercurio en tu sexta casa, organizar el trabajo diario te ahorra mucho tiempo."]
+  7: ["Mercurio en tu séptima casa favorece negociar, firmar acuerdos y tratar con clientes.", "Con Mercurio en tu séptima casa, el trabajo en pareja o con un socio da buenos frutos."]
+  8: ["Mercurio en tu octava casa te da olfato para investigar y resolver asuntos complicados.", "Con Mercurio en tu octava casa, impuestos, seguros o inversiones piden revisión."]
+  9: ["Mercurio en tu novena casa favorece la formación, las publicaciones y la colaboración con personas de otros países.", "Con Mercurio en tu novena casa piensas a largo plazo; anota tu estrategia."]
+  10: ["Mercurio en tu décima casa pone tu trabajo a la vista: comunica tus logros.", "Con Mercurio en tu décima casa, una conversación con un superior puede cambiar las cosas."]
+  11: ["Mercurio en tu undécima casa favorece el trabajo en equipo y los contactos útiles.", "Con Mercurio en tu undécima casa, una idea compartida crece más rápido."]
+  12: ["Mercurio en tu duodécima casa pide trabajar en silencio y revisar lo pendiente.", "Con Mercurio en tu duodécima casa, las mejores ideas llegan cuando te alejas del ruido."]
+period_money:  # дом Юпитера
+  1: ["Júpiter en tu primera casa te da confianza: las oportunidades llegan cuando das el primer paso.", "Con Júpiter en tu signo, es un periodo de crecimiento personal que también se nota en el bolsillo."]
+  2: ["Júpiter en tu segunda casa favorece los ingresos: buen momento para pedir lo que mereces.", "Con Júpiter en tu segunda casa el dinero entra mejor, pero también se gasta con facilidad."]
+  3: ["Júpiter en tu tercera casa trae dinero a través de contactos, ventas o escritura.", "Con Júpiter en tu tercera casa, aprender algo nuevo puede aumentar tus ingresos."]
+  4: ["Júpiter en tu cuarta casa favorece la vivienda: comprar, alquilar o mejorar tu casa.", "Con Júpiter en tu cuarta casa, la familia puede ser un apoyo económico."]
+  5: ["Júpiter en tu quinta casa te anima a aprovechar tus talentos para generar ingresos y a evitar las apuestas.", "Con Júpiter en tu quinta casa el ocio sale caro; pon un límite y disfruta."]
+  6: ["Júpiter en tu sexta casa mejora tus condiciones de trabajo y tus ingresos diarios.", "Con Júpiter en tu sexta casa, más organización se traduce en más dinero."]
+  7: ["Júpiter en tu séptima casa favorece socios y acuerdos económicos.", "Con Júpiter en tu séptima casa, tu pareja o un socio pueden aportar estabilidad."]
+  8: ["Júpiter en tu octava casa favorece créditos, herencias y dinero compartido.", "Con Júpiter en tu octava casa es buen momento para reorganizar deudas."]
+  9: ["Júpiter en tu novena casa trae oportunidades lejos de casa o gracias a tus estudios.", "Con Júpiter en tu novena casa, invertir en formación es una buena apuesta."]
+  10: ["Júpiter en tu décima casa impulsa tu carrera y puede traer un aumento o un ascenso.", "Con Júpiter en tu décima casa, tu reputación profesional vale dinero."]
+  11: ["Júpiter en tu undécima casa trae ingresos a través de amigos, redes y proyectos colectivos.", "Con Júpiter en tu undécima casa, tus contactos son tu mejor capital."]
+  12: ["Júpiter en tu duodécima casa pide prudencia: revisa los gastos que no ves.", "Con Júpiter en tu duodécima casa, guarda una reserva para imprevistos."]
+period_wellbeing:  # дом Марса
+  1: ["Marte en tu primera casa te carga de energía: haz deporte, pero evita las prisas y los golpes.", "Con Marte en tu signo tienes fuerza de sobra; canalízala en algo físico."]
+  2: ["Marte en tu segunda casa pide un ritmo constante; caminar o nadar te sienta bien.", "Con Marte en tu segunda casa, cuida la alimentación y evita comer con prisa."]
+  3: ["Marte en tu tercera casa acelera la mente: desconecta antes de dormir.", "Con Marte en tu tercera casa, conduce con calma y evita discusiones inútiles."]
+  4: ["Marte en tu cuarta casa puede traer tensión en casa; libérala con actividad física.", "Con Marte en tu cuarta casa, ordenar o reformar algo en casa te descarga."]
+  5: ["Marte en tu quinta casa te da ganas de jugar y competir: elige un deporte divertido.", "Con Marte en tu quinta casa, bailar o moverte con alegría es la mejor terapia."]
+  6: ["Marte en tu sexta casa te empuja a trabajar de más: cuida la espalda y haz pausas.", "Con Marte en tu sexta casa, una rutina de ejercicio nueva se mantiene bien."]
+  7: ["Marte en tu séptima casa puede traer roces con otros; descarga la tensión con deporte.", "Con Marte en tu séptima casa, entrenar acompañado te motiva."]
+  8: ["Marte en tu octava casa intensifica todo; prioriza el descanso profundo.", "Con Marte en tu octava casa, evita los riesgos innecesarios."]
+  9: ["Marte en tu novena casa te pide aire libre y movimiento lejos de la rutina.", "Con Marte en tu novena casa, probar un deporte nuevo te devuelve el ánimo."]
+  10: ["Marte en tu décima casa te empuja a rendir: cuidado con el estrés laboral.", "Con Marte en tu décima casa, marca un horario de fin de jornada y respétalo."]
+  11: ["Marte en tu undécima casa favorece el deporte en grupo.", "Con Marte en tu undécima casa, no cargues con los problemas de todos."]
+  12: ["Marte en tu duodécima casa baja tu energía visible: descansa sin culpa.", "Con Marte en tu duodécima casa, el yoga o los estiramientos te ayudan más que el esfuerzo."]
+
+ev_ingress: "El {date}, {planet_nom} entra {sign_in} y pasa a tu {ord} casa, la de {topic}."
+ev_retro: "El {date}, {planet_nom} se vuelve retrógrado en tu {ord} casa: toca revisar en lugar de avanzar."
+ev_direct: "El {date}, {planet_nom} retoma su marcha directa en tu {ord} casa y lo que estaba frenado vuelve a moverse."
+aspect_name: {conjunction: conjunción, sextile: sextil, square: cuadratura, trine: trígono, opposition: oposición}
+
+best_love: "Mejores días para el amor: {days}."
+best_work: "Mejores días para el trabajo: {days}."
+careful: "Días para ir con calma: {days}."
+none_days: "ninguno destacado"
+retro_list: "Planetas retrógrados: {list}."
+retro_item_since: "{planet} (a partir del {date})"
+retro_item_until: "{planet} (hasta el {date})"
+retro_item_all: "{planet}"
+
+period_advice:
+  1: ["Ponte tú primero y empieza lo que llevas tiempo aplazando.", "Cuida tu energía: es tu recurso principal."]
+  2: ["Revisa tus cuentas y decide qué merece tu dinero.", "Valora lo que ya tienes antes de buscar más."]
+  3: ["Responde los mensajes pendientes y aprende algo nuevo.", "Habla claro: una conversación puede ahorrarte semanas."]
+  4: ["Dedica tiempo a tu casa y a tu gente.", "Crea un espacio tranquilo en casa para recargar."]
+  5: ["Haz algo cada semana solo por placer.", "Expresa lo que sientes sin esperar el momento perfecto."]
+  6: ["Ordena tu rutina: horarios, comida y descanso.", "Termina lo empezado antes de abrir frentes nuevos."]
+  7: ["Escucha más y busca acuerdos en lugar de victorias.", "Cuida a tu pareja y a tus socios con gestos concretos."]
+  8: ["Suelta lo que ya no te sirve, con calma y sin culpa.", "Pon en orden las deudas y los temas compartidos."]
+  9: ["Planea algo que te saque de la rutina.", "Invierte en aprender: rinde más de lo que parece."]
+  10: ["Muestra tu trabajo y pide lo que mereces.", "Fija una meta profesional concreta y da el primer paso."]
+  11: ["Rodéate de gente que te impulse.", "Comparte tus planes: alguien puede ayudarte."]
+  12: ["Descansa más y cierra ciclos antes de empezar otros.", "Escucha tu intuición y guarda energía para lo que viene."]
+
+kd_lunation: "{phase} {sign_in} (casa {n})"
+kd_ingress: "{planet} entra {sign_in} (casa {n})"
+kd_retro: "{planet} empieza su retrogradación"
+kd_direct: "{planet} vuelve a su marcha directa"
+kd_aspect: "{a} y {b}: {aspect}"
+
+domain_short:
+  sun: tus metas
+  mercury: la comunicación
+  venus: el amor
+  mars: la acción
+  jupiter: las oportunidades
+  saturn: las responsabilidades
+  uranus: los cambios
+  neptune: la intuición
+  pluto: las transformaciones
+
+week_line: "{label}: la Luna recorre tus casas {houses} ({kws})."
+and: "y"
+weeks_title: Semana a semana
+
+house_kw: [tú, dinero, mensajes, hogar, amor, rutina, pareja, intimidad, viajes, carrera, amigos, descanso]
+
+moon_hint: "{day}, hacia las {time}, {verb}: {hint}."
+hints:
+  love:  {soft: ["buen momento para una cita o un gesto cariñoso", "las palabras sinceras llegan mejor"], hard: ["evita reproches y celos", "evita sacar conclusiones precipitadas sobre tu relación"]}
+  work:  {soft: ["buen momento para reunirte y enviar mensajes importantes", "las ideas fluyen; preséntalas"], hard: ["revisa antes de enviar y evita discutir por escrito", "posibles malentendidos: confirma los detalles"]}
+  money: {soft: ["buen momento para negociar o pedir algo", "una pequeña oportunidad merece tu atención"], hard: ["evita las compras impulsivas", "no prometas más de lo que puedes pagar"]}
+  wellbeing: {soft: ["tienes mucha energía, buen momento para hacer deporte", "buen momento para incorporar más movimiento a tu rutina"], hard: ["ve con calma y evita prisas y riesgos", "baja el ritmo si notas tensión"]}
+
+# ── Правки по проверке 07.12.2026 ──
+moon_short:
+  1: "buen momento para ocuparte de ti y de tus iniciativas"
+  2: "buen momento para ordenar el dinero y los recursos"
+  3: "buen momento para mensajes, trámites y recados"
+  4: "buen momento para la casa y la familia"
+  5: "buen momento para el amor, el placer y la creatividad"
+  6: "buen momento para la rutina, el trabajo diario y la salud"
+  7: "buen momento para la pareja y los acuerdos"
+  8: "un tiempo intenso, propicio para afianzar la confianza"
+  9: "buen momento para las ideas, los estudios y los viajes"
+  10: "buen momento para centrarte en tu vida profesional y tus responsabilidades"
+  11: "buen momento para ver a tus amistades y hacer planes de futuro"
+  12: "buen momento para descansar y cerrar asuntos pendientes"
+moon_seg: "{days}: la Luna está en tu {ord} casa, {short}."
+aspect_exact: {conjunction: forman una conjunción exacta, sextile: forman un sextil exacto, square: forman una cuadratura exacta, trine: forman un trígono exacto, opposition: forman una oposición exacta}
+ev_aspect: "El {date}, {a} y {b} {aspect_exact}. {tone}"
+best_love_1: "Mejor día para el amor: {days}."
+best_work_1: "Mejor día para el trabajo: {days}."
+careful_1: "Día para ir con calma: {days}."
+pair_tone:
+  sun-mercury: {soft: "Tus ideas y tu voluntad van de la mano: buen momento para explicar lo que quieres."}
+  sun-venus: {soft: "Tu encanto brilla: buen momento para cuidarte y acercarte a los demás."}
+  sun-mars: {soft: "Es un buen momento para dar un paso hacia tus metas.", hard: "Ojo con la impaciencia: no fuerces las cosas ni a las personas."}
+  sun-jupiter: {soft: "La confianza crece: buen momento para pedir, proponer o ampliar planes.", hard: "Cuidado con prometer de más o con el exceso de optimismo."}
+  sun-saturn: {soft: "La constancia da frutos: buen momento para comprometerte con un plan serio.", hard: "Pueden aparecer obstáculos o cansancio; avanza paso a paso."}
+  sun-uranus: {soft: "Un cambio inesperado puede abrirte una puerta: prueba algo nuevo.", hard: "Los imprevistos alteran tus planes; deja margen para cambiar."}
+  sun-neptune: {soft: "Tu intuición y tu creatividad están despiertas: escúchalas.", hard: "Puede faltar claridad; no decidas nada importante sin comprobar los datos."}
+  sun-pluto: {soft: "Tienes fuerza para transformar algo que ya no funciona.", hard: "Evita las luchas de poder y no intentes controlarlo todo."}
+  mercury-venus: {soft: "Las palabras amables abren puertas: buen momento para una conversación delicada.", hard: "Cuida el tono: una frase dicha a la ligera puede doler."}
+  mercury-mars: {soft: "Piensas rápido y hablas claro: ideal para negociar o defender una idea.", hard: "Las discusiones se encienden con facilidad; cuenta hasta diez antes de responder."}
+  mercury-jupiter: {soft: "Buen momento para planes, estudios y conversaciones que amplían horizontes.", hard: "Cuidado con prometer de más o pasar por alto los detalles."}
+  mercury-saturn: {soft: "La mente está centrada: buen momento para trámites, contratos y decisiones serias.", hard: "Pueden llegar respuestas lentas o negativas; ten paciencia."}
+  mercury-uranus: {soft: "Ideas brillantes y soluciones originales: anótalas.", hard: "Si cambian los planes, cuida cómo lo comunicas."}
+  mercury-neptune: {soft: "Déjate guiar por tu intuición al elegir las palabras.", hard: "Riesgo de malentendidos: confirma los detalles por escrito."}
+  mercury-pluto: {soft: "Vas al fondo de las cosas: buen momento para investigar o tener una charla profunda.", hard: "Evita las palabras hirientes y cualquier intento de manipulación."}
+  venus-mars: {soft: "El deseo y el cariño van de la mano: buen momento para el amor.", hard: "La atracción es fuerte, pero también los roces; busca el equilibrio."}
+  venus-jupiter: {soft: "Uno de los mejores momentos para el amor y el disfrute; date un gusto.", hard: "Cuidado con los excesos y los gastos de capricho."}
+  venus-saturn: {soft: "Los vínculos se consolidan: buen momento para compromisos serios.", hard: "Puede haber frialdad o distancia; no lo tomes como algo personal."}
+  venus-uranus: {soft: "Un encuentro o un plan inesperado aporta chispa.", hard: "Cambios repentinos en el amor o en los gastos; no reacciones en caliente."}
+  venus-neptune: {soft: "Romanticismo e inspiración: buen momento para el arte y los gestos tiernos.", hard: "Cuidado con idealizar a alguien o con gastar sin mirar."}
+  venus-pluto: {soft: "La intensidad emocional profundiza los vínculos.", hard: "Pueden aflorar celos o ganas de controlar; habla con sinceridad."}
+  mars-jupiter: {soft: "Energía y confianza: ideal para lanzar un proyecto o hacer deporte.", hard: "No sobreestimes tus fuerzas ni asumas riesgos innecesarios."}
+  mars-saturn: {soft: "Esfuerzo bien dirigido: buen momento para tareas que piden disciplina.", hard: "Posibles bloqueos y frustración; no fuerces lo que no avanza."}
+  mars-uranus: {soft: "Ganas de cambio y de acción: atrévete con algo nuevo.", hard: "Riesgo de accidentes o reacciones bruscas; ve con cuidado."}
+  mars-neptune: {soft: "Deja que la intuición guíe tus actos: buen momento para ayudar a otros.", hard: "Energía baja o dispersa; descansa y no te disperses."}
+  mars-pluto: {soft: "Fuerza y determinación para cambiar algo de raíz.", hard: "Evita los enfrentamientos y las luchas de poder."}
+
+# ── Página «La Luna hoy» ──
+moon_sign_desc:
+  aries: "Con la Luna en Aries el ambiente se vuelve rápido e impaciente. Apetece empezar cosas, decidir sin rodeos y moverse. Es buen momento para tomar la iniciativa, pero conviene no reaccionar en caliente."
+  taurus: "La Luna en Tauro trae calma y ganas de estabilidad. Apetecen la comida rica, la comodidad y las cosas hechas sin prisa. Buen momento para ocuparse del dinero, del cuerpo y de lo concreto."
+  gemini: "Con la Luna en Géminis el día se llena de mensajes, conversaciones y curiosidad. La mente salta de un tema a otro. Ideal para hablar, aprender y resolver trámites cortos."
+  cancer: "La Luna en Cáncer, su propio signo, vuelve las emociones más intensas y protectoras. Apetece estar en casa y con la familia. Buen momento para cuidar y dejarse cuidar."
+  leo: "Con la Luna en Leo hay ganas de brillar, de divertirse y de recibir reconocimiento. El ambiente es generoso y algo teatral. Buen momento para crear, celebrar y expresar lo que sientes."
+  virgo: "La Luna en Virgo pide orden y detalle. Apetece organizar, limpiar y mejorar lo cotidiano. Buen momento para la salud, las rutinas y el trabajo bien hecho."
+  libra: "Con la Luna en Libra se busca armonía, belleza y compañía. Las relaciones y los acuerdos pasan al primer plano. Buen momento para negociar, embellecer el entorno y evitar conflictos."
+  scorpio: "La Luna en Escorpio intensifica las emociones y lleva a mirar bajo la superficie. Nada se vive a medias. Buen momento para hablar con franqueza, investigar y soltar lo que pesa."
+  sagittarius: "Con la Luna en Sagitario el ánimo se vuelve optimista y aventurero. Apetece aprender, viajar y salir de lo conocido. Buen momento para planes amplios y conversaciones que inspiran."
+  capricorn: "La Luna en Capricornio trae seriedad y sentido práctico. Las emociones se contienen y se piensa en las metas. Buen momento para el trabajo constante y los compromisos."
+  aquarius: "Con la Luna en Acuario el ambiente es más mental, original y social. Apetecen las ideas nuevas, los amigos y la libertad. Buen momento para proyectos en grupo y soluciones creativas."
+  pisces: "La Luna en Piscis aumenta la sensibilidad, la intuición y la imaginación. Las fronteras se difuminan. Buen momento para descansar, crear, meditar y ayudar a otros."
+moon_page_aspects: Aspectos de la Luna hoy
+moon_page_next: Próximas fases
+moon_page_signs: Tu horóscopo de hoy
+moon_page_none: Hoy la Luna no forma aspectos exactos con los planetas.

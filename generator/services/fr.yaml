@@ -1,0 +1,171 @@
+# Платные услуги — французский.
+hub:
+  slug: services/
+  title: "Études astrologiques personnalisées | Zodely"
+  meta: "Thème astral, compatibilité, prévisions du mois et de l'année : des études en PDF rédigées à la main à partir de vos données de naissance, reçues en {hours} heures."
+  h1: Études astrologiques personnalisées
+  intro: >-
+    L'horoscope du jour parle de votre signe solaire. Une étude personnelle part de votre date, de
+    votre heure et de votre lieu de naissance : la position exacte de chaque planète dans votre thème.
+    Elle est rédigée à la main et vous arrive en PDF par e-mail en {hours} heures.
+  cta_home: "Études personnalisées"
+  cta_text: "Envie d'aller plus loin que votre signe ? Des études en PDF rédigées à la main avec vos données de naissance."
+  cta_btn: Voir les études
+  cta_month: "Ce texte est le même pour tout le signe. Les prévisions personnelles du mois sont calculées avec votre thème natal : {price} €, reçues en {hours} heures."
+  cta_month_btn: Prévisions personnelles du mois
+
+labels:
+  from: à partir de
+  includes: Ce que vous recevez
+  needs: Les données nécessaires
+  how: Comment ça marche
+  faq: Questions fréquentes
+  order: Passer commande
+  price_note: "TVA incluse · paiement sécurisé par Stripe"
+  more: Voir l'étude
+  other: Autres études
+  steps:
+    - "Vous remplissez le formulaire avec les données de naissance et vous payez par carte via Stripe."
+    - "Une personne calcule votre thème et rédige l'étude à la main. Ce n'est pas un texte automatique."
+    - "Vous recevez le PDF par e-mail en {hours} heures au plus tard. Pensez à regarder vos spams."
+
+form:
+  you: Vos données de naissance
+  partner: Les données de l'autre personne
+  name: Prénom
+  birth_date: Date de naissance
+  birth_time: Heure de naissance
+  time_unknown: Je ne connais pas l'heure exacte
+  time_hint: "Elle figure sur l'acte de naissance. Sans l'heure, on ne peut pas calculer les maisons ni l'ascendant ; le reste de l'étude, oui."
+  birth_place: Lieu de naissance
+  place_hint: "Ville et pays, par exemple : Lyon, France"
+  month: Mois des prévisions
+  question: "Votre question ou thème principal (facultatif)"
+  question_hint: "Par exemple : travail, couple, déménagement. Nous en tiendrons compte dans l'étude."
+  email: E-mail
+  email_hint: Nous y enverrons le PDF.
+  consent: >-
+    J'accepte les <a href="{terms}">conditions</a> et je demande que l'étude soit commencée
+    immédiatement. Je sais qu'une fois l'étude livrée, je perds mon droit de rétractation de 14 jours.
+  submit: "Payer {price} €"
+  secure: "Vous serez dirigé vers la page de paiement Stripe. Nous ne conservons pas les données de votre carte."
+  privacy: "Vos données servent uniquement à préparer l'étude. <a href=\"{privacy}\">Confidentialité</a>."
+  this_month: ce mois-ci
+  next_month: le mois prochain
+
+thanks:
+  slug: merci/
+  title: "Merci pour votre commande | Zodely"
+  h1: Merci ! Votre commande est bien reçue
+  p:
+    - "Dans quelques minutes, vous recevrez un e-mail de confirmation avec votre numéro de commande (ZD-…)."
+    - "L'étude est rédigée à la main et arrivera par e-mail en {hours} heures au plus tard. Si vous ne la voyez pas, regardez vos spams."
+    - "Une donnée était fausse ? Écrivez-nous vite à info@zodely.com en indiquant votre numéro de commande."
+  back: Retour à l'horoscope du jour
+
+products:
+  natal:
+    slug: theme-astral/
+    name: Thème astral
+    short: "Votre caractère, vos talents et vos grands thèmes de vie d'après le ciel de votre naissance."
+    title: "Thème astral personnalisé en PDF, rédigé à la main | Zodely"
+    meta: "Thème astral personnalisé : planètes, maisons et aspects de votre naissance expliqués dans un PDF rédigé à la main. {price} €, reçu en {hours} heures."
+    h1: Thème astral personnalisé
+    lead: >-
+      Votre thème astral est la carte du ciel au moment exact de votre naissance. Nous calculons où se
+      trouvaient le Soleil, la Lune et les planètes et nous expliquons ce que chacun dit de vous, dans
+      une langue claire, sans phrases toutes faites.
+    includes:
+      - "Le dessin de votre thème avec la position des planètes."
+      - "Le Soleil, la Lune et l'ascendant : votre nature, vos émotions, l'image que vous donnez."
+      - "Chaque planète dans son signe et sa maison : amour, travail, argent, communication."
+      - "Les grands aspects entre planètes : vos atouts et vos tensions."
+      - "Une réponse à votre question, si vous l'écrivez dans le formulaire."
+    needs:
+      - "Date, heure et lieu de naissance. L'heure compte pour les maisons et l'ascendant."
+      - "L'e-mail où vous voulez recevoir le PDF."
+    faq:
+      - q: Et si je ne connais pas mon heure de naissance ?
+        a: "Cochez « Je ne connais pas l'heure exacte ». Nous calculerons le thème pour midi et nous vous dirons quelles parties dépendent de l'heure. Les maisons et l'ascendant ne peuvent pas être calculés sans elle."
+      - q: L'étude est-elle automatique ?
+        a: "Non. Le logiciel dessine seulement le thème. Le texte est rédigé par une personne pour votre thème précis."
+      - q: Dans quelle langue arrive-t-elle ?
+        a: "En français, en PDF, à l'adresse e-mail indiquée."
+
+  synastry:
+    slug: compatibilite-amoureuse/
+    name: Compatibilité amoureuse
+    short: "Deux thèmes comparés : attirance, communication, points de friction."
+    title: "Compatibilité amoureuse par thème astral (synastrie) en PDF | Zodely"
+    meta: "Étude de compatibilité amoureuse : deux thèmes astraux comparés à la main. Amour, communication et conflits dans un PDF. {price} €, en {hours} heures."
+    h1: Compatibilité amoureuse (synastrie)
+    lead: >-
+      La synastrie compare deux thèmes astraux planète par planète. Elle montre ce qui vous attire,
+      où vous vous comprenez sans mots et quels sujets peuvent créer des frictions, pour en parler à temps.
+    includes:
+      - "Les deux thèmes comparés sur un même dessin."
+      - "Vénus et Mars : attirance, désir et façon d'aimer de chacun."
+      - "La Lune et Mercure : émotions, vie à deux et communication."
+      - "Les aspects tendus entre les thèmes et comment les vivre."
+      - "Une réponse à votre question, si vous l'écrivez."
+    needs:
+      - "Date, heure et lieu de naissance des deux personnes."
+      - "L'e-mail où vous voulez recevoir le PDF."
+    faq:
+      - q: Est-ce valable aussi pour une amitié ou la famille ?
+        a: "Oui. Indiquez-le dans la question et nous centrerons l'étude sur ce type de relation."
+      - q: L'autre personne doit-elle être au courant ?
+        a: "Nous avons seulement besoin de ses données de naissance. Nous vous conseillons de les utiliser avec son accord."
+      - q: L'étude dit-elle si la relation va marcher ?
+        a: "Nous ne faisons ni promesses ni prédictions de ce genre. L'étude décrit des tendances pour mieux vous comprendre."
+
+  month:
+    slug: previsions-du-mois/
+    name: Prévisions personnelles du mois
+    short: "Les transits du mois sur votre thème natal, avec les dates clés."
+    title: "Prévisions du mois personnalisées selon votre thème astral | Zodely"
+    meta: "Prévisions personnelles du mois : les transits sur votre thème natal, avec les dates clés pour l'amour, le travail et l'argent. {price} €, en {hours} heures."
+    h1: Prévisions personnelles du mois
+    lead: >-
+      L'horoscope mensuel de Zodely est le même pour toutes les personnes d'un signe. Les prévisions
+      personnelles sont calculées avec votre propre thème : quelles planètes touchent vos points
+      sensibles ce mois-ci, et à quelles dates.
+    includes:
+      - "Les transits du mois sur votre thème natal, jour après jour."
+      - "Les dates clés pour l'amour, le travail, l'argent et la santé."
+      - "La nouvelle lune et la pleine lune du mois dans votre thème."
+      - "Des conseils pratiques pour chaque semaine."
+      - "Une réponse à votre question, si vous l'écrivez."
+    needs:
+      - "Date, heure et lieu de naissance."
+      - "Le mois des prévisions : ce mois-ci ou le suivant."
+    faq:
+      - q: Quelle différence avec l'horoscope mensuel gratuit ?
+        a: "Le gratuit est écrit pour un signe. Celui-ci est calculé avec votre date, votre heure et votre lieu de naissance : il ne vaut que pour vous."
+      - q: Puis-je le commander pour le mois prochain ?
+        a: "Oui, choisissez « le mois prochain » dans le formulaire."
+
+  year:
+    slug: previsions-annuelles/
+    name: Prévisions annuelles personnelles
+    short: "Les 12 prochains mois, mois par mois, avec les grands transits de votre année."
+    title: "Prévisions annuelles personnelles : votre année mois par mois | Zodely"
+    meta: "Prévisions annuelles personnelles : les 12 prochains mois selon votre thème natal, mois par mois, avec les grands transits et les dates clés. {price} €, en {hours} heures."
+    h1: Prévisions annuelles personnelles
+    lead: >-
+      Une vue des 12 mois qui suivent votre commande, calculée avec votre thème natal. Pour mieux
+      vous organiser : quand lancer un projet, quand soigner le couple ou l'argent, quand vous reposer.
+    includes:
+      - "Les grands transits de l'année (Jupiter, Saturne et les planètes lentes) sur votre thème."
+      - "Un résumé pour chacun des 12 mois."
+      - "Les périodes de rétrogradation et leur effet pour vous."
+      - "Les dates clés de l'année pour l'amour, le travail et l'argent."
+      - "Une réponse à votre question, si vous l'écrivez."
+    needs:
+      - "Date, heure et lieu de naissance."
+      - "L'e-mail où vous voulez recevoir le PDF."
+    faq:
+      - q: À partir de quel mois ?
+        a: "À partir du mois de votre commande, et pour les 12 mois suivants."
+      - q: Est-ce une révolution solaire ?
+        a: "Nous utilisons les transits sur votre thème natal, que l'on peut commander à tout moment de l'année. Si vous préférez la révolution solaire à partir de votre anniversaire, précisez-le dans la question."

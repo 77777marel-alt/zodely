@@ -1,0 +1,168 @@
+# Испанский: названия, адреса, подписи интерфейса.
+code: es
+locale: es-ES
+tz: Europe/Madrid
+prev_day_for_visitors: true   # Латинская Америка позже Испании: /hoy/ несёт и вчерашний текст
+name: Español
+
+signs:
+  aries:       {name: Aries,       slug: aries,       in: en Aries,       dates: "21 mar – 19 abr"}
+  taurus:      {name: Tauro,       slug: tauro,       in: en Tauro,       dates: "20 abr – 20 may"}
+  gemini:      {name: Géminis,     slug: geminis,     in: en Géminis,     dates: "21 may – 20 jun"}
+  cancer:      {name: Cáncer,      slug: cancer,      in: en Cáncer,      dates: "21 jun – 22 jul"}
+  leo:         {name: Leo,         slug: leo,         in: en Leo,         dates: "23 jul – 22 ago"}
+  virgo:       {name: Virgo,       slug: virgo,       in: en Virgo,       dates: "23 ago – 22 sep"}
+  libra:       {name: Libra,       slug: libra,       in: en Libra,       dates: "23 sep – 22 oct"}
+  scorpio:     {name: Escorpio,    slug: escorpio,    in: en Escorpio,    dates: "23 oct – 21 nov"}
+  sagittarius: {name: Sagitario,   slug: sagitario,   in: en Sagitario,   dates: "22 nov – 21 dic"}
+  capricorn:   {name: Capricornio, slug: capricornio, in: en Capricornio, dates: "22 dic – 19 ene"}
+  aquarius:    {name: Acuario,     slug: acuario,     in: en Acuario,     dates: "20 ene – 18 feb"}
+  pisces:      {name: Piscis,      slug: piscis,      in: en Piscis,      dates: "19 feb – 20 mar"}
+
+bodies:
+  sun: Sol
+  moon: Luna
+  mercury: Mercurio
+  venus: Venus
+  mars: Marte
+  jupiter: Júpiter
+  saturn: Saturno
+  uranus: Urano
+  neptune: Neptuno
+  pluto: Plutón
+
+bodies_nom:
+  sun: el Sol
+  moon: la Luna
+  mercury: Mercurio
+  venus: Venus
+  mars: Marte
+  jupiter: Júpiter
+  saturn: Saturno
+  uranus: Urano
+  neptune: Neptuno
+  pluto: Plutón
+
+bodies_acc:
+  sun: el Sol
+  moon: la Luna
+  mercury: Mercurio
+  venus: Venus
+  mars: Marte
+  jupiter: Júpiter
+  saturn: Saturno
+  uranus: Urano
+  neptune: Neptuno
+  pluto: Plutón
+
+phases:
+  new: Luna nueva
+  waxing_crescent: Luna creciente
+  first_quarter: Cuarto creciente
+  waxing_gibbous: Creciente gibosa
+  full: Luna llena
+  waning_gibbous: Menguante gibosa
+  last_quarter: Cuarto menguante
+  waning_crescent: Luna menguante
+
+months: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+months_slug: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+months_short: [ene, feb, mar, abr, may, jun, jul, ago, sep, oct, nov, dic]
+date_event: "{day} de {month}"
+weekdays: [lunes, martes, miércoles, jueves, viernes, sábado, domingo]
+
+paths:
+  sign_date: "horoscopo/{sign}/{date}/"
+  sign_week: "horoscopo/{sign}/semana/"
+  sign_month: "horoscopo/{sign}/{month}/"
+  sign_today: "horoscopo/{sign}/hoy/"
+  sign_tomorrow: "horoscopo/{sign}/manana/"
+  sign_hub: "signos/{sign}/"
+  moon_today: "luna/hoy/"
+
+ui:
+  title_date: "Horóscopo de {sign} del {date}"
+  meta_date: "Horóscopo de {sign} del {date}: amor, trabajo, dinero y bienestar según la Luna {moon_in} y el cielo real de ese día."
+  title_moon: "La Luna hoy, {date}: fase, signo y aspectos"
+  meta_moon: "Fase lunar, signo de la Luna y aspectos de hoy, {date}, calculados con el cielo real. Próximas lunas nueva y llena."
+  h_moon: La Luna hoy
+  prev_day: Día anterior
+  next_day: Día siguiente
+  moon_link: La Luna hoy
+  title_week: "Horóscopo semanal de {sign}, del {d1} al {d2}"
+  title_month: "Horóscopo de {sign}: {month_name} de {year}"
+  meta_week: "Horóscopo semanal de {sign} del {d1} al {d2}: la Luna día a día, amor, trabajo, dinero y las fechas clave según el cielo real."
+  meta_month: "Horóscopo de {sign} para {month_name} de {year}: lunas nueva y llena, tránsitos, amor, trabajo, dinero y fechas clave."
+  moon_week: La Luna esta semana
+  key_dates: Fechas clave
+  best_days: Los mejores días
+  sky_period: El cielo del periodo
+  month_tab: Mes
+  weekdays_short: [lun, mar, mié, jue, vie, sáb, dom]
+  refund_label: Cancelación y reembolso
+  refund: reembolso del 100 % en la primera hora tras el pago, si el trabajo aún no ha empezado.
+  term_label: Plazo
+  term: el informe se prepara a mano y llega por email en 24 horas.
+  disclaimer_label: Aviso
+  ad: Publicidad
+  sun: Sol
+  site_tagline: Horóscopo diario calculado con el cielo real
+  today: Hoy
+  tomorrow: Mañana
+  week: Semana
+  month: Mes
+  sky_today: El cielo hoy
+  moon: Luna
+  phase: Fase
+  illumination: Iluminación
+  retrograde: Retrógrados
+  none: ninguno
+  until: hasta las
+  moon_changes: "a las {time} entra {sign_in}"
+  love: Amor
+  work: Trabajo
+  money: Dinero
+  wellbeing: Bienestar
+  key_moment: Momento clave
+  advice: Consejo del día
+  choose_sign: Elige tu signo
+  your_sign: Tu signo
+  how_made: >-
+    Texto calculado según la posición real de los planetas y la Luna para esta fecha
+    (hora de {city}). Sin firmas de astrólogos inventados.
+  city: Madrid
+  title_today: "Horóscopo de {sign} para hoy, {date}"
+  title_tomorrow: "Horóscopo de {sign} para mañana, {date}"
+  meta_today: "Horóscopo de {sign} para hoy, {date}: amor, trabajo, dinero y bienestar según la Luna {moon_in} y el cielo real del día."
+  h_sky_table: Posición de los planetas hoy
+  planet: Planeta
+  sign: Signo
+  house_for: "Casa para {sign}"
+  tarot_card: Carta del tarot del día
+  tarot_cta: "¿Tienes una pregunta? Lectura de tarot hecha a mano, −10 % con el código {code}"
+  tarot_btn: Haz tu pregunta
+  services: Servicios de astrología
+  disclaimer: >-
+    Los horóscopos, los informes astrológicos y el tarot son solo entretenimiento.
+    No sustituyen el consejo psicológico, médico, legal ni financiero.
+  made_by: Sitio creado por
+  all_signs: Todos los signos
+  read_more: Leer más
+  date_long: "{weekday}, {day} de {month} de {year}"
+  date_short: "{day} de {month} de {year}"
+  home_title: "Horóscopo de hoy para los 12 signos | Zodely"
+  home_h1: Horóscopo de hoy
+  home_intro: >-
+    Cada día calculamos dónde están la Luna y los planetas y escribimos el horóscopo
+    de los 12 signos a partir de ese cielo. Elige tu signo.
+  remember: Recordaremos tu signo en este dispositivo.
+  moon_until_long: "La Luna está {moon_in} hasta el {date} a las {time}."
+  next_new: Próxima luna nueva
+  next_full: Próxima luna llena
+
+tarot_site:
+  name: Tarot Luna Clara
+  url: https://tarotlunaclara.com/
+  code: LUNA10
+
+maxweb_url: https://maxwebcreative.com/es/
