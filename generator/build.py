@@ -89,6 +89,65 @@ def sign_img(sg: str):
     return None
 
 
+# ---------- лунный календарь и «Луна в знаке» ----------
+_MOON = {}
+
+
+def moon_lang(code: str) -> dict:
+    if code not in _MOON:
+        _MOON[code] = yaml.safe_load((ROOT / "moon" / f"{code}.yaml").read_text(encoding="utf-8"))
+    return _MOON[code]
+
+
+def moon_months(day: dt.date) -> list:
+    """Календари: от START_MONTH до текущего месяца + 2 вперёд."""
+    out, m = [], START_MONTH
+    last = day.replace(day=1)
+    for _ in range(2):
+        last = (last + dt.timedelta(days=32)).replace(day=1)
+    while m <= last:
+        out.append(m)
+        m = (m + dt.timedelta(days=32)).replace(day=1)
+    return out
+
+
+def moon_cal_urls(m: dt.date) -> dict:
+    return {c: url(c, moon_lang(c)["paths"]["calendar"].format(month=month_slug(text.lang(c), m))) for c in LANGS}
+
+
+def moon_sign_urls(sg: str) -> dict:
+    return {c: url(c, moon_lang(c)["paths"]["sign"].format(slug=moon_lang(c)["slugs"][sg])) for c in LANGS}
+
+
+_MOON_SKY = {}
+
+
+def moon_month_sky(m: dt.date, tz: str) -> dict:
+    """Луна по дням месяца (местное время): знак на 00:00, входы в знаки, фаза и освещённость в полдень, главные фазы."""
+    key = (m, tz)
+    if key in _MOON_SKY:
+        return _MOON_SKY[key]
+    import astronomy as A
+    from zoneinfo import ZoneInfo
+    z = ZoneInfo(tz)
+    n = month_days(m)
+    start = dt.datetime(m.year, m.month, 1, tzinfo=z)
+    end = start + dt.timedelta(days=n)
+    changes = [(t.astimezone(z), sg) for t, sg in sky.sign_changes("moon", start, end)]
+    luns = [(t.astimezone(z), k, sg) for t, k, sg in sky.lunations(start, end)]
+    days = []
+    for i in range(n):
+        d0 = start + dt.timedelta(days=i)
+        noon = d0 + dt.timedelta(hours=12)
+        t = sky._t(noon)
+        days.append({"date": d0.date(), "sign": sky.sign_of(sky.longitude("moon", d0)),
+                     "angle": A.MoonPhase(t), "illum": round(A.Illumination(A.Body.Moon, t).phase_fraction * 100),
+                     "ingress": [(tt, sg) for tt, sg in changes if tt.date() == d0.date()],
+                     "lunation": next((k for tt, k, _ in luns if tt.date() == d0.date()), None)})
+    _MOON_SKY[key] = {"days": days, "lunations": luns}
+    return _MOON_SKY[key]
+
+
 def date_slug(L: dict, d: dt.date) -> str:
     months = L.get("months_gen_slug", L["months_slug"])
     return f"{d.day}-{months[d.month - 1]}-{d.year}"
@@ -419,10 +478,87 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
         write(alt[code], env.get_template("moon.html").render(
             **common, alt=alt, canonical=SITE + alt[code], title=title, description=desc,
             moon_text=[text.fix(code, x) for x in moon_text], aspects=asp, lunations=lun, B=B, kind="moon",
+            moon_cal=(moon_lang(code)["ui"]["calendar_link"], moon_cal_urls(day.replace(day=1))[code]),
+            moon_sign_link=(text.fix(code, moon_lang(code)["ui"]["sign_h1"].format(sign=L["signs"][moon_sign]["name"], sign_in=L["signs"][moon_sign]["in"])), moon_sign_urls(moon_sign)[code]),
             ld=jsonld({"@context": "https://schema.org", "@graph": [
                 {"@type": "Article", "headline": title, "inLanguage": L["locale"], "datePublished": f"{day.isoformat()}T00:00:00",
                  "dateModified": now_iso, "author": org, "publisher": org, "mainEntityOfPage": SITE + alt[code]}, crumbs]})))
         sitemap[code].append((alt[code], day))
+
+        # лунный календарь по месяцам и «Луна в знаке»
+        M = moon_lang(code)
+        MU = M["ui"]
+        wd_short = ui.get("weekdays_short") or [w[:3] for w in L["weekdays"]]
+        sign_moon_links = [(L["signs"][s2]["name"], moon_sign_urls(s2)[code]) for s2 in sky.SIGNS]
+        mm = moon_months(day)
+        for i, m in enumerate(mm):
+            alt = moon_cal_urls(m)
+            MS = moon_month_sky(m, L["tz"])
+            mi = m.month - 1
+            fmt = dict(month=L["months"][mi], year=m.year, month_gen=L.get("months_gen", L["months"])[mi],
+                       month_de=M.get("month_de", L["months"])[mi], month_acc=M.get("month_acc", L["months"])[mi])
+            rows = []
+            for d in MS["days"]:
+                ph = L["phases"][d["lunation"] or ["waxing_crescent", "waxing_gibbous", "waning_gibbous", "waning_crescent"][int(d["angle"] // 90) % 4]]
+                rows.append({"day": f'{wd_short[d["date"].weekday()]} {d["date"].day}', "today": d["date"] == day,
+                             "sign": L["signs"][d["sign"]]["name"], "sign_url": moon_sign_urls(d["sign"])[code],
+                             "ingress": [(MU["enters"].format(sign=L["signs"][sg]["name"], sign_in=L["signs"][sg]["in"],
+                                                              time=text.hhmm(tt, code)), moon_sign_urls(sg)[code])
+                                         for tt, sg in d["ingress"]],
+                             "phase": ph, "lunation": bool(d["lunation"]), "illum": d["illum"]})
+            lun = [(text.event_date(L, tt), text.hhmm(tt, code), L["phases"][k], L["signs"][sg]["in"], moon_sign_urls(sg)[code])
+                   for tt, k, sg in MS["lunations"]]
+            title = text.fix(code, MU["cal_title"].format(**fmt))
+            desc = text.fix(code, MU["cal_meta"].format(**fmt))
+            crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + url(code, "")},
+                {"@type": "ListItem", "position": 2, "name": ui["h_moon"], "item": SITE + url(code, L["paths"]["moon_today"])},
+                {"@type": "ListItem", "position": 3, "name": text.fix(code, MU["cal_h1"].format(**fmt)), "item": SITE + alt[code]}]}
+            write(alt[code], env.get_template("moon_calendar.html").render(
+                **common, alt=alt, canonical=SITE + alt[code], title=title, description=desc, M=M, kind="moon-cal",
+                h1=text.fix(code, MU["cal_h1"].format(**fmt)), intro=text.fix(code, MU["cal_intro"].format(**fmt)),
+                rows=rows, lunations=lun, sign_links=sign_moon_links,
+                prev=moon_cal_urls(mm[i - 1])[code] if i > 0 else None,
+                next=moon_cal_urls(mm[i + 1])[code] if i + 1 < len(mm) else None,
+                ld=jsonld({"@context": "https://schema.org", "@graph": [
+                    {"@type": "Article", "headline": title, "inLanguage": L["locale"], "datePublished": f"{m.isoformat()}T00:00:00",
+                     "dateModified": now_iso, "author": org, "publisher": org, "mainEntityOfPage": SITE + alt[code]}, crumbs]})))
+            sitemap[code].append((alt[code], day if m >= cur_month else (m + dt.timedelta(days=month_days(m) - 1))))
+
+        from zoneinfo import ZoneInfo
+        zz = ZoneInfo(L["tz"])
+        t0 = dt.datetime(day.year, day.month, day.day, tzinfo=zz)
+        ch = [(t.astimezone(zz), sg) for t, sg in sky.sign_changes("moon", t0 - dt.timedelta(days=3), t0 + dt.timedelta(days=100))]
+        cal_now = moon_cal_urls(cur_month)[code]
+        for sg in sky.SIGNS:
+            alt = moon_sign_urls(sg)
+            name = L["signs"][sg]["name"]
+            fmt = dict(sign=name, sign_in=L["signs"][sg]["in"])
+            periods = []
+            for j, (t1, s1) in enumerate(ch[:-1]):
+                t2 = ch[j + 1][0]
+                if s1 != sg or t2 < t0:
+                    continue
+                periods.append({"now": t1 <= t0 < t2, "text": text.cap(MU["period"].format(
+                    d1=text.event_date(L, t1), t1=text.hhmm(t1, code), d2=text.event_date(L, t2), t2=text.hhmm(t2, code)))})
+                if len(periods) == 3:
+                    break
+            title = text.fix(code, MU["sign_title"].format(**fmt))
+            desc = text.fix(code, MU["sign_meta"].format(**fmt))
+            crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + url(code, "")},
+                {"@type": "ListItem", "position": 2, "name": ui["h_moon"], "item": SITE + url(code, L["paths"]["moon_today"])},
+                {"@type": "ListItem", "position": 3, "name": text.fix(code, MU["sign_h1"].format(**fmt)), "item": SITE + alt[code]}]}
+            write(alt[code], env.get_template("moon_sign.html").render(
+                **common, alt=alt, canonical=SITE + alt[code], title=title, description=desc, M=M, kind="moon-sign",
+                h1=text.fix(code, MU["sign_h1"].format(**fmt)), next_h=text.fix(code, MU["next_h"].format(**fmt)),
+                T=M["signs"][sg], periods=periods, sign_name=name, sign_dates=L["signs"][sg]["dates"],
+                img=sign_img(sg), og_image=(sign_img(sg) or {}).get("og"), og_type="article", cal_url=cal_now,
+                sign_links=[x for x in sign_moon_links if x[0] != name],
+                ld=jsonld({"@context": "https://schema.org", "@graph": [
+                    {"@type": "Article", "headline": title, "inLanguage": L["locale"], "dateModified": now_iso,
+                     "author": org, "publisher": org, "mainEntityOfPage": SITE + alt[code]}, crumbs]})))
+            sitemap[code].append((alt[code], day))
 
         # неделя (пн–вс, содержит день сборки) и месяцы
         B = text.bank(code)
