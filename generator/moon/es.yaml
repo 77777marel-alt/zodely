@@ -1,0 +1,125 @@
+# Лунный календарь и «Луна в знаке» — испанский
+paths:
+  calendar: "calendario-lunar/{month}/"
+  sign: "luna-en/{slug}/"
+ui:
+  cal_title: "Calendario lunar de {month} de {year}: fases y signos día a día"
+  cal_meta: "Calendario lunar de {month} de {year}: luna nueva, cuarto creciente, luna llena y cuarto menguante, y en qué signo está la Luna cada día, con horas de España."
+  cal_h1: "Calendario lunar de {month} de {year}"
+  cal_intro: "Fases de la Luna y su paso por los signos durante {month} de {year}, calculados con la posición real de la Luna. Las horas son de España peninsular."
+  lunations_h: Fases principales del mes
+  table_h: La Luna día a día
+  th_day: Día
+  th_sign: Signo
+  th_phase: Fase
+  th_light: Luz
+  enters: "entra en {sign} a las {time}"
+  prev: Mes anterior
+  next: Mes siguiente
+  phases_h: Cómo aprovechar cada fase
+  phase_guide:
+    new: "Luna nueva: momento de plantar intenciones. Bien para empezar con calma, apuntar objetivos y descansar."
+    first_quarter: "Cuarto creciente: la energía sube. Bien para actuar, resolver obstáculos y tomar decisiones."
+    full: "Luna llena: todo se ve con más claridad y las emociones están a flor de piel. Bien para cerrar temas y celebrar."
+    last_quarter: "Cuarto menguante: momento de soltar. Bien para ordenar, terminar pendientes y simplificar."
+  sign_title: "La Luna en {sign}: qué significa y próximas fechas"
+  sign_meta: "Qué significa la Luna en {sign}: emociones, amor, trabajo y descanso, para qué es buen momento y cuándo vuelve la Luna a {sign}."
+  sign_h1: "La Luna en {sign}"
+  now_in: "Ahora mismo la Luna está en {sign}, hasta el {date} a las {time}."
+  now_not: "Ahora la Luna está {moon_in}. Volverá a {sign} el {date} a las {time}."
+  next_h: "Próximas fechas de la Luna en {sign}"
+  period: "del {d1}, {t1}, al {d2}, {t2}"
+  good_h: Buen momento para
+  avoid_h: Mejor evitar
+  love_h: Amor y relaciones
+  work_h: Trabajo y dinero
+  body_h: Cuerpo y descanso
+  others_h: La Luna en los demás signos
+  calendar_link: Calendario lunar del mes
+  how: "Fechas calculadas con la posición real de la Luna. Horas de España peninsular."
+slugs: {aries: aries, taurus: tauro, gemini: geminis, cancer: cancer, leo: leo, virgo: virgo, libra: libra, scorpio: escorpio, sagittarius: sagitario, capricorn: capricornio, aquarius: acuario, pisces: piscis}
+signs:
+  aries:
+    intro: "Con la Luna en Aries el ambiente se acelera. Hay ganas de empezar, decidir rápido y moverse. Es un tránsito corto y enérgico: se avanza mucho si se canaliza la impaciencia."
+    good: [empezar un proyecto o una rutina, hacer deporte intenso, tomar una decisión que llevabas tiempo aplazando, defender tu punto de vista con claridad]
+    avoid: [discusiones por impulso, compras precipitadas, conducir con prisa]
+    love: "Atracción directa y poca paciencia para los rodeos. Bien para dar el primer paso; mal momento para conversaciones delicadas que piden calma."
+    work: "Buen empuje para arrancar tareas y presentar ideas. Conviene revisar los detalles antes de enviar nada importante."
+    body: "Energía alta y tendencia a la tensión en la cabeza y la mandíbula. El ejercicio ayuda a descargar; dormir bien, también."
+  taurus:
+    intro: "Con la Luna en Tauro todo va más despacio y se busca lo seguro. Apetece comer bien, estar cómodo y rodearse de cosas bonitas. Es un tránsito estable que favorece la constancia."
+    good: [ordenar las finanzas, cocinar y cuidar la casa, trabajar con las manos, terminar lo que ya está empezado]
+    avoid: [cambios bruscos de planes, gastar por capricho, quedarte atascado por pura terquedad]
+    love: "Se valora la presencia física, el cariño y los pequeños gestos. Bien para una cena tranquila o un plan sencillo en pareja."
+    work: "Productivo para tareas que piden paciencia y método. Buen momento para hablar de dinero con calma."
+    body: "Ganas de comodidad y de buena comida. Un paseo y una cena ligera ayudan a no caer en la pereza."
+  gemini:
+    intro: "Con la Luna en Géminis la mente va rápido. Hay curiosidad, conversaciones, mensajes y ganas de cambiar de tema. Es un buen tránsito para comunicar y aprender."
+    good: [llamar, escribir y responder mensajes pendientes, aprender algo nuevo, hacer trámites y gestiones cortas, salir y ver gente]
+    avoid: [abarcar demasiadas cosas a la vez, prometer sin pensar, decisiones que piden calma]
+    love: "Seduce la conversación y el humor. Bien para hablar de lo que pasa; peor para compromisos serios."
+    work: "Ideal para reuniones, correos, ventas y redes. Conviene apuntar todo, porque la atención se dispersa."
+    body: "Mente inquieta y nervios en las manos y la respiración. Ayudan las pausas y desconectar la pantalla por la noche."
+  cancer:
+    intro: "La Luna está en su signo de casa. Con la Luna en Cáncer las emociones pesan más, se busca seguridad y apetece estar con los tuyos. Es un tránsito íntimo y protector."
+    good: [estar en casa y con la familia, cocinar y cuidar a alguien, ordenar recuerdos y papeles personales, escuchar lo que sientes]
+    avoid: [tomarte las cosas como algo personal, discusiones familiares viejas, decisiones solo por miedo]
+    love: "Necesidad de ternura y de sentirse cuidado. Bien para planes caseros y conversaciones sinceras."
+    work: "Mejor para tareas tranquilas y para cuidar al equipo. Las negociaciones duras cuestan más."
+    body: "Sensibilidad en el estómago cuando hay tensión. Comidas sencillas y un ambiente tranquilo sientan bien."
+  leo:
+    intro: "Con la Luna en Leo hay ganas de brillar, de disfrutar y de que te vean. Sube la creatividad y el buen humor. Es un tránsito generoso y alegre."
+    good: [presentar tu trabajo, celebrar y salir, actividades creativas, jugar con los niños]
+    avoid: [el orgullo herido por poca cosa, gastar para impresionar, querer tener siempre la última palabra]
+    love: "Romanticismo, detalles y ganas de sentirse admirado. Bien para una cita especial o un gesto generoso."
+    work: "Buen momento para liderar, exponer ideas y dar la cara. Reconoce también el mérito de los demás."
+    body: "Energía alta y vitalidad. El corazón y la espalda agradecen moverse y reír."
+  virgo:
+    intro: "Con la Luna en Virgo la atención se va a los detalles. Apetece ordenar, mejorar y ser útil. Es un tránsito práctico, bueno para poner la vida en orden."
+    good: [ordenar y limpiar, organizar la agenda, revisar documentos y cuentas, empezar un hábito saludable]
+    avoid: [la autocrítica excesiva, buscar la perfección en todo, preocuparte por lo que no depende de ti]
+    love: "El cariño se demuestra ayudando. Bien para resolver asuntos prácticos de pareja; cuidado con las críticas."
+    work: "Muy productivo para tareas de precisión, análisis y revisión. Buen momento para corregir errores."
+    body: "Sensibilidad en la digestión cuando hay nervios. Rutinas simples y comida ligera ayudan."
+  libra:
+    intro: "Con la Luna en Libra se busca armonía, belleza y compañía. Apetece compartir, negociar y cuidar las formas. Es un tránsito amable y social."
+    good: [hablar las cosas en pareja o con socios, quedar con amigos, arreglar tu imagen o tu casa, llegar a acuerdos]
+    avoid: [decir que sí para no molestar, aplazar decisiones por indecisión, gastar en caprichos estéticos]
+    love: "Muy favorable para el romance y las reconciliaciones. Bien para una cita bonita."
+    work: "Ideal para negociar, colaborar y cerrar acuerdos. Las decisiones solitarias cuestan más."
+    body: "Busca equilibrio: descanso, agua y un entorno agradable. La zona lumbar pide pausas."
+  scorpio:
+    intro: "Con la Luna en Escorpio las emociones son intensas y profundas. Hay ganas de ir al fondo de las cosas y poca paciencia con lo superficial. Es un tránsito de transformación."
+    good: [investigar y analizar a fondo, cerrar etapas, hablar de temas pendientes de verdad, revisar deudas e inversiones]
+    avoid: [celos y desconfianza, guardar rencor, querer controlarlo todo]
+    love: "Pasión e intensidad. Bien para conversaciones profundas; cuidado con los celos."
+    work: "Buen olfato para descubrir lo que no se ve. Favorable para temas de dinero compartido."
+    body: "Las emociones se acumulan en el cuerpo. Ayudan el agua, el silencio y soltar lo que pesa."
+  sagittarius:
+    intro: "Con la Luna en Sagitario sube el optimismo y las ganas de libertad. Apetece viajar, aprender y ver las cosas en grande. Es un tránsito expansivo y alegre."
+    good: [planear un viaje, estudiar o leer, hacer deporte al aire libre, hablar de planes de futuro]
+    avoid: [prometer más de lo que puedes cumplir, exagerar, gastar de más por entusiasmo]
+    love: "Ganas de aventura y de reír juntos. Bien para un plan diferente; peor para la rutina."
+    work: "Favorable para formación, temas internacionales y visión a largo plazo. Cuida los detalles."
+    body: "Energía para moverse. Caderas y piernas agradecen caminar o estirar."
+  capricorn:
+    intro: "Con la Luna en Capricornio el ánimo se vuelve serio y práctico. Se piensa en responsabilidades, objetivos y resultados. Es un tránsito de esfuerzo y estructura."
+    good: [planificar a largo plazo, trabajar en objetivos concretos, ordenar papeles y finanzas, cumplir compromisos]
+    avoid: [exigirte demasiado, la frialdad con los demás, el pesimismo]
+    love: "Se demuestra el cariño con hechos y compromiso. Bien para hablar de planes serios en pareja."
+    work: "Muy productivo: disciplina, paciencia y foco. Buen momento para tratar con jefes."
+    body: "Tensión en hombros, rodillas y espalda. Descanso y estiramientos ayudan."
+  aquarius:
+    intro: "Con la Luna en Acuario apetece libertad, ideas nuevas y gente distinta. Las emociones se ven con más distancia. Es un tránsito original y social."
+    good: [quedar con amigos o grupos, probar algo nuevo, trabajar con tecnología, pensar soluciones creativas]
+    avoid: [la frialdad emocional, llevar la contraria por sistema, cambios sin pensar]
+    love: "Se valora la amistad y el espacio propio. Bien para planes poco convencionales."
+    work: "Favorable para equipo, redes e innovación. Las tareas repetitivas cuestan más."
+    body: "Nervios inquietos y sueño ligero. Ayudan el aire libre y desconectar."
+  pisces:
+    intro: "Con la Luna en Piscis la sensibilidad y la intuición están al máximo. Apetece soñar, crear y desconectar. Es un tránsito suave, empático y algo disperso."
+    good: [actividades creativas y música, descansar y meditar, ayudar a alguien, escuchar la intuición]
+    avoid: [firmar contratos sin leerlos, evadirte de los problemas, absorber el mal humor ajeno]
+    love: "Romanticismo y empatía. Bien para una velada tranquila; cuidado con idealizar."
+    work: "Mejor para tareas creativas que para números y plazos estrictos. Revisa los detalles."
+    body: "Mucha sensibilidad y necesidad de descanso. Los pies y el sueño piden cuidado."

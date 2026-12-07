@@ -1,0 +1,126 @@
+# Calendrier lunaire et « la Lune en … » — français
+paths:
+  calendar: "calendrier-lunaire/{month}/"
+  sign: "lune-en/{slug}/"
+ui:
+  cal_title: "Calendrier lunaire {month_de} {year} : phases et signes jour par jour"
+  cal_meta: "Calendrier lunaire {month_de} {year} : nouvelle lune, premier quartier, pleine lune, dernier quartier et signe de la Lune chaque jour, heures de Paris."
+  cal_h1: "Calendrier lunaire {month_de} {year}"
+  cal_intro: "Les phases de la Lune et son passage dans les signes en {month} {year}, calculés d'après la position réelle de la Lune. Heures de Paris."
+  lunations_h: Les grandes phases du mois
+  table_h: La Lune jour par jour
+  th_day: Jour
+  th_sign: Signe
+  th_phase: Phase
+  th_light: Lumière
+  enters: "entre {sign_in} à {time}"
+  prev: Mois précédent
+  next: Mois suivant
+  phases_h: Comment profiter de chaque phase
+  phase_guide:
+    new: "Nouvelle lune : le moment de poser ses intentions. Idéal pour démarrer en douceur, noter ses objectifs et se reposer."
+    first_quarter: "Premier quartier : l'énergie monte. Bon moment pour agir, lever les obstacles et trancher."
+    full: "Pleine lune : tout devient plus clair et les émotions sont à fleur de peau. Bon moment pour conclure et célébrer."
+    last_quarter: "Dernier quartier : le temps de lâcher prise. Bon moment pour trier, finir ce qui traîne et simplifier."
+  sign_title: "La Lune en {sign} : signification et prochaines dates"
+  sign_meta: "Ce que signifie la Lune en {sign} : émotions, amour, travail et repos, ce qui est favorable et quand la Lune revient en {sign}."
+  sign_h1: "La Lune en {sign}"
+  now_in: "En ce moment, la Lune est en {sign}, jusqu'au {date} à {time}."
+  now_not: "En ce moment, la Lune est {moon_in}. Elle reviendra en {sign} le {date} à {time}."
+  next_h: "Prochaines dates de la Lune en {sign}"
+  period: "du {d1}, {t1}, au {d2}, {t2}"
+  good_h: Favorable pour
+  avoid_h: Mieux vaut éviter
+  love_h: Amour et relations
+  work_h: Travail et argent
+  body_h: Corps et repos
+  others_h: La Lune dans les autres signes
+  calendar_link: Calendrier lunaire du mois
+  how: "Dates calculées d'après la position réelle de la Lune. Heures de Paris."
+month_de: [de janvier, de février, de mars, d'avril, de mai, de juin, de juillet, d'août, de septembre, d'octobre, de novembre, de décembre]
+slugs: {aries: belier, taurus: taureau, gemini: gemeaux, cancer: cancer, leo: lion, virgo: vierge, libra: balance, scorpio: scorpion, sagittarius: sagittaire, capricorn: capricorne, aquarius: verseau, pisces: poissons}
+signs:
+  aries:
+    intro: "Avec la Lune en Bélier, tout s'accélère. On a envie de commencer, de décider vite et de bouger. C'est un passage court et énergique : on avance beaucoup si l'on canalise l'impatience."
+    good: [lancer un projet ou une nouvelle routine, faire du sport intense, prendre une décision repoussée depuis longtemps, défendre clairement son point de vue]
+    avoid: [les disputes sur un coup de tête, les achats impulsifs, conduire pressé]
+    love: "Attirance directe et peu de patience pour les détours. Bien pour faire le premier pas ; moins pour les conversations délicates qui demandent du calme."
+    work: "Bel élan pour démarrer des tâches et présenter des idées. Relisez les détails avant d'envoyer quoi que ce soit d'important."
+    body: "Énergie haute et tension dans la tête et la mâchoire. Le sport aide à décharger, un bon sommeil aussi."
+  taurus:
+    intro: "Avec la Lune en Taureau, le rythme ralentit et l'on recherche la sécurité. On a envie de bien manger, d'être à son aise et de s'entourer de belles choses. Un passage stable qui favorise la constance."
+    good: [mettre de l'ordre dans ses finances, cuisiner et prendre soin de la maison, travailler de ses mains, terminer ce qui est commencé]
+    avoid: [les changements de plans brusques, les dépenses par caprice, s'entêter par principe]
+    love: "On apprécie la présence, la tendresse et les petits gestes. Idéal pour un dîner tranquille ou un moment simple à deux."
+    work: "Productif pour les tâches qui demandent patience et méthode. Bon moment pour parler d'argent calmement."
+    body: "Besoin de confort et de bonne cuisine. Une promenade et un dîner léger évitent la paresse."
+  gemini:
+    intro: "Avec la Lune en Gémeaux, l'esprit va vite. Curiosité, conversations, messages et envie de changer de sujet. Un bon passage pour communiquer et apprendre."
+    good: [appeler, écrire et répondre aux messages en attente, apprendre quelque chose de nouveau, régler les petites démarches, sortir et voir du monde]
+    avoid: [vouloir tout faire à la fois, promettre sans réfléchir, les décisions qui demandent du recul]
+    love: "La conversation et l'humour séduisent. Bien pour parler de ce qui se passe ; moins pour les engagements sérieux."
+    work: "Idéal pour les réunions, les e-mails, la vente et les réseaux. Notez tout : l'attention se disperse."
+    body: "Esprit agité, nervosité dans les mains et la respiration. Faites des pauses et coupez les écrans le soir."
+  cancer:
+    intro: "La Lune est chez elle. Avec la Lune en Cancer, les émotions pèsent davantage, on cherche la sécurité et l'on a envie d'être avec les siens. Un passage intime et protecteur."
+    good: [rester à la maison et en famille, cuisiner et prendre soin de quelqu'un, trier souvenirs et papiers personnels, écouter ce que l'on ressent]
+    avoid: [tout prendre personnellement, ressortir de vieilles querelles familiales, décider par peur]
+    love: "Besoin de tendresse et d'être choyé. Bien pour une soirée à la maison et des conversations sincères."
+    work: "Plutôt pour les tâches calmes et le soin de l'équipe. Les négociations dures coûtent plus."
+    body: "L'estomac réagit au stress. Repas simples et ambiance calme font du bien."
+  leo:
+    intro: "Avec la Lune en Lion, on a envie de briller, de profiter et d'être vu. Créativité et bonne humeur montent. Un passage généreux et joyeux."
+    good: [présenter son travail, faire la fête et sortir, les activités créatives, jouer avec les enfants]
+    avoid: [l'orgueil blessé pour un rien, dépenser pour impressionner, vouloir toujours avoir le dernier mot]
+    love: "Romantisme, attentions et envie d'être admiré. Bien pour un rendez-vous spécial ou un geste généreux."
+    work: "Bon moment pour mener, exposer ses idées et se montrer. Reconnaissez aussi le mérite des autres."
+    body: "Vitalité élevée. Le cœur et le dos aiment bouger et rire."
+  virgo:
+    intro: "Avec la Lune en Vierge, l'attention va aux détails. On a envie de ranger, d'améliorer et d'être utile. Un passage pratique, idéal pour remettre sa vie en ordre."
+    good: [ranger et nettoyer, organiser son agenda, vérifier documents et comptes, commencer une bonne habitude]
+    avoid: [l'autocritique excessive, viser la perfection partout, s'inquiéter de ce qui ne dépend pas de soi]
+    love: "L'affection passe par l'aide concrète. Bien pour régler les questions pratiques du couple ; attention aux critiques."
+    work: "Très productif pour la précision, l'analyse et la relecture. Bon moment pour corriger les erreurs."
+    body: "La digestion se ressent de la nervosité. Routines simples et repas légers aident."
+  libra:
+    intro: "Avec la Lune en Balance, on recherche l'harmonie, la beauté et la compagnie. On a envie de partager, de négocier et de soigner les formes. Un passage aimable et sociable."
+    good: [discuter en couple ou entre associés, voir des amis, soigner son image ou sa maison, trouver des accords]
+    avoid: [dire oui pour ne pas déranger, reporter par indécision, les achats esthétiques impulsifs]
+    love: "Très favorable à la romance et aux réconciliations. Idéal pour un joli rendez-vous."
+    work: "Parfait pour négocier, collaborer et conclure des accords. Décider seul coûte davantage."
+    body: "Cherchez l'équilibre : repos, eau et cadre agréable. Le bas du dos réclame des pauses."
+  scorpio:
+    intro: "Avec la Lune en Scorpion, les émotions sont intenses et profondes. On veut aller au fond des choses et l'on supporte mal le superficiel. Un passage de transformation."
+    good: [enquêter et analyser en profondeur, clore une étape, aborder enfin les vrais sujets, revoir dettes et placements]
+    avoid: [la jalousie et la méfiance, la rancune, vouloir tout contrôler]
+    love: "Passion et intensité. Bien pour les conversations profondes ; gare à la jalousie."
+    work: "Bon flair pour voir ce qui est caché. Favorable aux questions d'argent partagé."
+    body: "Les émotions s'accumulent dans le corps. L'eau, le silence et le lâcher-prise aident."
+  sagittarius:
+    intro: "Avec la Lune en Sagittaire, l'optimisme et le besoin de liberté grimpent. On a envie de voyager, d'apprendre et de voir grand. Un passage expansif et joyeux."
+    good: [préparer un voyage, étudier ou lire, faire du sport en plein air, parler de projets d'avenir]
+    avoid: [promettre plus qu'on ne peut tenir, exagérer, trop dépenser par enthousiasme]
+    love: "Envie d'aventure et de rire ensemble. Bien pour une sortie différente ; moins pour la routine."
+    work: "Favorable à la formation, à l'international et à la vision à long terme. Soignez les détails."
+    body: "De l'énergie pour bouger. Hanches et jambes apprécient la marche et les étirements."
+  capricorn:
+    intro: "Avec la Lune en Capricorne, l'humeur devient sérieuse et pratique. On pense responsabilités, objectifs et résultats. Un passage d'effort et de structure."
+    good: [planifier à long terme, avancer sur des objectifs concrets, ranger papiers et finances, tenir ses engagements]
+    avoid: [trop exiger de soi, la froideur envers les autres, le pessimisme]
+    love: "L'affection se prouve par des actes et de l'engagement. Bien pour parler de projets sérieux à deux."
+    work: "Très productif : discipline, patience et concentration. Bon moment pour traiter avec la hiérarchie."
+    body: "Tensions dans les épaules, les genoux et le dos. Repos et étirements aident."
+  aquarius:
+    intro: "Avec la Lune en Verseau, on a envie de liberté, d'idées neuves et de gens différents. On regarde ses émotions avec plus de distance. Un passage original et sociable."
+    good: [voir des amis ou un groupe, essayer quelque chose de nouveau, travailler avec la technologie, imaginer des solutions créatives]
+    avoid: [la froideur émotionnelle, contredire par principe, changer sans réfléchir]
+    love: "On apprécie l'amitié et son propre espace. Bien pour des sorties hors des sentiers battus."
+    work: "Favorable au travail d'équipe, aux réseaux et à l'innovation. Les tâches répétitives pèsent."
+    body: "Nervosité et sommeil léger. Le grand air et la déconnexion aident."
+  pisces:
+    intro: "Avec la Lune en Poissons, sensibilité et intuition sont au maximum. On a envie de rêver, de créer et de décrocher. Un passage doux, empathique et un peu flou."
+    good: [les activités créatives et la musique, se reposer et méditer, aider quelqu'un, écouter son intuition]
+    avoid: [signer un contrat sans le lire, fuir les problèmes, absorber la mauvaise humeur des autres]
+    love: "Romantisme et empathie. Bien pour une soirée calme ; attention à idéaliser."
+    work: "Plus adapté aux tâches créatives qu'aux chiffres et aux délais serrés. Vérifiez les détails."
+    body: "Grande sensibilité et besoin de repos. Les pieds et le sommeil demandent de l'attention."
