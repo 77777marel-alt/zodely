@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="head">
+  <p class="date">{{ ui.h_moon }}</p>
+  <h1>{{ h1 }}</h1>
+</section>
+<article class="day">
+  <p class="intro">{{ intro }}</p>
+  <section class="key"><h2>{{ M.ui.lunations_h }}</h2>
+    <ul class="ev">{% for d, t, name, sg_name, sg_url in lunations %}<li><strong>{{ d }}, {{ t }}</strong> · {{ name }} <a href="{{ sg_url }}">{{ sg_name }}</a></li>{% endfor %}</ul>
+  </section>
+  <section class="table mcal">
+    <h2>{{ M.ui.table_h }}</h2>
+    <table>
+      <thead><tr><th>{{ M.ui.th_day }}</th><th>{{ M.ui.th_sign }}</th><th>{{ M.ui.th_phase }}</th><th class="r">{{ M.ui.th_light }}</th></tr></thead>
+      <tbody>{% for r in rows %}<tr{% if r.today or r.lunation %} class="{{ "now" if r.today else "lun" }}"{% endif %}>
+        <td>{{ r.day }}</td>
+        <td><a href="{{ r.sign_url }}">{{ r.sign }}</a>{% for note, u in r.ingress %}<br><small>→ <a href="{{ u }}">{{ note }}</a></small>{% endfor %}</td>
+        <td>{% if r.lunation %}<strong>{{ r.phase }}</strong>{% else %}{{ r.phase }}{% endif %}</td>
+        <td class="r">{{ r.illum }}%</td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </section>
+  <section class="key"><h2>{{ M.ui.phases_h }}</h2>
+    {% for k in ["new", "first_quarter", "full", "last_quarter"] %}<p>{{ M.ui.phase_guide[k] }}</p>{% endfor %}
+  </section>
+  <nav class="pager">{% if prev %}<a href="{{ prev }}">← {{ M.ui.prev }}</a>{% endif %}{% if next %}<a href="{{ next }}">{{ M.ui.next }} →</a>{% endif %}</nav>
+  <p class="how">{{ M.ui.how }}</p>
+</article>
+{% include "_tarot.html" %}
+<nav class="all" aria-label="{{ M.ui.others_h }}">
+  <h2>{{ M.ui.others_h }}</h2>
+  <div>{% for n, u in sign_links %}<a href="{{ u }}">{{ n }}</a>{% endfor %}</div>
+</nav>
+{% endblock %}

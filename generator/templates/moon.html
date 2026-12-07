@@ -21,6 +21,7 @@
 </section>
 <article class="day">
   {% for p in moon_text %}<p class="intro">{{ p }}</p>{% endfor %}
+  {% if moon_cal %}<nav class="moon-links"><a href="{{ moon_sign_link[1] }}">{{ moon_sign_link[0] }} →</a><a href="{{ moon_cal[1] }}">{{ moon_cal[0] }} →</a></nav>{% endif %}
   <section class="key"><h2>{{ B.moon_page_aspects }}</h2>
   {% if aspects %}<ul class="ev">{% for t, x in aspects %}<li><strong>{{ t }}</strong> · {{ x }}</li>{% endfor %}</ul>
   {% else %}<p>{{ B.moon_page_none }}</p>{% endif %}

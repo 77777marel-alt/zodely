@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="head">
+  <p class="date">{{ sign_dates }}</p>
+  <h1>{{ h1 }}</h1>
+</section>
+{% if img %}<picture class="hero"><source type="image/webp" srcset="{{ img.w600 }} 600w, {{ img.w1200 }} 1200w" sizes="(max-width: 700px) 100vw, 680px"><img src="{{ img.w1200 }}" width="1200" height="675" alt="{{ sign_name }}" fetchpriority="high" decoding="async"></picture>{% endif %}
+<article class="day">
+  <p class="intro">{{ T.intro }}</p>
+  <section class="table dates">
+    <h2>{{ next_h }}</h2>
+    <table><tbody>{% for p in periods %}<tr{% if p.now %} class="now"{% endif %}><td>{{ p.text }}</td></tr>{% endfor %}</tbody></table>
+  </section>
+  <section class="key"><h2>{{ M.ui.good_h }}</h2><ul class="ev">{% for x in T.good %}<li>{{ x }}</li>{% endfor %}</ul></section>
+  <section class="key"><h2>{{ M.ui.avoid_h }}</h2><ul class="ev">{% for x in T.avoid %}<li>{{ x }}</li>{% endfor %}</ul></section>
+  <section class="key"><h2>{{ M.ui.love_h }}</h2><p>{{ T.love }}</p></section>
+  <section class="key"><h2>{{ M.ui.work_h }}</h2><p>{{ T.work }}</p></section>
+  <section class="key"><h2>{{ M.ui.body_h }}</h2><p>{{ T.body }}</p></section>
+  <nav class="mlinks"><a href="{{ cal_url }}">{{ M.ui.calendar_link }} →</a><a href="{{ moon_url }}">{{ ui.h_moon }} →</a></nav>
+  <p class="how">{{ M.ui.how }}</p>
+</article>
+{% include "_tarot.html" %}
+{% with cta=cta_general %}{% include "_services_cta.html" %}{% endwith %}
+<nav class="all" aria-label="{{ M.ui.others_h }}">
+  <h2>{{ M.ui.others_h }}</h2>
+  <div>{% for n, u in sign_links %}<a href="{{ u }}">{{ n }}</a>{% endfor %}</div>
+</nav>
+{% endblock %}
