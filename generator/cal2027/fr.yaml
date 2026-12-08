@@ -1,0 +1,40 @@
+paths: {hub: "calendrier-astrologique-2027/", mercury: "mercure-retrograde-2027/", eclipses: "eclipses-2027/", moons: "pleines-lunes-et-nouvelles-lunes-2027/"}
+ui:
+  hub_title: "Calendrier astrologique 2027 : Mercure rétrograde, éclipses et lunes"
+  hub_meta: "Calendrier astrologique 2027 avec dates et heures de Paris : Mercure rétrograde, éclipses de Soleil et de Lune, pleines lunes et nouvelles lunes de l'année."
+  hub_h1: "Calendrier astrologique 2027"
+  hub_lead: "Les dates clés du ciel en 2027, calculées d'après la position réelle des planètes. Heures de Paris."
+  merc_title: "Mercure rétrograde 2027 : dates, signes et effets pour chaque signe"
+  merc_meta: "Mercure rétrograde 2027 : les trois périodes de l'année (février, juin et octobre), le signe concerné, les périodes d'ombre et les effets pour chaque signe."
+  merc_h1: "Mercure rétrograde 2027"
+  merc_lead: "En 2027, Mercure sera rétrograde trois fois. Voici les dates exactes, le signe de chaque période et les jours d'ombre, avant et après."
+  merc_what_h: "Qu'est-ce que Mercure rétrograde ?"
+  merc_what: "Vu depuis la Terre, Mercure semble ralentir puis reculer pendant environ trois semaines, trois ou quatre fois par an. En astrologie, on y associe retards, malentendus, soucis techniques et retours du passé. C'est le moment de relire, corriger et reprendre ; moins de signer ou de lancer à l'aveugle."
+  merc_period: "Du {d1} ({t1}) au {d2} ({t2}), {signs}"
+  merc_shadow: "Ombre préalable dès le {s1} ; ombre postérieure jusqu'au {s2}."
+  merc_tips_h: "Que faire pendant Mercure rétrograde"
+  merc_tips: [Relisez deux fois contrats et documents avant de signer, Faites des sauvegardes et des mises à jour avant le début, Prévoyez de la marge pour les voyages et rendez-vous, "Profitez-en pour terminer, ranger et reprendre ce qui traîne", Exprimez-vous clairement et confirmez l'essentiel par écrit]
+  merc_signs_h: "Effets pour chaque signe"
+  merc_signs_note: "Chaque case indique la maison de votre signe solaire où se déroule la période et le domaine de vie à revoir."
+  ecl_title: "Éclipses 2027 : dates, heures et signes des éclipses de Soleil et de Lune"
+  ecl_meta: "Éclipses 2027 : éclipse annulaire de Soleil le 6 février, éclipse totale de Soleil le 2 août et trois éclipses pénombrales de Lune. Dates, heures de Paris et effets pour chaque signe."
+  ecl_h1: "Éclipses 2027"
+  ecl_lead: "En 2027, il y aura deux éclipses de Soleil et trois éclipses de Lune. La plus attendue est l'éclipse totale de Soleil du 2 août, partielle en France."
+  ecl_kind: {solar_annular: "Éclipse annulaire de Soleil", solar_total: "Éclipse totale de Soleil", solar_partial: "Éclipse partielle de Soleil", solar_hybrid: "Éclipse hybride de Soleil", lunar_penumbral: "Éclipse pénombrale de Lune", lunar_partial: "Éclipse partielle de Lune", lunar_total: "Éclipse totale de Lune"}
+  ecl_row: "{date}, {time} · {sign}"
+  ecl_what_h: "Que signifient les éclipses en astrologie ?"
+  ecl_what: "Les éclipses sont des nouvelles et pleines lunes particulièrement intenses. On y associe des tournants, des débuts et des fins qui se font sentir pendant des mois. Les éclipses de Soleil ouvrent des étapes ; celles de Lune les referment et font remonter émotions et questions en suspens."
+  ecl_spain: "Ne regardez jamais le Soleil sans lunettes spéciales éclipse homologuées."
+  ecl_signs_h: "Effets des éclipses pour chaque signe"
+  moons_title: "Pleines lunes et nouvelles lunes 2027 : dates, heures et signes"
+  moons_meta: "Toutes les pleines lunes et nouvelles lunes de 2027 avec date, heure de Paris et signe, mois par mois. Calendrier lunaire 2027 complet."
+  moons_h1: "Pleines lunes et nouvelles lunes 2027"
+  moons_lead: "Les {n_new} nouvelles lunes et {n_full} pleines lunes de 2027, avec l'heure de Paris et le signe. Le calendrier lunaire détaillé de chaque mois est plus bas."
+  th_date: Date
+  th_phase: Phase
+  th_sign: Signe
+  th_sign_col: Votre signe
+  month_cal: "Calendrier lunaire de {month}"
+  hub_link: "Calendrier astrologique 2027"
+  year_link: "Horoscope 2027 {sign_de}"
+  how: "Calculé d'après la position réelle des planètes. Heures de Paris."

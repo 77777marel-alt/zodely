@@ -1,0 +1,40 @@
+paths: {hub: "calendario-astrologico-2027/", mercury: "mercurio-retrogrado-2027/", eclipses: "eclipses-2027/", moons: "lunas-llenas-y-nuevas-2027/"}
+ui:
+  hub_title: "Calendario astrológico 2027: Mercurio retrógrado, eclipses y lunas"
+  hub_meta: "Calendario astrológico 2027 con fechas y horas de España: Mercurio retrógrado, eclipses de Sol y de Luna, lunas llenas y lunas nuevas del año."
+  hub_h1: "Calendario astrológico 2027"
+  hub_lead: "Las fechas más importantes del cielo en 2027, calculadas con la posición real de los planetas. Horas de España peninsular."
+  merc_title: "Mercurio retrógrado 2027: fechas, signos y cómo afecta a cada signo"
+  merc_meta: "Mercurio retrógrado 2027: las tres fechas del año (febrero, junio y octubre), en qué signo ocurre, periodos de sombra y cómo afecta a cada signo del zodiaco."
+  merc_h1: "Mercurio retrógrado 2027"
+  merc_lead: "En 2027 Mercurio estará retrógrado tres veces. Aquí tienes las fechas exactas, el signo de cada periodo y los días de sombra, antes y después."
+  merc_what_h: "¿Qué es Mercurio retrógrado?"
+  merc_what: "Visto desde la Tierra, Mercurio parece frenar y caminar hacia atrás unas tres semanas, tres o cuatro veces al año. En astrología se asocia con retrasos, malentendidos, problemas técnicos y asuntos del pasado que vuelven. Es buen momento para revisar, corregir y retomar; peor para firmar o estrenar a ciegas."
+  merc_period: "Del {d1} ({t1}) al {d2} ({t2}), {signs}"
+  merc_shadow: "Sombra previa desde el {s1}; sombra posterior hasta el {s2}."
+  merc_tips_h: "Qué hacer durante Mercurio retrógrado"
+  merc_tips: [Revisa contratos y documentos dos veces antes de firmar, Haz copias de seguridad y actualiza tus dispositivos antes de que empiece, "Deja margen en viajes y citas: los retrasos son más probables", "Aprovecha para terminar, ordenar y retomar lo que quedó pendiente", Habla claro y confirma por escrito lo importante]
+  merc_signs_h: "Cómo afecta a cada signo"
+  merc_signs_note: "Cada casilla indica la casa de tu signo solar donde ocurre cada periodo y el área de la vida que toca revisar."
+  ecl_title: "Eclipses 2027: fechas, horas y signos de los eclipses de Sol y de Luna"
+  ecl_meta: "Eclipses 2027: eclipse anular de Sol el 6 de febrero, eclipse total de Sol el 2 de agosto (visible en el sur de España) y tres eclipses penumbrales de Luna. Fechas, horas y efecto en cada signo."
+  ecl_h1: "Eclipses 2027"
+  ecl_lead: "En 2027 habrá dos eclipses de Sol y tres eclipses de Luna. El más esperado es el eclipse total de Sol del 2 de agosto, que será total en el extremo sur de España."
+  ecl_kind: {solar_annular: "Eclipse anular de Sol", solar_total: "Eclipse total de Sol", solar_partial: "Eclipse parcial de Sol", solar_hybrid: "Eclipse híbrido de Sol", lunar_penumbral: "Eclipse penumbral de Luna", lunar_partial: "Eclipse parcial de Luna", lunar_total: "Eclipse total de Luna"}
+  ecl_row: "{date}, {time} · {sign}"
+  ecl_what_h: "¿Qué significan los eclipses en astrología?"
+  ecl_what: "Los eclipses son lunas nuevas y llenas especialmente intensas. Se asocian con giros, comienzos y finales que se notan durante meses. Los eclipses de Sol abren etapas; los de Luna cierran y sacan a la luz emociones y asuntos pendientes."
+  ecl_spain: "El 2 de agosto de 2027 el eclipse será total en el extremo sur de España, en la zona del Estrecho, y parcial en el resto del país. Nunca mires al Sol sin gafas homologadas para eclipses."
+  ecl_signs_h: "Cómo afectan los eclipses a cada signo"
+  moons_title: "Lunas llenas y lunas nuevas 2027: fechas, horas y signos"
+  moons_meta: "Todas las lunas llenas y lunas nuevas de 2027 con fecha, hora de España y signo, mes a mes. Calendario lunar 2027 completo."
+  moons_h1: "Lunas llenas y lunas nuevas 2027"
+  moons_lead: "Las {n_new} lunas nuevas y {n_full} lunas llenas de 2027, con hora de España y el signo en el que ocurren. Abajo tienes el calendario lunar detallado de cada mes."
+  th_date: Fecha
+  th_phase: Fase
+  th_sign: Signo
+  th_sign_col: Tu signo
+  month_cal: "Calendario lunar de {month}"
+  hub_link: "Calendario astrológico 2027"
+  year_link: "Horóscopo 2027 de {sign}"
+  how: "Calculado con la posición real de los planetas. Horas de España peninsular."
