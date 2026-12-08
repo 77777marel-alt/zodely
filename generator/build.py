@@ -175,8 +175,8 @@ def tarot_of_day(d: dt.date) -> str:
 def tarot_img(key: str):
     i = TAROT_KEYS.index(key)
     base = f"/static/img/tarot/{i:02d}-{key}"
-    if (ROOT / "static" / "img" / "tarot" / f"{i:02d}-{key}-800.webp").exists():
-        return {"w400": base + "-400.webp", "w800": base + "-800.webp", "og": base + ".jpg"}
+    if (ROOT / "static" / "img" / "tarot" / f"{i:02d}-{key}-480.webp").exists():
+        return {"w240": base + "-240.webp", "w480": base + "-480.webp", "og": base + ".jpg"}
     return None
 
 
@@ -423,6 +423,8 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
                       autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
+    import hashlib
+    env.globals["css_v"] = {n: hashlib.md5((ROOT / "static" / n).read_bytes()).hexdigest()[:8] for n in ("site.css", "fonts.css")}
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
