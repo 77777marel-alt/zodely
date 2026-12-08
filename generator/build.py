@@ -463,6 +463,14 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
         hours = SVC_PRICES["deadline_hours"]
         hub_url = url(code, V["hub"]["slug"])
         common["cta_general"] = {"text": V["hub"]["cta_text"], "btn": V["hub"]["cta_btn"], "url": hub_url}
+        _OFF = {"es": ("Tu informe personal, hecho a mano", "Listo en {h} horas · PDF por email", "Informes"),
+                "fr": ("Votre rapport personnel, préparé à la main", "Prêt en {h} heures · PDF par e-mail", "Rapports"),
+                "el": ("Η προσωπική σου αναφορά, φτιαγμένη στο χέρι", "Έτοιμη σε {h} ώρες · PDF στο email", "Αναφορές")}[code]
+        common["svc_offer"] = {"h": _OFF[0], "sub": _OFF[1].format(h=hours), "url": hub_url,
+                               "cards": [{"key": k, "name": V["products"][k]["name"], "short": V["products"][k]["short"],
+                                          "price": SVC_PRICES["products"][k]["price"], "url": url(code, V["products"][k]["slug"])}
+                                         for k in SVC_PRICES["order"]]}
+        common["svc_nav"] = (_OFF[2], hub_url)
         cta_month = {"text": V["hub"]["cta_month"].format(price=SVC_PRICES["products"]["month"]["price"], hours=hours),
                      "btn": V["hub"]["cta_month_btn"], "url": url(code, V["products"]["month"]["slug"])}
 
