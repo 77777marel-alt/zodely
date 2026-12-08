@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="head">
+  <p class="date">{{ c.num }}{% if is_today %} · {{ TU.today_badge }}{% endif %}</p>
+  <h1>{{ c.name }}</h1>
+</section>
+<article class="day tarot">
+  {% include "_tarot_card_img.html" %}
+  <p class="kw">{% for k in c.keywords %}<span>{{ k }}</span>{% endfor %}</p>
+  <section class="key"><h2>{{ TU.meaning_h }}</h2><p>{{ c.meaning }}</p></section>
+  <section class="key"><h2>{{ TU.love_h }}</h2><p>{{ c.love }}</p></section>
+  <section class="key"><h2>{{ TU.work_h }}</h2><p>{{ c.work }}</p></section>
+  <section class="key"><h2>{{ TU.advice_h }}</h2><p>{{ c.advice }}</p></section>
+  <nav class="mlinks">{% if prev %}<a href="{{ prev.url }}">← {{ prev.name }}</a>{% endif %}{% if next %}<a href="{{ next.url }}">{{ next.name }} →</a>{% endif %}</nav>
+  <nav class="mlinks"><a href="{{ day_url }}">{{ TU.day_link }} →</a><a href="{{ hub_url }}">{{ TU.hub_link }} →</a></nav>
+  <p class="how">{{ TU.note }}</p>
+</article>
+{% include "_tarot.html" %}
+{% endblock %}

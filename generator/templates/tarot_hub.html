@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="head">
+  <h1>{{ TU.hub_h1 }}</h1>
+</section>
+<article class="day">
+  <p class="intro">{{ TU.hub_lead }}</p>
+  <div class="tgrid">{% for c in cards %}<a href="{{ c.url }}">{% with small=true %}{% include "_tarot_card_img.html" %}{% endwith %}<span class="n">{{ c.num }} · {{ c.name }}</span></a>{% endfor %}</div>
+  <nav class="mlinks"><a href="{{ day_url }}">{{ TU.day_link }} →</a></nav>
+  <p class="how">{{ TU.note }}</p>
+</article>
+{% include "_tarot.html" %}
+{% endblock %}

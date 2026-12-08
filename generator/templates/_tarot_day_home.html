@@ -1,0 +1,9 @@
+{% if tday %}<section class="tday-home">
+  <a href="{{ tday.day_url }}">{% with c=tday.card, small=true %}{% include "_tarot_card_img.html" %}{% endwith %}</a>
+  <div>
+    <p class="eyebrow">{{ TU.home_h }}</p>
+    <h2><a href="{{ tday.day_url }}">{{ tday.card.name }}</a></h2>
+    <p>{{ tday.card.advice }}</p>
+    <a class="more" href="{{ tday.day_url }}">{{ TU.home_more }} →</a>
+  </div>
+</section>{% endif %}

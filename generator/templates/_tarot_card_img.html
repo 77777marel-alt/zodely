@@ -1,0 +1,1 @@
+{% if c.img %}<picture class="tcard{{ ' small' if small else '' }}"><source type="image/webp" srcset="{{ c.img.w400 }} 400w, {{ c.img.w800 }} 800w" sizes="{{ '160px' if small else '(max-width: 700px) 70vw, 360px' }}"><img src="{{ c.img.w800 }}" width="800" height="1200" alt="{{ c.name }}" {% if small %}loading="lazy" {% endif %}decoding="async"></picture>{% endif %}
