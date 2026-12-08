@@ -2,7 +2,7 @@
 :root{--bg:#FFFCF7;--ink:#1C1A17;--text:#2A2620;--muted:#6B6358;--line:#F0E8DC;--card:#FFFFFF;--chip:#F3ECE1;
   --acc:#F26A1B;--acc-ink:#9A3A07;--soft:#FFF0E4;--dark2:#2B2822;--dark-k:#C9BFB1;--dark-h:#FFB27A;--foot:#F5EEE3}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:680px;margin:0 auto;padding:0 16px 8px}
 a{color:#B8430A}a:hover{color:#8A3208}
