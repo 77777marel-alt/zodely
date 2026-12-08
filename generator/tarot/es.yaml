@@ -1,0 +1,227 @@
+# Tarot: «Carta del día» y significado de los 22 Arcanos Mayores — español
+paths:
+  day: "tarot/carta-del-dia/"
+  hub: "tarot/arcanos-mayores/"
+  card: "tarot/{slug}/"
+ui:
+  day_title: "Carta del tarot del día, {date}: {card}"
+  day_meta: "La carta del tarot de hoy, {date}, es {card}: qué significa para el amor, el trabajo y qué consejo te da. Una carta nueva cada día."
+  day_h1: Carta del tarot del día
+  day_lead: "La carta de hoy es {card}."
+  hub_title: "Los 22 Arcanos Mayores del tarot: significado de cada carta"
+  hub_meta: "Significado de los 22 Arcanos Mayores del tarot: del Loco al Mundo. Amor, trabajo y consejo de cada carta, explicado de forma clara."
+  hub_h1: Los 22 Arcanos Mayores
+  hub_lead: "Los Arcanos Mayores son las 22 cartas principales del tarot. Cada una representa una etapa del camino de la vida, desde el Loco, que empieza el viaje, hasta el Mundo, que lo completa."
+  card_title: "{card} en el tarot: significado en el amor, el trabajo y consejo"
+  card_meta: "Qué significa {card} en el tarot: palabras clave, amor, trabajo y el consejo de la carta. Arcano Mayor {num}."
+  keywords_h: Palabras clave
+  meaning_h: Significado
+  love_h: Amor
+  work_h: Trabajo y dinero
+  advice_h: Consejo
+  all_h: Todos los Arcanos Mayores
+  hub_link: Los 22 Arcanos Mayores
+  day_link: Carta del día
+  today_badge: Carta de hoy
+  note: "El tarot es una herramienta de reflexión y entretenimiento. Para una lectura personal sobre tu situación, consulta a una tarotista."
+  home_h: Carta del tarot del día
+  home_more: Ver el significado
+cards:
+  fool:
+    name: El Loco
+    num: "0"
+    slug: el-loco
+    keywords: [comienzos, libertad, espontaneidad]
+    meaning: "El Loco es el inicio del viaje: alguien que da un paso hacia lo desconocido con el corazón abierto. Habla de nuevas oportunidades, de confiar en la vida y de atreverse sin tenerlo todo calculado."
+    love: "Una relación nueva o una forma más libre de vivir la actual. Disfruta sin prisas y sin expectativas rígidas."
+    work: "Un proyecto, un cambio de trabajo o una idea fresca. Buen momento para probar, pero sin arriesgar lo que no puedes perder."
+    advice: "Da el primer paso, aunque no veas todo el camino."
+  magician:
+    name: El Mago
+    num: "I"
+    slug: el-mago
+    keywords: [voluntad, habilidad, acción]
+    meaning: "El Mago tiene sobre la mesa todas las herramientas que necesita. Representa la capacidad de convertir una idea en realidad con concentración y decisión."
+    love: "Iniciativa y seducción. Si quieres algo, dilo con claridad y da el primer paso."
+    work: "Tienes los recursos y el talento. Es momento de presentar, negociar o lanzar."
+    advice: "Usa lo que ya tienes; no esperes a que todo sea perfecto."
+  high-priestess:
+    name: La Sacerdotisa
+    num: "II"
+    slug: la-sacerdotisa
+    keywords: [intuición, silencio, conocimiento interior]
+    meaning: "La Sacerdotisa guarda los secretos y escucha más de lo que habla. Invita a confiar en la intuición y a observar antes de actuar."
+    love: "Sentimientos que aún no se dicen. Observa las señales y no fuerces respuestas."
+    work: "Información que todavía no está a la vista. Estudia, investiga y espera el momento oportuno."
+    advice: "Escucha tu voz interior antes que el ruido de fuera."
+  empress:
+    name: La Emperatriz
+    num: "III"
+    slug: la-emperatriz
+    keywords: [abundancia, creatividad, cuidado]
+    meaning: "La Emperatriz es la fertilidad en todos los sentidos: ideas que crecen, proyectos que dan fruto, belleza y bienestar. Es una carta de cuidado, placer y creatividad."
+    love: "Ternura, armonía y relaciones que florecen. Muy buen momento para cuidar el vínculo."
+    work: "Proyectos creativos que avanzan y resultados que empiezan a llegar."
+    advice: "Cuida lo que quieres que crezca, empezando por ti."
+  emperor:
+    name: El Emperador
+    num: "IV"
+    slug: el-emperador
+    keywords: [estructura, autoridad, estabilidad]
+    meaning: "El Emperador pone orden y reglas. Representa la responsabilidad, la disciplina y la capacidad de construir algo sólido y duradero."
+    love: "Estabilidad y compromiso. Ojo con querer controlarlo todo."
+    work: "Organización, liderazgo y decisiones firmes. Buen momento para poner límites claros."
+    advice: "Pon estructura a tus planes y mantén tu palabra."
+  hierophant:
+    name: El Sumo Sacerdote
+    num: "V"
+    slug: el-sumo-sacerdote
+    keywords: [tradición, enseñanza, valores]
+    meaning: "El Sumo Sacerdote (el Hierofante) es el maestro y la tradición. Habla de aprender de quien sabe, de los valores compartidos y de los caminos ya probados."
+    love: "Relaciones serias, compromiso formal o el apoyo de la familia."
+    work: "Formación, mentores y trabajar dentro de las normas. Un buen consejo puede marcar la diferencia."
+    advice: "Pide consejo a alguien con experiencia."
+  lovers:
+    name: Los Enamorados
+    num: "VI"
+    slug: los-enamorados
+    keywords: [elección, amor, armonía]
+    meaning: "Los Enamorados hablan de amor, pero sobre todo de elecciones del corazón. Invitan a decidir de acuerdo con tus valores y lo que de verdad sientes."
+    love: "Atracción, unión y armonía. Si hay que elegir, elige con sinceridad."
+    work: "Una decisión importante o una buena asociación. Alinea el trabajo con lo que valoras."
+    advice: "Elige con el corazón, pero con los ojos abiertos."
+  chariot:
+    name: El Carro
+    num: "VII"
+    slug: el-carro
+    keywords: [avance, determinación, victoria]
+    meaning: "El Carro avanza con fuerza porque quien lo guía sabe adónde va. Es una carta de logros, movimiento y control sobre fuerzas opuestas."
+    love: "La relación avanza o tú tomas las riendas. Claridad sobre lo que quieres."
+    work: "Progreso, metas alcanzadas y quizá un viaje. Mantén el rumbo."
+    advice: "Fija la dirección y no te desvíes."
+  strength:
+    name: La Fuerza
+    num: "VIII"
+    slug: la-fuerza
+    keywords: [valor, paciencia, dominio de sí]
+    meaning: "La Fuerza no es violencia, sino calma: una mano suave que doma al león. Habla de coraje interior, paciencia y de manejar las emociones con amor."
+    love: "Comprensión y paciencia ganan más que las discusiones."
+    work: "Superas un reto con constancia y serenidad."
+    advice: "La suavidad también es poder."
+  hermit:
+    name: El Ermitaño
+    num: "IX"
+    slug: el-ermitano
+    keywords: [introspección, búsqueda, sabiduría]
+    meaning: "El Ermitaño se aparta del ruido para buscar su propia luz. Invita a la reflexión, a la soledad elegida y a encontrar respuestas dentro de ti."
+    love: "Tiempo para ti o para entender qué buscas de verdad en una relación."
+    work: "Estudio, análisis y trabajo en profundidad. No decidas con prisas."
+    advice: "Tómate un momento de silencio antes de decidir."
+  wheel:
+    name: La Rueda de la Fortuna
+    num: "X"
+    slug: la-rueda-de-la-fortuna
+    keywords: [cambio, ciclos, oportunidad]
+    meaning: "La Rueda gira: lo que estaba abajo sube y lo que estaba arriba baja. Anuncia cambios, giros de suerte y el comienzo de un nuevo ciclo."
+    love: "Un giro inesperado o un encuentro que parece cosa del destino."
+    work: "Oportunidades que aparecen de repente. Estate atento para aprovecharlas."
+    advice: "Acompaña el cambio en vez de resistirte."
+  justice:
+    name: La Justicia
+    num: "XI"
+    slug: la-justicia
+    keywords: [equilibrio, verdad, responsabilidad]
+    meaning: "La Justicia sostiene la balanza y la espada: cada acción tiene su consecuencia. Habla de decisiones justas, honestidad y asuntos legales o contratos."
+    love: "Equilibrio entre dar y recibir. Conversaciones honestas."
+    work: "Contratos, papeles y decisiones que piden objetividad."
+    advice: "Sé honesto contigo y con los demás."
+  hanged-man:
+    name: El Colgado
+    num: "XII"
+    slug: el-colgado
+    keywords: [pausa, otra perspectiva, entrega]
+    meaning: "El Colgado ve el mundo al revés y por eso descubre lo que otros no ven. Es una pausa necesaria, una espera que cambia la forma de mirar las cosas."
+    love: "Una situación en suspenso. Mírala desde el punto de vista del otro."
+    work: "Retrasos que sirven para replantear. No fuerces ahora."
+    advice: "Cambia el ángulo y la respuesta aparecerá."
+  death:
+    name: La Muerte
+    num: "XIII"
+    slug: la-muerte
+    keywords: [final, transformación, renovación]
+    meaning: "A pesar de su nombre, esta carta no habla de muerte física, sino del fin de una etapa. Algo termina para que algo nuevo pueda empezar."
+    love: "Cerrar un capítulo o transformar profundamente la relación."
+    work: "Cambio de etapa: dejar lo que ya no funciona para crecer."
+    advice: "Suelta lo que ya cumplió su ciclo."
+  temperance:
+    name: La Templanza
+    num: "XIV"
+    slug: la-templanza
+    keywords: [equilibrio, moderación, sanación]
+    meaning: "La Templanza mezcla el agua entre dos copas con paciencia. Representa la armonía, la medida justa y la calma que permite que todo encaje."
+    love: "Reconciliación, paciencia y entendimiento mutuo."
+    work: "Colaboración y buen ritmo. Evita los extremos."
+    advice: "Busca el punto medio."
+  devil:
+    name: El Diablo
+    num: "XV"
+    slug: el-diablo
+    keywords: [ataduras, deseo, tentación]
+    meaning: "El Diablo muestra las cadenas que nos atan: hábitos, miedos, dependencias o deseos. Las cadenas están sueltas: reconocerlas es el primer paso para liberarse."
+    love: "Pasión intensa, pero también celos o dependencia. Pregúntate qué te ata."
+    work: "Ojo con el dinero fácil o con situaciones que te quitan libertad."
+    advice: "Mira de frente lo que te ata."
+  tower:
+    name: La Torre
+    num: "XVI"
+    slug: la-torre
+    keywords: [ruptura, sorpresa, liberación]
+    meaning: "La Torre cae de golpe y deja ver lo que no era sólido. Es un cambio brusco, a veces incómodo, que despeja el camino para construir sobre bases reales."
+    love: "Una verdad que sale a la luz o un cambio inesperado."
+    work: "Imprevistos que obligan a reorganizar. Mejor ahora que más tarde."
+    advice: "Reconstruye sobre lo que es verdadero."
+  star:
+    name: La Estrella
+    num: "XVII"
+    slug: la-estrella
+    keywords: [esperanza, inspiración, calma]
+    meaning: "Después de la tormenta llega La Estrella: esperanza, sanación y fe en el futuro. Es una de las cartas más luminosas del tarot."
+    love: "Ilusión renovada y sentimientos sinceros."
+    work: "Inspiración, buenos proyectos y reconocimiento que llega poco a poco."
+    advice: "Confía: lo mejor está por venir."
+  moon:
+    name: La Luna
+    num: "XVIII"
+    slug: la-luna
+    keywords: [intuición, dudas, sueños]
+    meaning: "La Luna ilumina a medias: no todo es lo que parece. Habla de emociones profundas, de intuición, pero también de confusión y miedos que hay que atravesar."
+    love: "Dudas o cosas no dichas. Escucha la intuición, pero comprueba los hechos."
+    work: "Información incompleta. No firmes nada sin leerlo bien."
+    advice: "Avanza despacio hasta que todo se aclare."
+  sun:
+    name: El Sol
+    num: "XIX"
+    slug: el-sol
+    keywords: [alegría, éxito, vitalidad]
+    meaning: "El Sol es la carta más positiva del tarot: alegría, claridad, éxito y energía. Todo se ve con nitidez y las cosas salen bien."
+    love: "Felicidad compartida, relación luminosa y sincera."
+    work: "Éxito, reconocimiento y resultados visibles."
+    advice: "Disfruta y comparte tu luz."
+  judgement:
+    name: El Juicio
+    num: "XX"
+    slug: el-juicio
+    keywords: [despertar, llamada, renacer]
+    meaning: "El Juicio es una llamada a despertar. Habla de hacer balance, perdonar el pasado y responder a una nueva vocación o etapa."
+    love: "Segundas oportunidades o una decisión importante sobre la relación."
+    work: "Una nueva llamada profesional. Evalúa y decide."
+    advice: "Escucha la llamada y responde."
+  world:
+    name: El Mundo
+    num: "XXI"
+    slug: el-mundo
+    keywords: [plenitud, logro, cierre de ciclo]
+    meaning: "El Mundo cierra el viaje de los Arcanos Mayores: realización, plenitud y un ciclo completado con éxito. Todo encaja."
+    love: "Una relación plena o una etapa que culmina felizmente."
+    work: "Metas cumplidas, reconocimiento y, a veces, viajes o proyectos internacionales."
+    advice: "Celebra lo conseguido antes de empezar lo siguiente."

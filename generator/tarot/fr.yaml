@@ -1,0 +1,227 @@
+# Tarot : « Carte du jour » et signification des 22 Arcanes majeurs — français
+paths:
+  day: "tarot/carte-du-jour/"
+  hub: "tarot/arcanes-majeurs/"
+  card: "tarot/{slug}/"
+ui:
+  day_title: "Carte de tarot du jour, {date} : {card}"
+  day_meta: "La carte de tarot du jour, {date}, est {card} : ce qu'elle annonce pour l'amour, le travail et son conseil. Une nouvelle carte chaque jour."
+  day_h1: Carte de tarot du jour
+  day_lead: "La carte du jour est {card}."
+  hub_title: "Les 22 Arcanes majeurs du tarot : signification de chaque carte"
+  hub_meta: "Signification des 22 Arcanes majeurs du tarot, du Mat au Monde : amour, travail et conseil de chaque carte, expliqués simplement."
+  hub_h1: Les 22 Arcanes majeurs
+  hub_lead: "Les Arcanes majeurs sont les 22 grandes cartes du tarot. Chacune représente une étape du chemin de vie, du Mat qui part à l'aventure jusqu'au Monde qui l'accomplit."
+  card_title: "{card} au tarot : signification en amour, au travail et conseil"
+  card_meta: "Que signifie {card} au tarot : mots-clés, amour, travail et conseil de la carte. Arcane majeur {num}."
+  keywords_h: Mots-clés
+  meaning_h: Signification
+  love_h: Amour
+  work_h: Travail et argent
+  advice_h: Conseil
+  all_h: Tous les Arcanes majeurs
+  hub_link: Les 22 Arcanes majeurs
+  day_link: Carte du jour
+  today_badge: Carte du jour
+  note: "Le tarot est un outil de réflexion et de divertissement. Pour un tirage personnel sur votre situation, consultez une tarologue."
+  home_h: Carte de tarot du jour
+  home_more: Voir la signification
+cards:
+  fool:
+    name: Le Mat
+    num: "0"
+    slug: le-mat
+    keywords: [commencement, liberté, spontanéité]
+    meaning: "Le Mat part à l'aventure, le cœur ouvert, vers l'inconnu. Il parle de nouvelles occasions, de confiance en la vie et d'audace sans tout calculer."
+    love: "Une nouvelle relation ou une manière plus libre de vivre l'actuelle. Profitez sans attentes rigides."
+    work: "Un projet, un changement de poste ou une idée neuve. Osez, mais sans risquer ce que vous ne pouvez pas perdre."
+    advice: "Faites le premier pas, même sans voir tout le chemin."
+  magician:
+    name: Le Bateleur
+    num: "I"
+    slug: le-bateleur
+    keywords: [volonté, habileté, action]
+    meaning: "Le Bateleur a sur sa table tous les outils nécessaires. Il représente la capacité de transformer une idée en réalité avec concentration et détermination."
+    love: "Initiative et séduction. Si vous voulez quelque chose, dites-le clairement."
+    work: "Vous avez les ressources et le talent : présentez, négociez, lancez."
+    advice: "Servez-vous de ce que vous avez déjà, sans attendre la perfection."
+  high-priestess:
+    name: La Papesse
+    num: "II"
+    slug: la-papesse
+    keywords: [intuition, silence, savoir intérieur]
+    meaning: "La Papesse garde les secrets et écoute plus qu'elle ne parle. Elle invite à faire confiance à l'intuition et à observer avant d'agir."
+    love: "Des sentiments encore tus. Observez les signes sans forcer les réponses."
+    work: "Des informations pas encore visibles. Étudiez et attendez le bon moment."
+    advice: "Écoutez votre voix intérieure plutôt que le bruit extérieur."
+  empress:
+    name: L'Impératrice
+    num: "III"
+    slug: l-imperatrice
+    keywords: [abondance, créativité, douceur]
+    meaning: "L'Impératrice est la fécondité sous toutes ses formes : idées qui grandissent, projets qui portent leurs fruits, beauté et bien-être."
+    love: "Tendresse, harmonie et relation qui s'épanouit."
+    work: "Projets créatifs qui avancent et premiers résultats."
+    advice: "Prenez soin de ce que vous voulez voir grandir, à commencer par vous."
+  emperor:
+    name: L'Empereur
+    num: "IV"
+    slug: l-empereur
+    keywords: [structure, autorité, stabilité]
+    meaning: "L'Empereur met de l'ordre et des règles. Il représente la responsabilité, la discipline et la capacité de bâtir du solide."
+    love: "Stabilité et engagement. Attention à ne pas vouloir tout contrôler."
+    work: "Organisation, leadership et décisions fermes. Posez des limites claires."
+    advice: "Structurez vos projets et tenez parole."
+  hierophant:
+    name: Le Pape
+    num: "V"
+    slug: le-pape
+    keywords: [tradition, transmission, valeurs]
+    meaning: "Le Pape (le Hiérophante) est le maître et la tradition. Il parle d'apprendre auprès de ceux qui savent, de valeurs partagées et de chemins éprouvés."
+    love: "Relation sérieuse, engagement officiel ou soutien de la famille."
+    work: "Formation, mentors et respect des règles. Un bon conseil fera la différence."
+    advice: "Demandez conseil à quelqu'un d'expérimenté."
+  lovers:
+    name: L'Amoureux
+    num: "VI"
+    slug: l-amoureux
+    keywords: [choix, amour, harmonie]
+    meaning: "L'Amoureux parle d'amour, mais surtout de choix du cœur. Il invite à décider selon vos valeurs et ce que vous ressentez vraiment."
+    love: "Attirance, union et harmonie. S'il faut choisir, choisissez sincèrement."
+    work: "Une décision importante ou une belle association."
+    advice: "Choisissez avec le cœur, mais les yeux ouverts."
+  chariot:
+    name: Le Chariot
+    num: "VII"
+    slug: le-chariot
+    keywords: [avancée, détermination, victoire]
+    meaning: "Le Chariot avance avec force parce que celui qui le mène sait où il va. C'est une carte de réussite, de mouvement et de maîtrise."
+    love: "La relation progresse ou vous prenez les rênes."
+    work: "Progrès, objectifs atteints et parfois un voyage. Gardez le cap."
+    advice: "Fixez la direction et ne déviez pas."
+  strength:
+    name: La Force
+    num: "XI"
+    slug: la-force
+    keywords: [courage, patience, maîtrise de soi]
+    meaning: "La Force n'est pas la violence mais le calme : une main douce qui apaise le lion. Elle parle de courage intérieur et de patience."
+    love: "La compréhension gagne plus que les disputes."
+    work: "Vous surmontez un défi avec constance et sérénité."
+    advice: "La douceur est aussi une force."
+  hermit:
+    name: L'Hermite
+    num: "IX"
+    slug: l-hermite
+    keywords: [introspection, recherche, sagesse]
+    meaning: "L'Hermite s'éloigne du bruit pour chercher sa propre lumière. Il invite à la réflexion et à trouver les réponses en soi."
+    love: "Du temps pour vous, ou pour comprendre ce que vous cherchez vraiment."
+    work: "Étude, analyse et travail en profondeur. Ne décidez pas dans la hâte."
+    advice: "Prenez un moment de silence avant de décider."
+  wheel:
+    name: La Roue de Fortune
+    num: "X"
+    slug: la-roue-de-fortune
+    keywords: [changement, cycles, opportunité]
+    meaning: "La Roue tourne : ce qui était en bas monte, ce qui était en haut descend. Elle annonce des changements et un nouveau cycle."
+    love: "Un tournant inattendu ou une rencontre qui semble écrite."
+    work: "Des occasions soudaines. Soyez prêt à les saisir."
+    advice: "Accompagnez le changement au lieu de lui résister."
+  justice:
+    name: La Justice
+    num: "VIII"
+    slug: la-justice
+    keywords: [équilibre, vérité, responsabilité]
+    meaning: "La Justice tient la balance et l'épée : chaque acte a sa conséquence. Elle parle de décisions justes, d'honnêteté, de contrats et de papiers."
+    love: "Équilibre entre donner et recevoir. Conversations honnêtes."
+    work: "Contrats, démarches et décisions qui demandent de l'objectivité."
+    advice: "Soyez honnête avec vous-même et avec les autres."
+  hanged-man:
+    name: Le Pendu
+    num: "XII"
+    slug: le-pendu
+    keywords: [pause, autre regard, lâcher-prise]
+    meaning: "Le Pendu voit le monde à l'envers et découvre ainsi ce que les autres ne voient pas. C'est une pause nécessaire qui change le regard."
+    love: "Une situation en suspens. Regardez-la du point de vue de l'autre."
+    work: "Des retards utiles pour repenser. Ne forcez pas maintenant."
+    advice: "Changez d'angle et la réponse apparaîtra."
+  death:
+    name: L'Arcane sans nom
+    num: "XIII"
+    slug: l-arcane-sans-nom
+    keywords: [fin, transformation, renouveau]
+    meaning: "L'Arcane sans nom, souvent appelé la Mort, ne parle pas de mort physique mais de la fin d'une étape. Quelque chose se termine pour que le nouveau puisse naître."
+    love: "Tourner une page ou transformer profondément la relation."
+    work: "Changement d'étape : laisser ce qui ne fonctionne plus pour grandir."
+    advice: "Laissez partir ce qui a fait son temps."
+  temperance:
+    name: La Tempérance
+    num: "XIV"
+    slug: la-temperance
+    keywords: [équilibre, modération, apaisement]
+    meaning: "La Tempérance verse l'eau d'une coupe à l'autre avec patience. Elle représente l'harmonie, la juste mesure et le calme."
+    love: "Réconciliation, patience et compréhension mutuelle."
+    work: "Collaboration et bon rythme. Évitez les extrêmes."
+    advice: "Cherchez le juste milieu."
+  devil:
+    name: Le Diable
+    num: "XV"
+    slug: le-diable
+    keywords: [liens, désir, tentation]
+    meaning: "Le Diable montre les chaînes qui nous retiennent : habitudes, peurs, dépendances ou désirs. Elles sont lâches : les reconnaître, c'est déjà s'en libérer."
+    love: "Passion intense, mais aussi jalousie ou dépendance."
+    work: "Méfiez-vous de l'argent facile et de ce qui vous ôte votre liberté."
+    advice: "Regardez en face ce qui vous retient."
+  tower:
+    name: La Maison Dieu
+    num: "XVI"
+    slug: la-maison-dieu
+    keywords: [rupture, surprise, libération]
+    meaning: "La Maison Dieu (la Tour) s'effondre d'un coup et révèle ce qui n'était pas solide. Un changement brusque qui dégage la voie pour reconstruire sur du vrai."
+    love: "Une vérité qui éclate ou un changement inattendu."
+    work: "Des imprévus qui obligent à se réorganiser."
+    advice: "Reconstruisez sur ce qui est vrai."
+  star:
+    name: L'Étoile
+    num: "XVII"
+    slug: l-etoile
+    keywords: [espoir, inspiration, sérénité]
+    meaning: "Après la tempête vient l'Étoile : espoir, guérison et confiance en l'avenir. C'est l'une des cartes les plus lumineuses du tarot."
+    love: "Espoir renouvelé et sentiments sincères."
+    work: "Inspiration, beaux projets et reconnaissance qui arrive peu à peu."
+    advice: "Ayez confiance : le meilleur est à venir."
+  moon:
+    name: La Lune
+    num: "XVIII"
+    slug: la-lune
+    keywords: [intuition, doutes, rêves]
+    meaning: "La Lune n'éclaire qu'à moitié : tout n'est pas ce qu'il paraît. Elle parle d'émotions profondes et d'intuition, mais aussi de confusion et de peurs à traverser."
+    love: "Doutes ou non-dits. Écoutez l'intuition, mais vérifiez les faits."
+    work: "Informations incomplètes. Ne signez rien sans bien le lire."
+    advice: "Avancez doucement jusqu'à ce que tout s'éclaircisse."
+  sun:
+    name: Le Soleil
+    num: "XIX"
+    slug: le-soleil
+    keywords: [joie, réussite, vitalité]
+    meaning: "Le Soleil est la carte la plus positive du tarot : joie, clarté, réussite et énergie. Tout devient net et les choses se passent bien."
+    love: "Bonheur partagé, relation lumineuse et sincère."
+    work: "Réussite, reconnaissance et résultats visibles."
+    advice: "Profitez et partagez votre lumière."
+  judgement:
+    name: Le Jugement
+    num: "XX"
+    slug: le-jugement
+    keywords: [éveil, appel, renouveau]
+    meaning: "Le Jugement est un appel à s'éveiller. Il parle de faire le bilan, de pardonner le passé et de répondre à une nouvelle vocation."
+    love: "Seconde chance ou décision importante pour le couple."
+    work: "Un nouvel appel professionnel. Évaluez et décidez."
+    advice: "Écoutez l'appel et répondez-y."
+  world:
+    name: Le Monde
+    num: "XXI"
+    slug: le-monde
+    keywords: [accomplissement, réussite, fin de cycle]
+    meaning: "Le Monde clôt le voyage des Arcanes majeurs : réalisation, plénitude et cycle accompli. Tout s'emboîte."
+    love: "Une relation épanouie ou une étape qui s'achève heureusement."
+    work: "Objectifs atteints, reconnaissance et parfois projets à l'international."
+    advice: "Célébrez ce que vous avez accompli avant de repartir."
