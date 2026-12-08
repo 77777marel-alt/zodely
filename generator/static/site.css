@@ -236,3 +236,10 @@ html.js .rv.in{opacity:1;transform:none}
 /* светлая полоса неба на страницах знаков */
 .sky-row{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 34px -28px rgba(60,40,20,.35)}
 .sky-row .k{color:var(--muted)}.sky-row .h{color:var(--acc-ink)}
+
+/* картинки платных отчётов */
+.svc-card.has-img{padding:0 0 16px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.svc-card.has-img .ci{grid-column:1/-1;display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:10px}
+.svc-card.has-img .n,.svc-card.has-img .d{padding-left:16px}.svc-card.has-img .p{padding-right:16px;grid-row:2 / span 2}
+.svc-card.has-img:hover{transform:translateY(-3px);box-shadow:0 16px 30px -22px rgba(60,40,20,.45)}
+.rimg{display:block;margin:14px 0 4px}.rimg img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 22px 44px -30px rgba(60,40,20,.5)}
