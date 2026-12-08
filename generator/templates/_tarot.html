@@ -1,5 +1,5 @@
 {% if tq and tq.cards|length == 3 %}<aside class="tq">
-  <div class="tq-cards" aria-hidden="true">{% for c in tq.cards %}<img src="{{ c }}" width="240" height="400" alt="" decoding="async">{% endfor %}</div>
+  <div class="tq-cards" aria-hidden="true">{% for c in tq.cards %}<img src="{{ c.s }}" srcset="{{ c.s }} 240w, {{ c.l }} 480w" sizes="(min-width:900px) 190px, 132px" width="240" height="400" alt="" decoding="async">{% endfor %}</div>
   <div class="tq-tx">
     <h2>{{ tq.h }}</h2>
     <p>{{ tq.p }}</p>
