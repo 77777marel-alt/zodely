@@ -875,7 +875,7 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
                     {"@type": "ListItem", "position": 3, "name": text.fix(code, h1), "item": SITE + alt[code]}]}
                 write(alt[code], env.get_template("compat_pair.html").render(
                     **common, alt=alt, canonical=SITE + alt[code], title=title, description=text.fix(code, KU["meta"].format(**fm)),
-                    K=K, R=R, h1=text.fix(code, h1), score=fm["score"], el_line=K["elements"][ea].capitalize() + " · " + K["elements"][eb].capitalize(),
+                    og_image=(sign_img(a) or {}).get("og"), K=K, R=R, h1=text.fix(code, h1), score=fm["score"], el_line=K["elements"][ea].capitalize() + " · " + K["elements"][eb].capitalize(),
                     intro=text.fix(code, R["intro"].format(**fm)), elem=K["elem_pair"]["-".join(sorted([ea, eb]))],
                     in_love=[K["in_love"][a]] + ([K["in_love"][b]] if a != b else []) + [text.fix(code, text.cap(
                         (KU["give_need"] if a != b else KU["give_need_same"]).format(
