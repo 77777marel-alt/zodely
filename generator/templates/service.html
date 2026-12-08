@@ -3,6 +3,7 @@
 <article class="day svc">
   <p class="sign-label"><a href="{{ hub_url }}">{{ H.h1 }}</a></p>
   <h1>{{ P.h1 }}</h1>
+  {% if rimg %}<picture class="rimg"><source type="image/webp" srcset="{{ rimg.w480 }} 480w, {{ rimg.w960 }} 960w" sizes="(max-width: 700px) 100vw, 680px"><img src="{{ rimg.w960 }}" width="960" height="720" alt="{{ P.name }}" fetchpriority="high" decoding="async"></picture>{% endif %}
   <p class="price-big">{{ price }} €<span>{{ Lb.price_note }}</span></p>
   <p class="intro">{{ P.lead }}</p>
   <section class="list-card dark"><h2>{{ Lb.includes }}</h2><ul>{% for x in P.includes %}<li>{{ x }}</li>{% endfor %}</ul></section>

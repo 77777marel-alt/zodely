@@ -1,1 +1,1 @@
-<a class="svc-card" href="{{ s.url }}"><span class="n">{{ s.name }}</span><span class="d">{{ s.short }}</span><span class="p">{{ s.price }} €</span></a>
+<a class="svc-card{{ ' has-img' if s.img else '' }}" href="{{ s.url }}">{% if s.img %}<img class="ci" src="{{ s.img.w480 }}" srcset="{{ s.img.w480 }} 480w, {{ s.img.w960 }} 960w" sizes="(max-width: 640px) 92vw, 320px" width="480" height="360" alt="" loading="lazy" decoding="async">{% endif %}<span class="n">{{ s.name }}</span><span class="d">{{ s.short }}</span><span class="p">{{ s.price }} €</span></a>
