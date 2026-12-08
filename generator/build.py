@@ -249,6 +249,76 @@ def year_sky(y: int, tz: str) -> dict:
     return _YEAR_SKY[key]
 
 
+# ---------- календарь 2027: Меркурий, затмения, луны ----------
+_CAL = {}
+
+
+def cal_lang(code: str) -> dict:
+    if code not in _CAL:
+        _CAL[code] = yaml.safe_load((ROOT / "cal2027" / f"{code}.yaml").read_text(encoding="utf-8"))
+    return _CAL[code]
+
+
+def cal_urls(kind: str) -> dict:
+    return {c: url(c, cal_lang(c)["paths"][kind]) for c in LANGS}
+
+
+def lunations_range(s, e):
+    out, t = [], s
+    while t < e:
+        t2 = min(t + dt.timedelta(days=80), e)
+        out += sky.lunations(t, t2)
+        t = t2
+    return out
+
+
+def mercury_shadow(t_retro, t_direct):
+    """Тень: до ретро — когда Меркурий впервые доходит до долготы будущей прямой станции; после — когда возвращается к долготе ретро-станции."""
+    l_retro = sky.longitude("mercury", t_retro)
+    l_direct = sky.longitude("mercury", t_direct)
+    d = lambda a, b: (a - b + 180) % 360 - 180
+    t = t_retro
+    while d(sky.longitude("mercury", t), l_direct) > 0:
+        t -= dt.timedelta(hours=12)
+    pre = t
+    t = t_direct
+    while d(sky.longitude("mercury", t), l_retro) < 0:
+        t += dt.timedelta(hours=12)
+    return pre, t
+
+
+# ---------- совместимость знаков ----------
+_COMPAT = {}
+REL = {0: "same", 1: "semisextile", 2: "sextile", 3: "square", 4: "trine", 5: "quincunx", 6: "opposition"}
+REL_SCORE = {"same": 78, "semisextile": 62, "sextile": 84, "square": 58, "trine": 90, "quincunx": 52, "opposition": 72}
+ELEM = {"aries": "fire", "leo": "fire", "sagittarius": "fire", "taurus": "earth", "virgo": "earth", "capricorn": "earth",
+        "gemini": "air", "libra": "air", "aquarius": "air", "cancer": "water", "scorpio": "water", "pisces": "water"}
+
+
+def compat_lang(code: str) -> dict:
+    if code not in _COMPAT:
+        _COMPAT[code] = yaml.safe_load((ROOT / "compat" / f"{code}.yaml").read_text(encoding="utf-8"))
+    return _COMPAT[code]
+
+
+def compat_pair(a: str, b: str):
+    ia, ib = sky.SIGNS.index(a), sky.SIGNS.index(b)
+    return (a, b) if ia <= ib else (b, a)
+
+
+def compat_urls(a: str, b: str) -> dict:
+    a, b = compat_pair(a, b)
+    return {c: url(c, compat_lang(c)["paths"]["pair"].format(a=text.lang(c)["signs"][a]["slug"], b=text.lang(c)["signs"][b]["slug"])) for c in LANGS}
+
+
+def compat_score(a: str, b: str) -> int:
+    import zlib
+    a, b = compat_pair(a, b)
+    d = (sky.SIGNS.index(b) - sky.SIGNS.index(a)) % 12
+    rel = REL[min(d, 12 - d)]
+    return REL_SCORE[rel] + zlib.crc32(f"{a}-{b}".encode()) % 7 - 3
+
+
 def date_slug(L: dict, d: dt.date) -> str:
     months = L.get("months_gen_slug", L["months_slug"])
     return f"{d.day}-{months[d.month - 1]}-{d.year}"
@@ -691,13 +761,126 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
                 overview=[fx(x) for x in overview], saturn=fx(saturn), love=[fx(x) for x in love],
                 work=[fx(x) for x in work], body=[fx(x) for x in body], key_dates=key_dates,
                 dates_h=fx(YU["dates_h"].format(**fmt)), months_h=fx(YU["months_h"].format(**fmt)), months=months,
-                eclipse_note=YU.get("eclipse_es") or None, cta_url=url(code, V["products"]["year"]["slug"]),
+                eclipse_note=YU.get("eclipse_es") or None, cal_hub=(cal_lang(code)["ui"]["hub_h1"], cal_urls("hub")[code]), cta_url=url(code, V["products"]["year"]["slug"]),
                 others=[(L["signs"][s2]["name"], year_urls(s2)[code]) for s2 in sky.SIGNS if s2 != sg],
                 img=sign_img(sg), og_image=(sign_img(sg) or {}).get("og"), og_type="article",
                 ld=jsonld({"@context": "https://schema.org", "@graph": [
                     {"@type": "Article", "headline": title, "inLanguage": L["locale"], "datePublished": f"{day.isoformat()}T00:00:00",
                      "dateModified": now_iso, "author": org, "publisher": org, "mainEntityOfPage": SITE + alt[code]}, crumbs]})))
             sitemap[code].append((alt[code], day))
+
+        # календарь 2027: хаб, Меркурий ретроградный, затмения, луны
+        C = cal_lang(code)
+        CU = C["ui"]
+        from zoneinfo import ZoneInfo
+        zc = ZoneInfo(L["tz"])
+        lc = lambda t: t.astimezone(zc)
+        yc0 = dt.datetime(YEAR, 1, 1, tzinfo=zc)
+        yc1 = dt.datetime(YEAR + 1, 1, 1, tzinfo=zc)
+        hub_c = cal_urls("hub")[code]
+        def sign_de(sg2):
+            a = L["signs"][sg2].get("acc", L["signs"][sg2]["name"])
+            return "du " + a[3:] if a.startswith("le ") else "des " + a[4:] if a.startswith("les ") else "de " + a
+        def cal_write(kind, title, desc, h1, lead, **kw):
+            alt = cal_urls(kind)
+            crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + url(code, "")},
+                {"@type": "ListItem", "position": 2, "name": CU["hub_h1"], "item": SITE + hub_c},
+                {"@type": "ListItem", "position": 3, "name": h1, "item": SITE + alt[code]}]}
+            write(alt[code], env.get_template("cal_page.html").render(
+                **common, alt=alt, canonical=SITE + alt[code], title=text.fix(code, title), description=text.fix(code, desc),
+                h1=text.fix(code, h1), lead=text.fix(code, lead), C=C, page=kind, hub_url=hub_c, kind="cal-" + kind,
+                ld=jsonld({"@context": "https://schema.org", "@graph": [
+                    {"@type": "Article", "headline": text.fix(code, title), "inLanguage": L["locale"], "dateModified": now_iso,
+                     "author": org, "publisher": org, "mainEntityOfPage": SITE + alt[code]}, crumbs]}), **kw))
+            sitemap[code].append((alt[code], day))
+        hk = B["house_kw"]
+        sign_rows = lambda cells_fn: [{"name": L["signs"][s2]["name"], "url": year_urls(s2)[code], "cells": cells_fn(s2)} for s2 in sky.SIGNS]
+        # Меркурий
+        stm = [(lc(t), k) for t, k in sky.station_changes("mercury", yc0 - dt.timedelta(days=30), yc1)]
+        mper = []
+        for i, (t, k) in enumerate(stm):
+            if k == "retrograde" and i + 1 < len(stm) and t.year == YEAR:
+                t2 = stm[i + 1][0]
+                s_a, s_b = sky.sign_of(sky.longitude("mercury", t)), sky.sign_of(sky.longitude("mercury", t2))
+                pre, post = mercury_shadow(t, t2)
+                signs_txt = L["signs"][s_a]["in"] if s_a == s_b else L["signs"][s_a]["in"] + " → " + L["signs"][s_b]["name"]
+                mper.append({"t1": t, "t2": t2, "s": s_a,
+                             "main": text.cap(CU["merc_period"].format(d1=text.event_date(L, t), t1=text.hhmm(t, code), d2=text.event_date(L, t2), t2=text.hhmm(t2, code), signs=signs_txt)),
+                             "shadow": CU["merc_shadow"].format(s1=text.event_date(L, lc(pre)), s2=text.event_date(L, lc(post)))})
+        cal_write("mercury", CU["merc_title"], CU["merc_meta"], CU["merc_h1"], CU["merc_lead"], periods=mper,
+                  what=(CU["merc_what_h"], CU["merc_what"]), tips=(CU["merc_tips_h"], CU["merc_tips"]),
+                  grid={"h": CU["merc_signs_h"], "note": CU["merc_signs_note"], "cols": [text.short_date(L, p["t1"]) for p in mper],
+                        "rows": sign_rows(lambda s2: [f'{sky.solar_house(p["s"], s2)} · {hk[sky.solar_house(p["s"], s2) - 1]}' for p in mper])})
+        # затмения
+        ecl = YS["ecl"]
+        rows = [(text.event_date(L, t), CU["ecl_row"].format(date=CU["ecl_kind"].get(f"{k}_{k2}", k), time=text.hhmm(t, code), sign=L["signs"][s2]["in"]).replace(CU["ecl_kind"].get(f"{k}_{k2}", k) + ", ", CU["ecl_kind"].get(f"{k}_{k2}", k) + " · ")) for t, k, k2, s2 in ecl]
+        cal_write("eclipses", CU["ecl_title"], CU["ecl_meta"], CU["ecl_h1"], CU["ecl_lead"], rows=rows, note=CU["ecl_spain"],
+                  what=(CU["ecl_what_h"], CU["ecl_what"]),
+                  grid={"h": CU["ecl_signs_h"], "note": "", "cols": [text.short_date(L, t) for t, *_ in ecl],
+                        "rows": sign_rows(lambda s2: [f"{sky.solar_house(x[3], s2)} · {hk[sky.solar_house(x[3], s2) - 1]}" for x in ecl])})
+        # луны
+        lun = [(lc(t), k, s2) for t, k, s2 in lunations_range(yc0, yc1) if k in ("new", "full")]
+        moons = [{"date": text.event_date(L, t), "time": text.hhmm(t, code), "phase": L["phases"][k], "full": k == "full",
+                  "sign": L["signs"][s2]["name"], "sign_url": moon_sign_urls(s2)[code]} for t, k, s2 in lun]
+        mlinks = [(CU["month_cal"].format(month=L["months"][m.month - 1]), moon_cal_urls(m)[code]) for m in moon_months(day) if m.year == YEAR]
+        cal_write("moons", CU["moons_title"], CU["moons_meta"], CU["moons_h1"],
+                  CU["moons_lead"].format(n_new=sum(1 for x in lun if x[1] == "new"), n_full=sum(1 for x in lun if x[1] == "full")),
+                  moons=moons, month_links=mlinks)
+        # хаб
+        cal_write("hub", CU["hub_title"], CU["hub_meta"], CU["hub_h1"], CU["hub_lead"],
+                  rows=[(text.event_date(L, t), r) for t, r in sorted([(t, r) for (t, *_), r in zip(ecl, [x[1] for x in rows])] + [(p["t1"], CU["merc_h1"] + ": " + p["main"]) for p in mper], key=lambda x: x[0])],
+                  hub_links=[(CU["merc_h1"], cal_urls("mercury")[code]), (CU["ecl_h1"], cal_urls("eclipses")[code]),
+                             (CU["moons_h1"], cal_urls("moons")[code])])
+
+        # совместимость знаков: 78 пар + хаб
+        K = compat_lang(code)
+        KU = K["ui"]
+        syn_url = url(code, V["products"]["synastry"]["slug"])
+        def de_fr(sg2):
+            a2 = L["signs"][sg2].get("acc", L["signs"][sg2]["name"])
+            return "du " + a2[3:] if a2.startswith("le ") else "des " + a2[4:] if a2.startswith("les ") else "de " + a2
+        k_hub = url(code, K["paths"]["hub"])
+        for i, a in enumerate(sky.SIGNS):
+            for b in sky.SIGNS[i:]:
+                alt = compat_urls(a, b)
+                na, nb = L["signs"][a]["name"], L["signs"][b]["name"]
+                d = (sky.SIGNS.index(b) - sky.SIGNS.index(a)) % 12
+                rel = REL[min(d, 12 - d)]
+                R = K["rel"][rel]
+                ea, eb = ELEM[a], ELEM[b]
+                fm = dict(a=na, b=nb, score=compat_score(a, b), a_acc=L["signs"][a].get("acc", na), b_acc=L["signs"][b].get("acc", nb),
+                          a_de=de_fr(a), el=K["elements"][ea])
+                h1 = KU["h1"].format(**fm) if a != b else KU["h1"].format(**fm)
+                title = text.fix(code, KU["title"].format(**fm))
+                others = [(L["signs"][o]["name"], compat_urls(a, o)[code], o == b) for o in sky.SIGNS]
+                crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + url(code, "")},
+                    {"@type": "ListItem", "position": 2, "name": KU["hub_h1"], "item": SITE + k_hub},
+                    {"@type": "ListItem", "position": 3, "name": text.fix(code, h1), "item": SITE + alt[code]}]}
+                write(alt[code], env.get_template("compat_pair.html").render(
+                    **common, alt=alt, canonical=SITE + alt[code], title=title, description=text.fix(code, KU["meta"].format(**fm)),
+                    K=K, R=R, h1=text.fix(code, h1), score=fm["score"], el_line=K["elements"][ea].capitalize() + " · " + K["elements"][eb].capitalize(),
+                    intro=text.fix(code, R["intro"].format(**fm)), elem=K["elem_pair"]["-".join(sorted([ea, eb]))],
+                    in_love=[K["in_love"][a]] + ([K["in_love"][b]] if a != b else []) + [text.fix(code, text.cap(
+                        (KU["give_need"] if a != b else KU["give_need_same"]).format(
+                            a=na, b=nb, a_s=L["signs"][a].get("acc", "")[:1].lower() + L["signs"][a].get("acc", na)[1:] if code == "fr" else ("ο " + na if code == "el" and not L["signs"][a]["in"].startswith(("στην", "στους")) else ("η " + na if code == "el" and L["signs"][a]["in"].startswith("στην") else ("οι " + na if code == "el" else na))),
+                            b_s=L["signs"][b].get("acc", "")[:1].lower() + L["signs"][b].get("acc", nb)[1:] if code == "fr" else ("ο " + nb if code == "el" and not L["signs"][b]["in"].startswith(("στην", "στους")) else ("η " + nb if code == "el" and L["signs"][b]["in"].startswith("στην") else ("οι " + nb if code == "el" else nb))),
+                            ga=K["gives"][a]["g"], gb=K["gives"][b]["g"], na=K["gives"][a]["n"], nb=K["gives"][b]["n"])))],
+                    cta_url=syn_url, hub_url=k_hub,
+                    others=others, other_h=text.fix(code, KU["other_h"].format(**fm)), kind="compat",
+                    ld=jsonld({"@context": "https://schema.org", "@graph": [
+                        {"@type": "Article", "headline": title, "inLanguage": L["locale"], "dateModified": now_iso,
+                         "author": org, "publisher": org, "mainEntityOfPage": SITE + alt[code]}, crumbs]})))
+                sitemap[code].append((alt[code], day))
+        alt = {c: url(c, compat_lang(c)["paths"]["hub"]) for c in LANGS}
+        write(alt[code], env.get_template("compat_hub.html").render(
+            **common, alt=alt, canonical=SITE + alt[code], title=text.fix(code, KU["hub_title"]), description=text.fix(code, KU["hub_meta"]),
+            K=K, cta_url=syn_url, kind="compat-hub",
+            groups=[{"name": L["signs"][a]["name"], "links": [(L["signs"][a]["name"] + " + " + L["signs"][o]["name"], compat_urls(a, o)[code]) for o in sky.SIGNS]} for a in sky.SIGNS],
+            ld=jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": KU["hub_h1"], "inLanguage": L["locale"],
+                       "url": SITE + alt[code], "publisher": org})))
+        sitemap[code].append((alt[code], day))
 
         # Таро: карта дня, 22 страницы карт, список арканов
         if TAROT_ON:
