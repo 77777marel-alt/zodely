@@ -1,10 +1,9 @@
 {% if tq and tq.cards|length == 3 %}<aside class="tq">
-  <div class="tq-cards" aria-hidden="true">{% for c in tq.cards %}<img src="{{ c }}" width="240" height="400" alt="" loading="lazy" decoding="async">{% endfor %}</div>
+  <div class="tq-cards" aria-hidden="true">{% for c in tq.cards %}<img src="{{ c }}" width="240" height="400" alt="" decoding="async">{% endfor %}</div>
   <div class="tq-tx">
-    <p class="tq-k">{{ tarot.name if "tarot" in tarot.name|lower else "Tarot · " ~ tarot.name }}</p>
     <h2>{{ tq.h }}</h2>
     <p>{{ tq.p }}</p>
-    <a class="btn" rel="sponsored nofollow" href="{{ tarot.url }}?utm_source=zodely&amp;utm_medium=banner&amp;utm_campaign={{ code }}-{{ kind | default('home') }}">{{ ui.tarot_btn }} →</a>
+    <a class="btn" rel="sponsored nofollow" href="{{ tarot.url }}?utm_source=zodely&amp;utm_medium=banner&amp;utm_campaign={{ code }}-{{ kind | default('home') }}">{{ ui.tarot_btn }}</a>
     {% if tday %}<a class="tq-free" href="{{ tday.day_url }}">{{ tq.free }}</a>{% endif %}
     <p class="ad">{{ ui.ad }} · {{ tarot.name }}</p>
   </div>
