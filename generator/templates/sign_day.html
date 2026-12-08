@@ -10,7 +10,7 @@
 {% set sk = b.sky %}
 <article class="day" data-day="{{ b.date }}"{% if not b.default %} hidden{% endif %}>
   <p class="sign-label" style="color:{{ col }}"><span class="chip" style="background:{{ tint }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ col }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ meta[sign][2] }}"/></svg></span>{{ sign_name }} · {{ sign_dates }}</p>
-  <h1>{{ b.h1 }}</h1>
+  {% if b.default %}<h1>{{ b.h1 }}</h1>{% else %}<h2 class="h1">{{ b.h1 }}</h2>{% endif %}
   <section class="sky-row" aria-label="{{ ui.sky_today }}">
     <div>{% with size=36 %}{% include "_moon.html" %}{% endwith %}<span class="k">{{ sk.phase }}</span><span class="v">{{ sk.illum }}%</span></div>
     <div><span class="k">{{ ui.moon }}</span><span class="v">{{ sk.moon_sign }}</span>{% for t, s in sk.ingress %}<span class="h">{{ t }} → {{ s }}</span>{% endfor %}</div>

@@ -17,10 +17,8 @@
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:locale" content="{{ L.locale | replace('-', '_') }}">
-{% if og_image %}<meta property="og:image" content="{{ site }}{{ og_image }}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<meta name="twitter:card" content="summary_large_image">{% endif %}
+<meta property="og:image" content="{{ site }}{{ og_image or '/static/img/og/zodely.jpg' }}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFCF7">
 <link rel="preload" href="/static/fonts/manrope-{{ 'greek' if code == 'el' else 'latin' }}-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/fonts.css?v={{ css_v['fonts.css'] }}">
