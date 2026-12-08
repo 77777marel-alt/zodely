@@ -245,7 +245,7 @@ html.js .rv.in{opacity:1;transform:none}
 .rimg{display:block;margin:14px 0 4px}.rimg img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 22px 44px -30px rgba(60,40,20,.5)}
 /* v3: блок «Есть вопрос? Таро» */
 .tq{margin:28px 0 0;padding:24px 20px 22px;border-radius:26px;color:#F4ECDF;display:grid;gap:18px;overflow:hidden;
-background:radial-gradient(240px 190px at 50% 95px,rgba(232,201,140,.26),rgba(232,201,140,0) 72%),linear-gradient(160deg,#3E2F52 0%,#2B2239 60%,#241D30 100%)}
+position:relative;background:linear-gradient(165deg,#3B2E6E 0%,#2A2152 55%,#1F1940 100%)}
 .tq-cards{display:flex;justify-content:center;align-items:center;height:170px}
 .tq-cards img{width:96px;height:160px;object-fit:cover;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.5);border:2px solid rgba(232,201,140,.6);transition:transform .35s ease}
 .tq-cards img:nth-child(1){transform:rotate(-12deg) translate(26px,8px)}
@@ -259,7 +259,7 @@ background:radial-gradient(240px 190px at 50% 95px,rgba(232,201,140,.26),rgba(23
 .tq .btn{margin-top:14px;background:#E8C98C;color:#221C2B}
 .tq-free{display:block;margin-top:10px;font-size:14px;color:#E8C98C;text-decoration:underline;text-underline-offset:3px}
 .tq .ad{margin-top:10px;font-size:11px;color:#A79CB3}
-@media (min-width:600px){.tq{background:radial-gradient(250px 210px at 150px 50%,rgba(232,201,140,.26),rgba(232,201,140,0) 72%),linear-gradient(120deg,#3E2F52 0%,#2B2239 60%,#241D30 100%);grid-template-columns:262px minmax(0,1fr);align-items:center;gap:22px;padding:26px 30px 24px 22px}.tq-cards{height:200px}.tq-cards img{width:98px;height:164px}.tq h2{font-size:31px}}
+@media (min-width:600px){.tq{grid-template-columns:262px minmax(0,1fr);align-items:center;gap:22px;padding:26px 30px 24px 22px}.tq-cards{height:200px}.tq-cards img{width:98px;height:164px}.tq h2{font-size:31px}}
 /* v3: шапка знака — фото целиком */
 .sh-bg img{animation:none}
 @media (min-width:900px){
@@ -271,3 +271,5 @@ background:radial-gradient(240px 190px at 50% 95px,rgba(232,201,140,.26),rgba(23
 .sh-name{font-size:88px;text-shadow:none}
 .sh-d{color:var(--muted)}
 }
+.tq-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.tq>.tq-cards,.tq>.tq-tx{position:relative;z-index:1}

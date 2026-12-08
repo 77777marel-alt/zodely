@@ -64,3 +64,72 @@ document.documentElement.classList.add("js");
     card.hidden = false;
   } catch (e) {}
 })();
+
+// Звёздное небо с падающими звёздами в блоке Таро (как на SELÉNE)
+(function () {
+  var boxes = document.querySelectorAll(".tq");
+  if (!boxes.length || !window.requestAnimationFrame) return;
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  boxes.forEach(function (box) {
+    var cv = document.createElement("canvas");
+    cv.className = "tq-sky"; cv.setAttribute("aria-hidden", "true");
+    box.insertBefore(cv, box.firstChild);
+    var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var stars = [], shots = [], run = false, next = 0;
+    function size() {
+      var r = box.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(W * H / 2600); stars = [];
+      for (var i = 0; i < n; i++) {
+        var big = Math.random() < 0.12;
+        stars.push({ x: Math.random() * W, y: Math.random() * H,
+          r: big ? 1.1 + Math.random() * 0.9 : 0.35 + Math.random() * 0.65,
+          gold: Math.random() < 0.3, a: 0.35 + Math.random() * 0.6,
+          sp: 0.6 + Math.random() * 1.8, ph: Math.random() * 6.28, big: big });
+      }
+    }
+    function shoot(t) {
+      var ang = (20 + Math.random() * 18) * Math.PI / 180, v = 0.45 + Math.random() * 0.25;
+      shots.push({ x: Math.random() * W * 0.8, y: -10 + Math.random() * H * 0.35,
+        vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, len: 70 + Math.random() * 60, t0: t, life: 900 + Math.random() * 500 });
+      next = t + 2200 + Math.random() * 3500;
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i], a = s.a * (0.55 + 0.45 * Math.sin(t / 1000 * s.sp + s.ph));
+        var col = s.gold ? "243,221,168" : "255,255,255";
+        if (s.big) {
+          var g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
+          g.addColorStop(0, "rgba(" + col + "," + (a * 0.55) + ")"); g.addColorStop(1, "rgba(" + col + ",0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 5, 0, 6.28); ctx.fill();
+        }
+        ctx.fillStyle = "rgba(" + col + "," + a + ")";
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill();
+      }
+      if (t > next) shoot(t);
+      shots = shots.filter(function (m) {
+        var k = (t - m.t0) / m.life; if (k > 1) return false;
+        var d = (t - m.t0), hx = m.x + m.vx * d, hy = m.y + m.vy * d;
+        var tx = hx - m.vx / Math.hypot(m.vx, m.vy) * m.len, ty = hy - m.vy / Math.hypot(m.vx, m.vy) * m.len;
+        var al = k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85;
+        var g = ctx.createLinearGradient(hx, hy, tx, ty);
+        g.addColorStop(0, "rgba(255,248,230," + al + ")"); g.addColorStop(1, "rgba(255,248,230,0)");
+        ctx.strokeStyle = g; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tx, ty); ctx.stroke();
+        ctx.fillStyle = "rgba(255,250,240," + al + ")"; ctx.beginPath(); ctx.arc(hx, hy, 1.4, 0, 6.28); ctx.fill();
+        return true;
+      });
+      if (run) requestAnimationFrame(draw);
+    }
+    size();
+    window.addEventListener("resize", function () { size(); if (still) draw(0); });
+    if (still) { draw(0); return; }
+    next = performance.now() + 800;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        var v = en[0].isIntersecting;
+        if (v && !run) { run = true; requestAnimationFrame(draw); } else if (!v) run = false;
+      }).observe(box);
+    } else { run = true; requestAnimationFrame(draw); }
+  });
+})();
