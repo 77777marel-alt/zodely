@@ -1,3 +1,4 @@
+document.documentElement.classList.add("js");
 // Zodely: 1) показывает текст на дату устройства посетителя (Латинская Америка позже Испании);
 // 2) запоминает знак и подсвечивает его на главной. Всё в try/catch: хранилище может быть закрыто.
 (function () {
@@ -29,4 +30,37 @@
     var sync = function () { t.required = !cb.checked; t.disabled = cb.checked; if (cb.checked) t.value = ""; };
     cb.addEventListener("change", sync); sync();
   });
+})();
+
+// плавное появление блоков ниже первого экрана
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var els = document.querySelectorAll("main > section:not(.hh):not(.sh), main > nav.all, main > aside, main > .mine-card, .grid > .sign");
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  els.forEach(function (el, i) {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.classList.add("rv");
+    if (el.classList.contains("sign")) el.style.transitionDelay = (i % 4) * 60 + "ms";
+    io.observe(el);
+  });
+})();
+
+// личное приветствие на главной: знак, который человек уже открывал
+(function () {
+  var card = document.querySelector("[data-mine-card]"), data = document.getElementById("mine-data");
+  if (!card || !data) return;
+  try {
+    var mine = localStorage.getItem("zodely_sign"); if (!mine) return;
+    var d = JSON.parse(data.textContent)[mine]; if (!d) return;
+    card.href = d.u;
+    card.querySelector("[data-mi]").src = d.img || "";
+    if (!d.img) card.querySelector("[data-mi]").remove();
+    card.querySelector("[data-mk]").textContent = d.k;
+    card.querySelector("[data-mh]").textContent = d.h;
+    card.querySelector("[data-mt]").textContent = d.t;
+    card.hidden = false;
+  } catch (e) {}
 })();
