@@ -148,6 +148,107 @@ def moon_month_sky(m: dt.date, tz: str) -> dict:
     return _MOON_SKY[key]
 
 
+# ---------- Таро: карта дня и 22 Старших аркана ----------
+TAROT_ON = False   # включить после одобрения Максима (картинки + тексты)
+TAROT_KEYS = ["fool", "magician", "high-priestess", "empress", "emperor", "hierophant", "lovers", "chariot",
+              "strength", "hermit", "wheel", "justice", "hanged-man", "death", "temperance", "devil", "tower",
+              "star", "moon", "sun", "judgement", "world"]
+_TAROT = {}
+
+
+def tarot_lang(code: str) -> dict:
+    if code not in _TAROT:
+        _TAROT[code] = yaml.safe_load((ROOT / "tarot" / f"{code}.yaml").read_text(encoding="utf-8"))
+    return _TAROT[code]
+
+
+def tarot_of_day(d: dt.date) -> str:
+    """Карта дня: перестановка 22 карт на каждый 22-дневный цикл, без повторов внутри цикла, одна на все языки."""
+    import random
+    n = d.toordinal()
+    cyc, pos = divmod(n, len(TAROT_KEYS))
+    order = TAROT_KEYS[:]
+    random.Random(f"zodely-tarot-{cyc}").shuffle(order)
+    return order[pos]
+
+
+def tarot_img(key: str):
+    i = TAROT_KEYS.index(key)
+    base = f"/static/img/tarot/{i:02d}-{key}"
+    if (ROOT / "static" / "img" / "tarot" / f"{i:02d}-{key}-800.webp").exists():
+        return {"w400": base + "-400.webp", "w800": base + "-800.webp", "og": base + ".jpg"}
+    return None
+
+
+def tarot_card_urls(key: str) -> dict:
+    return {c: url(c, tarot_lang(c)["paths"]["card"].format(slug=tarot_lang(c)["cards"][key]["slug"])) for c in LANGS}
+
+
+def tarot_page_urls(kind: str) -> dict:
+    return {c: url(c, tarot_lang(c)["paths"][kind]) for c in LANGS}
+
+
+def tarot_card(code: str, key: str) -> dict:
+    c = dict(tarot_lang(code)["cards"][key])
+    c["key"] = key
+    c["url"] = tarot_card_urls(key)[code]
+    c["img"] = tarot_img(key)
+    return c
+
+
+# ---------- гороскоп на год ----------
+YEAR = 2027
+_YEAR = {}
+_YEAR_SKY = {}
+
+
+def year_lang(code: str) -> dict:
+    if code not in _YEAR:
+        _YEAR[code] = yaml.safe_load((ROOT / "year" / f"{code}.yaml").read_text(encoding="utf-8"))
+    return _YEAR[code]
+
+
+def year_urls(sg: str, y: int = YEAR) -> dict:
+    return {c: url(c, text.lang(c)["paths"]["sign_month"].format(sign=text.lang(c)["signs"][sg]["slug"], month=str(y)))
+            for c in LANGS}
+
+
+def year_sky(y: int, tz: str) -> dict:
+    """События года в местном времени: входы в знаки, станции, затмения, середины месяцев."""
+    key = (y, tz)
+    if key in _YEAR_SKY:
+        return _YEAR_SKY[key]
+    import astronomy as A
+    from zoneinfo import ZoneInfo
+    z = ZoneInfo(tz)
+    s = dt.datetime(y, 1, 1, tzinfo=z)
+    e = dt.datetime(y + 1, 1, 1, tzinfo=z)
+    loc = lambda t: t.astimezone(z)
+    ing = {b: [(loc(t), sg) for t, sg in sky.sign_changes(b, s, e, step_h=6)] for b in ("sun", "venus", "mars", "mercury", "jupiter", "saturn")}
+    st = {b: [(loc(t), k) for t, k in sky.station_changes(b, s, e)] for b in ("mercury", "mars", "jupiter", "saturn")}
+    ecl = []
+    t0 = sky._t(s)
+    le = A.SearchLunarEclipse(t0)
+    while True:
+        t = le.peak.Utc().replace(tzinfo=dt.timezone.utc)
+        if t >= e:
+            break
+        ecl.append((loc(t), "lunar", str(le.kind).split(".")[-1].lower(), sky.sign_of(sky.longitude("moon", t))))
+        le = A.NextLunarEclipse(le.peak)
+    se = A.SearchGlobalSolarEclipse(t0)
+    while True:
+        t = se.peak.Utc().replace(tzinfo=dt.timezone.utc)
+        if t >= e:
+            break
+        ecl.append((loc(t), "solar", str(se.kind).split(".")[-1].lower(), sky.sign_of(sky.longitude("sun", t))))
+        se = A.NextGlobalSolarEclipse(se.peak)
+    mid = {m: {b: sky.sign_of(sky.longitude(b, dt.datetime(y, m, 15, 12, tzinfo=z))) for b in ("sun", "venus", "mars")}
+           for m in range(1, 13)}
+    start_signs = {b: sky.sign_of(sky.longitude(b, s)) for b in ("jupiter", "saturn", "mars", "mercury")}
+    _YEAR_SKY[key] = {"ing": ing, "st": st, "ecl": sorted(ecl), "mid": mid, "start": start_signs, "z": z}
+    return _YEAR_SKY[key]
+
+
 def date_slug(L: dict, d: dt.date) -> str:
     months = L.get("months_gen_slug", L["months_slug"])
     return f"{d.day}-{months[d.month - 1]}-{d.year}"
@@ -301,7 +402,15 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
                     (ui["tomorrow"], url(code, L["paths"]["sign_tomorrow"].format(sign=slug)), kind == "sign_tomorrow"),
                     (ui["week"], url(code, L["paths"]["sign_week"].format(sign=slug)), kind == "sign_week"),
                     (ui["month"], url(code, L["paths"]["sign_month"].format(sign=slug, month=month_slug(L, cur_month))),
-                     kind == "sign_month" and month == cur_month)]
+                     kind == "sign_month" and month == cur_month),
+                    (str(YEAR), year_urls(sg)[code], kind == "sign_year")]
+
+        TA = tarot_lang(code)
+        TU = TA["ui"]
+        tday_key = tarot_of_day(day)
+        common["TU"] = TU
+        common["tday"] = {"card": tarot_card(code, tday_key), "day_url": tarot_page_urls("day")[code]} if TAROT_ON else None
+        common["year_nav"] = (year_lang(code)["ui"]["home_h"], [(L["signs"][s2]["name"], year_urls(s2)[code]) for s2 in sky.SIGNS])
 
         # главная языка
         alt = page_urls("home")
@@ -484,6 +593,154 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
                 {"@type": "Article", "headline": title, "inLanguage": L["locale"], "datePublished": f"{day.isoformat()}T00:00:00",
                  "dateModified": now_iso, "author": org, "publisher": org, "mainEntityOfPage": SITE + alt[code]}, crumbs]})))
         sitemap[code].append((alt[code], day))
+
+        # гороскоп на год
+        Y = year_lang(code)
+        YU = Y["ui"]
+        YS = year_sky(YEAR, L["tz"])
+        B = text.bank(code)
+        mlist = months_list(day)
+        for sg in sky.SIGNS:
+            alt = year_urls(sg)
+            name = L["signs"][sg]["name"]
+            fmt = dict(sign=name, sign_acc=L["signs"][sg].get("acc", name), sign_in=L["signs"][sg]["in"])
+            house = lambda s2: sky.solar_house(s2, sg)
+            ordn = lambda h: B["ordinal"][h]
+            topic = lambda h: B["house_topic"][h]
+            ed = lambda t: text.event_date(L, t)
+            el = Y["element_of"][sg]
+            # обзор: Юпитер до и после смены знака
+            hj0 = house(YS["start"]["jupiter"])
+            overview = [Y["jupiter"][hj0]]
+            for t, s2 in YS["ing"]["jupiter"]:
+                h2 = house(s2)
+                overview.append(YU["jup_change"].format(date=ed(t)) + " " + Y["jupiter"][h2])
+            saturn = Y["saturn"][house(YS["start"]["saturn"])]
+            # любовь
+            love = [Y["love"][el]]
+            vin = [(t, s2) for t, s2 in YS["ing"]["venus"]]
+            for i, (t, s2) in enumerate(vin):
+                if s2 == sg and i + 1 < len(vin):
+                    love.append(YU["venus_in"].format(d1=ed(t), d2=ed(vin[i + 1][0])))
+            lm = [L["months"][m - 1] for m in range(1, 13) if house(YS["mid"][m]["venus"]) in (1, 5, 7)]
+            if lm:
+                love.append(YU["best_love"].format(months=", ".join(lm)))
+            # работа и деньги
+            work = [Y["work"][el], Y["jupiter"][hj0].split(". ")[0] + "." if hj0 in (2, 6, 10) else ""]
+            work = [w for w in work if w]
+            wm = [L["months"][m - 1] for m in range(1, 13)
+                  if house(YS["mid"][m]["sun"]) in (10, 6) or house(YS["mid"][m]["mars"]) in (10, 1)]
+            if wm:
+                work.append(YU["best_work"].format(months=", ".join(dict.fromkeys(wm))))
+            # здоровье
+            body = [Y["body"][el]]
+            mst = YS["st"]["mars"]
+            for i, (t, k) in enumerate(mst):
+                if k == "retrograde":
+                    t2 = mst[i + 1][0] if i + 1 < len(mst) else None
+                    h = house(sky.sign_of(sky.longitude("mars", t)))
+                    if t2:
+                        body.append(YU["mars_retro"].format(d1=ed(t), d2=ed(t2), ord=ordn(h), topic=topic(h)))
+            # ключевые даты
+            kd = []
+            for t, kind, k2, s2 in YS["ecl"]:
+                h = house(s2)
+                if kind == "solar":
+                    kd.append((t, YU["ev_solar"].format(kind=YU["solar_kind"].get(k2, k2), sign_in=L["signs"][s2]["in"], ord=ordn(h), topic=topic(h))))
+                else:
+                    kd.append((t, YU["ev_lunar"].format(sign_in=L["signs"][s2]["in"], ord=ordn(h))))
+            for b, tpl in (("mercury", "ev_merc_retro"), ("mars", "ev_mars_retro"), ("saturn", "ev_sat_retro")):
+                stl = YS["st"][b]
+                for i, (t, k) in enumerate(stl):
+                    if k == "retrograde" and i + 1 < len(stl):
+                        h = house(sky.sign_of(sky.longitude(b, t)))
+                        kd.append((t, YU[tpl].format(ord=ordn(h), topic=topic(h), d2=ed(stl[i + 1][0]))))
+            for t, k in YS["st"]["jupiter"]:
+                if k == "direct":
+                    kd.append((t, YU["ev_jup_direct"].format(ord=ordn(house(sky.sign_of(sky.longitude("jupiter", t)))))))
+            for t, s2 in YS["ing"]["jupiter"]:
+                h = house(s2)
+                kd.append((t, YU["ev_jup_ingress"].format(ord=ordn(h), topic=topic(h))))
+            for t, s2 in YS["ing"]["venus"]:
+                if s2 == sg:
+                    kd.append((t, YU["ev_venus"]))
+            for t, s2 in YS["ing"]["sun"]:
+                if s2 == sg:
+                    kd.append((t, YU["ev_sun"]))
+            kd.sort(key=lambda x: x[0])
+            key_dates = [(ed(t), text.cap(x)) for t, x in kd]
+            # месяцы
+            months = []
+            for m in range(1, 13):
+                md = dt.date(YEAR, m, 1)
+                h = house(YS["mid"][m]["sun"])
+                months.append({"name": L["months"][m - 1],
+                               "text": text.pick_n(B["period_sun"][h], YEAR * 12 + m, "sun", "month", sg),
+                               "url": url(code, L["paths"]["sign_month"].format(sign=L["signs"][sg]["slug"], month=month_slug(L, md))) if md in mlist else None,
+                               "link": YU["month_link"].format(month=L["months"][m - 1])})
+            title = text.fix(code, YU["title"].format(**fmt))
+            crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + url(code, "")},
+                {"@type": "ListItem", "position": 2, "name": name, "item": SITE + url(code, L["paths"]["sign_today"].format(sign=L["signs"][sg]["slug"]))},
+                {"@type": "ListItem", "position": 3, "name": text.fix(code, YU["h1"].format(**fmt)), "item": SITE + alt[code]}]}
+            fx = lambda x: text.fix(code, x)
+            write(alt[code], env.get_template("sign_year.html").render(
+                **common, alt=alt, canonical=SITE + alt[code], title=title, description=fx(YU["meta"].format(**fmt)),
+                Y=Y, h1=fx(YU["h1"].format(**fmt)), lead=fx(YU["lead"].format(**fmt)), sign_name=name,
+                sign_dates=L["signs"][sg]["dates"], tabs=tabs_for(sg, "sign_year"), kind="sign-year",
+                overview=[fx(x) for x in overview], saturn=fx(saturn), love=[fx(x) for x in love],
+                work=[fx(x) for x in work], body=[fx(x) for x in body], key_dates=key_dates,
+                dates_h=fx(YU["dates_h"].format(**fmt)), months_h=fx(YU["months_h"].format(**fmt)), months=months,
+                eclipse_note=YU.get("eclipse_es") or None, cta_url=url(code, V["products"]["year"]["slug"]),
+                others=[(L["signs"][s2]["name"], year_urls(s2)[code]) for s2 in sky.SIGNS if s2 != sg],
+                img=sign_img(sg), og_image=(sign_img(sg) or {}).get("og"), og_type="article",
+                ld=jsonld({"@context": "https://schema.org", "@graph": [
+                    {"@type": "Article", "headline": title, "inLanguage": L["locale"], "datePublished": f"{day.isoformat()}T00:00:00",
+                     "dateModified": now_iso, "author": org, "publisher": org, "mainEntityOfPage": SITE + alt[code]}, crumbs]})))
+            sitemap[code].append((alt[code], day))
+
+        # Таро: карта дня, 22 страницы карт, список арканов
+        if TAROT_ON:
+            t_hub = tarot_page_urls("hub")[code]
+            t_day = tarot_page_urls("day")[code]
+            cards = [tarot_card(code, k) for k in TAROT_KEYS]
+            c = cards[TAROT_KEYS.index(tday_key)]
+            fmt = dict(date=text.format_date(L, day, long=False), card=c["name"])
+            fmt_lc = dict(fmt, card=c["name"][:1].lower() + c["name"][1:])
+            alt = tarot_page_urls("day")
+            title = text.fix(code, TU["day_title"].format(**fmt))
+            write(alt[code], env.get_template("tarot_day.html").render(
+                **common, alt=alt, canonical=SITE + alt[code], title=title, description=text.fix(code, TU["day_meta"].format(**fmt_lc)),
+                c=c, lead=text.fix(code, TU["day_lead"].format(**fmt_lc)), hub_url=t_hub, kind="tarot-day",
+                og_image=(c["img"] or {}).get("og"), og_type="article",
+                ld=jsonld({"@context": "https://schema.org", "@type": "Article", "headline": title, "inLanguage": L["locale"],
+                           "datePublished": f"{day.isoformat()}T00:00:00", "dateModified": now_iso, "author": org, "publisher": org,
+                           "mainEntityOfPage": SITE + alt[code]})))
+            sitemap[code].append((alt[code], day))
+            for i, cc in enumerate(cards):
+                alt = tarot_card_urls(cc["key"])
+                f2 = dict(card=cc["name"], num=cc["num"])
+                title = text.fix(code, TU["card_title"].format(**f2))
+                crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + url(code, "")},
+                    {"@type": "ListItem", "position": 2, "name": TU["hub_h1"], "item": SITE + t_hub},
+                    {"@type": "ListItem", "position": 3, "name": cc["name"], "item": SITE + alt[code]}]}
+                write(alt[code], env.get_template("tarot_card.html").render(
+                    **common, alt=alt, canonical=SITE + alt[code], title=title, description=text.fix(code, TU["card_meta"].format(**f2)),
+                    c=cc, is_today=cc["key"] == tday_key, prev=cards[i - 1] if i > 0 else None,
+                    next=cards[i + 1] if i + 1 < len(cards) else None, hub_url=t_hub, day_url=t_day, kind="tarot-card",
+                    og_image=(cc["img"] or {}).get("og"), og_type="article",
+                    ld=jsonld({"@context": "https://schema.org", "@graph": [
+                        {"@type": "Article", "headline": title, "inLanguage": L["locale"], "dateModified": now_iso,
+                         "author": org, "publisher": org, "mainEntityOfPage": SITE + alt[code]}, crumbs]})))
+                sitemap[code].append((alt[code], day))
+            alt = tarot_page_urls("hub")
+            write(alt[code], env.get_template("tarot_hub.html").render(
+                **common, alt=alt, canonical=SITE + alt[code], title=text.fix(code, TU["hub_title"]),
+                description=text.fix(code, TU["hub_meta"]), cards=cards, day_url=t_day, kind="tarot-hub",
+                ld=jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": TU["hub_h1"],
+                           "inLanguage": L["locale"], "url": SITE + alt[code], "publisher": org})))
+            sitemap[code].append((alt[code], day))
 
         # лунный календарь по месяцам и «Луна в знаке»
         M = moon_lang(code)
