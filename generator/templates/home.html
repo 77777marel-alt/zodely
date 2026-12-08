@@ -1,16 +1,25 @@
 {% extends "base.html" %}
 {% block main %}
 {% set sk = summary %}
-<section class="head">
-  <p class="date">{{ date_long }}</p>
-  <h1>{{ ui.home_h1 }}</h1>
+<section class="hh{{ ' has-img' if hero_img else '' }}">
+  {% if hero_img %}<picture class="hh-bg"><source type="image/webp" media="(max-width: 899px)" srcset="/static/img/hero/hero-900.webp"><img src="/static/img/hero/hero-1600.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async"><span class="hh-glint" aria-hidden="true"></span></picture>{% endif %}
+  <div class="hh-in">
+    <p class="kick">{{ hero.kick }}</p>
+    <h1>{{ ui.home_h1 }}</h1>
+    <p class="hdate">{{ date_long }}</p>
+    <p class="lead">{{ hero.lead }}</p>
+    <div class="hh-cta"><a class="btn" href="#signs">{{ hero.b1 }} ↓</a>{% if svc_nav %}<a class="btn ghost" href="{{ svc_nav[1] }}">{{ hero.b2 }}</a>{% endif %}</div>
+  </div>
 </section>
-<section class="sky-big" aria-label="{{ ui.sky_today }}">
+<a class="mine-card" href="#" hidden data-mine-card><img src="" alt="" width="96" height="96" data-mi><div><p class="mk" data-mk></p><p class="mh" data-mh></p><p class="mt" data-mt></p><p class="mb">{{ mine_ui.btn }} →</p></div></a>
+<script type="application/json" id="mine-data">{{ mine_json | safe }}</script>
+<section class="sky-big light" aria-label="{{ ui.sky_today }}">
   <div class="sky-top">
     <div>
       <p class="eyebrow">{{ ui.sky_today }}</p>
-      <p class="pct">{{ sk.illum }}%</p>
-      <p class="phase">{{ sk.phase }}</p>
+      {% if sk.near %}<p class="big-name">{{ sk.near[0] }}</p>
+      <p class="phase">{{ sk.near[1] }}</p>{% else %}<p class="pct">{{ sk.illum }}%</p>
+      <p class="phase">{{ sk.phase }}</p>{% endif %}
     </div>
     {% with size=88 %}{% include "_moon.html" %}{% endwith %}
   </div>
@@ -22,13 +31,13 @@
   </div>
   <a class="more" href="{{ moon_url }}">{{ ui.moon_link }} →</a>
 </section>
-<section class="pick">
+<section class="pick" id="signs">
   <h2>{{ ui.choose_sign }}</h2>
   <p class="note">{{ ui.remember }}</p>
   <div class="grid" data-sign-grid>
   {% for s in signs_nav %}
-    <a class="sign" href="{{ s.today }}" data-sign="{{ s.key }}">
-      <span class="ico" style="background:{{ s.tint }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{ s.color }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.icon }}"/></svg></span>
+    <a class="sign{{ ' photo' if s.img else '' }}" href="{{ s.today }}" data-sign="{{ s.key }}">
+      {% if s.img %}<img class="ph" src="{{ s.img.w600 }}" width="600" height="337" alt="" loading="lazy" decoding="async">{% else %}<span class="ico" style="background:{{ s.tint }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{ s.color }}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ s.icon }}"/></svg></span>{% endif %}
       <span class="n">{{ s.name }}</span><span class="d">{{ s.dates }}</span>
     </a>
   {% endfor %}
