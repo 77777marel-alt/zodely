@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import shutil
 
 import yaml
@@ -375,6 +376,10 @@ def sky_summary(code: str, S: dict) -> dict:
         "sun_sign": L["signs"][S["bodies"]["sun"]["sign"]]["name"],
         "next_label": ui[nxt_kind],
         "next_value": f"{ui['weekdays_short'][nt.weekday()]} {nt.day}/{nt.month}, {text.hhmm(nt, code)}",
+        "near": ((L["phases"]["new"], f"{ui['weekdays_short'][nt.weekday()]} {nt.day}/{nt.month}, {text.hhmm(nt, code)}")
+                 if nxt_kind == "next_new" and m["illumination"] <= 3 else
+                 (L["phases"]["full"], f"{ui['weekdays_short'][nt.weekday()]} {nt.day}/{nt.month}, {text.hhmm(nt, code)}")
+                 if nxt_kind == "next_full" and m["illumination"] >= 97 else None),
     }
 
 
@@ -448,7 +453,7 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
         S = days[day]
         summary = sky_summary(code, S)
         signs_nav = [{"key": s, "name": L["signs"][s]["name"], "dates": L["signs"][s]["dates"],
-                      "color": META[s][0], "tint": META[s][1], "icon": META[s][2],
+                      "color": META[s][0], "tint": META[s][1], "icon": META[s][2], "img": sign_img(s),
                       "today": url(code, L["paths"]["sign_today"].format(sign=L["signs"][s]["slug"]))}
                      for s in sky.SIGNS]
         PROMO = {"es": "luna-clara", "el": "selene", "fr": "azur"}[code]
@@ -471,6 +476,10 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
                                           "price": SVC_PRICES["products"][k]["price"], "url": url(code, V["products"][k]["slug"])}
                                          for k in SVC_PRICES["order"]]}
         common["svc_nav"] = (_OFF[2], hub_url)
+        common["hero"] = {"es": {"kick": "Astrología con el cielo real", "lead": "Amor, trabajo y bienestar para los 12 signos, calculados cada día con la posición real de los planetas y la Luna.", "b1": "Elige tu signo", "b2": "Informe personal"},
+                          "fr": {"kick": "L’astrologie avec le vrai ciel", "lead": "Amour, travail et bien-être pour les 12 signes, calculés chaque jour avec la position réelle des planètes et de la Lune.", "b1": "Choisir mon signe", "b2": "Rapport personnel"},
+                          "el": {"kick": "Αστρολογία με τον πραγματικό ουρανό", "lead": "Έρωτας, εργασία και ευεξία για τα 12 ζώδια, υπολογισμένα κάθε μέρα με τις πραγματικές θέσεις των πλανητών και της Σελήνης.", "b1": "Διάλεξε το ζώδιό σου", "b2": "Προσωπική αναφορά"}}[code]
+        common["hero_img"] = (ROOT / "static" / "img" / "hero" / "hero-1600.webp").exists()
         cta_month = {"text": V["hub"]["cta_month"].format(price=SVC_PRICES["products"]["month"]["price"], hours=hours),
                      "btn": V["hub"]["cta_month_btn"], "url": url(code, V["products"]["month"]["slug"])}
 
@@ -497,7 +506,18 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
                                       (_ex[1], moon_cal_urls(day.replace(day=1))[code])])
         common["year_nav"] = (year_lang(code)["ui"]["home_h"], [(L["signs"][s2]["name"], year_urls(s2)[code]) for s2 in sky.SIGNS])
 
-        # главная языка
+        # главная языка: данные для личного приветствия (знак, который человек уже открывал)
+        _MU = {"es": ("Tu signo", "{n}, tu día hoy", "Leer mi horóscopo"), "fr": ("Votre signe", "{n}, votre journée", "Lire mon horoscope"),
+               "el": ("Το ζώδιό σου", "{n}, η μέρα σου σήμερα", "Διάβασε την πρόβλεψή σου")}[code]
+        common["mine_ui"] = {"btn": _MU[2]}
+        _mine = {}
+        for s2 in sky.SIGNS:
+            _t = re.sub(r"<[^>]+>", "", text.day_text(code, s2, days[day])["paragraphs"].get("intro", ""))
+            _cut = re.search(r"^(.{60,240}?[.!;])\s", _t + " ")
+            _mine[s2] = {"k": _MU[0], "h": _MU[1].format(n=L["signs"][s2]["name"]), "t": (_cut.group(1) if _cut else _t[:200]),
+                         "u": url(code, L["paths"]["sign_today"].format(sign=L["signs"][s2]["slug"])),
+                         "img": (sign_img(s2) or {}).get("w600")}
+        common["mine_json"] = json.dumps(_mine, ensure_ascii=False).replace("</", "<\\/")
         alt = page_urls("home")
         crumbs = {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + alt[code]}]}
