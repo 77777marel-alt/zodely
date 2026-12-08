@@ -259,7 +259,7 @@ position:relative;background:linear-gradient(165deg,#3B2E6E 0%,#2A2152 55%,#1F19
 .tq .btn{margin-top:14px;background:#E8C98C;color:#221C2B}
 .tq-free{display:block;margin-top:10px;font-size:14px;color:#E8C98C;text-decoration:underline;text-underline-offset:3px}
 .tq .ad{margin-top:10px;font-size:11px;color:#A79CB3}
-@media (min-width:600px){.tq{grid-template-columns:262px minmax(0,1fr);align-items:center;gap:22px;padding:26px 30px 24px 22px}.tq-cards{height:200px}.tq-cards img{width:98px;height:164px}.tq h2{font-size:31px}}
+@media (min-width:600px){.tq{padding:34px 40px 30px;text-align:center}.tq-cards{height:250px}.tq-cards img{width:132px;height:220px}.tq-cards img:nth-child(1){transform:rotate(-12deg) translate(34px,12px)}.tq-cards img:nth-child(3){transform:rotate(12deg) translate(-34px,12px)}.tq:hover .tq-cards img:nth-child(1){transform:rotate(-16deg) translate(18px,10px)}.tq:hover .tq-cards img:nth-child(3){transform:rotate(16deg) translate(-18px,10px)}.tq-tx{max-width:520px;margin:0 auto}.tq h2{font-size:38px}.tq-free{display:inline-block;margin-left:18px}}
 /* v3: шапка знака — фото целиком */
 .sh-bg img{animation:none}
 @media (min-width:900px){
