@@ -244,21 +244,22 @@ html.js .rv.in{opacity:1;transform:none}
 .svc-card.has-img:hover{transform:translateY(-3px);box-shadow:0 16px 30px -22px rgba(60,40,20,.45)}
 .rimg{display:block;margin:14px 0 4px}.rimg img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 22px 44px -30px rgba(60,40,20,.5)}
 /* v3: блок «Есть вопрос? Таро» */
-.tq{margin:28px 0 0;padding:26px 22px 22px;border-radius:26px;background:radial-gradient(120% 90% at 20% 0%,#3A2F4F 0%,#221C2B 60%,#1A1621 100%);color:#F4ECDF;display:grid;gap:20px;overflow:hidden}
-.tq-cards{display:flex;justify-content:center;height:150px;padding-top:6px}
-.tq-cards img{width:86px;height:143px;object-fit:cover;border-radius:9px;box-shadow:0 10px 26px rgba(0,0,0,.45);border:2px solid rgba(232,201,140,.55);transition:transform .35s ease}
-.tq-cards img:nth-child(1){transform:rotate(-11deg) translate(14px,10px)}
-.tq-cards img:nth-child(2){position:relative;z-index:1;transform:translateY(-4px)}
-.tq-cards img:nth-child(3){transform:rotate(11deg) translate(-14px,10px)}
-.tq:hover .tq-cards img:nth-child(1){transform:rotate(-15deg) translate(4px,8px)}
-.tq:hover .tq-cards img:nth-child(3){transform:rotate(15deg) translate(-4px,8px)}
+.tq{margin:28px 0 0;padding:24px 20px 22px;border-radius:26px;color:#F4ECDF;display:grid;gap:18px;overflow:hidden;
+background:radial-gradient(1.5px 1.5px at 12% 18%,#F3DDA8 50%,transparent 51%),radial-gradient(1px 1px at 30% 82%,#F3DDA8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 12%,#F3DDA8 50%,transparent 51%),radial-gradient(1px 1px at 72% 64%,#F3DDA8 50%,transparent 51%),radial-gradient(1px 1px at 52% 8%,#F3DDA8 50%,transparent 51%),radial-gradient(90% 120% at 18% 50%,#4A3760 0%,#2E2440 55%,#251E33 100%)}
+.tq-cards{display:flex;justify-content:center;align-items:center;height:170px}
+.tq-cards img{width:96px;height:160px;object-fit:cover;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.5);border:2px solid rgba(232,201,140,.6);transition:transform .35s ease}
+.tq-cards img:nth-child(1){transform:rotate(-12deg) translate(26px,8px)}
+.tq-cards img:nth-child(2){position:relative;z-index:1;transform:translateY(-6px) scale(1.06)}
+.tq-cards img:nth-child(3){transform:rotate(12deg) translate(-26px,8px)}
+.tq:hover .tq-cards img:nth-child(1){transform:rotate(-16deg) translate(14px,6px)}
+.tq:hover .tq-cards img:nth-child(3){transform:rotate(16deg) translate(-14px,6px)}
 .tq-k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#E8C98C}
-.tq h2{margin:6px 0 8px;font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:30px;line-height:1.1;color:#FFF8EC}
-.tq-tx>p{font-size:15px;line-height:1.55;color:#DCD0BF}
+.tq h2{margin:6px 0 8px;font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:29px;line-height:1.12;color:#FFF8EC}
+.tq-tx>p{font-size:15px;line-height:1.5;color:#E2D7C7}
 .tq .btn{margin-top:14px;background:#E8C98C;color:#221C2B}
-.tq-free{display:block;margin-top:12px;font-size:14px;color:#E8C98C;text-decoration:underline;text-underline-offset:3px}
-.tq .ad{margin-top:12px;font-size:11px;color:#9E93A8}
-@media (min-width:700px){.tq{grid-template-columns:300px minmax(0,1fr);align-items:center;padding:30px 34px}.tq-cards{height:190px}.tq-cards img{width:108px;height:180px}.tq h2{font-size:36px}}
+.tq-free{display:block;margin-top:10px;font-size:14px;color:#E8C98C;text-decoration:underline;text-underline-offset:3px}
+.tq .ad{margin-top:10px;font-size:11px;color:#A79CB3}
+@media (min-width:600px){.tq{grid-template-columns:262px minmax(0,1fr);align-items:center;gap:22px;padding:26px 30px 24px 22px}.tq-cards{height:200px}.tq-cards img{width:98px;height:164px}.tq h2{font-size:31px}}
 /* v3: шапка знака — фото целиком */
 .sh-bg img{animation:none}
 @media (min-width:900px){
