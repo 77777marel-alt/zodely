@@ -518,7 +518,7 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
                       "Ανάγνωση φτιαγμένη με το χέρι από άνθρωπο, όχι από μηχανή: αγάπη, εργασία ή μια δύσκολη απόφαση. Γράψε την ερώτησή σου και λάβε την ανάγνωση γραπτώς.",
                       "ή τράβηξε δωρεάν την κάρτα της ημέρας")}[code]
         _tqi = [tarot_img(k) for k in ("lovers", "star", "wheel")]
-        common["tq"] = {"h": _TQ[0], "p": _TQ[1], "free": _TQ[2], "cards": [i["w240"] for i in _tqi if i]} if TAROT_ON else None
+        common["tq"] = {"h": _TQ[0], "p": _TQ[1], "free": _TQ[2], "cards": [{"s": i["w240"], "l": i["w480"]} for i in _tqi if i]} if TAROT_ON else None
         _ex = {"es": ("Más en Zodely", "Calendario lunar"), "fr": ("Aussi sur Zodely", "Calendrier lunaire"), "el": ("Επίσης στο Zodely", "Σεληνιακό ημερολόγιο")}[code]
         common["explore"] = (_ex[0], [(compat_lang(code)["ui"]["hub_h1"], url(code, compat_lang(code)["paths"]["hub"])),
                                       (cal_lang(code)["ui"]["hub_h1"], cal_urls("hub")[code]),
