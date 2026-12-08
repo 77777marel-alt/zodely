@@ -507,6 +507,18 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
         tday_key = tarot_of_day(day)
         common["TU"] = TU
         common["tday"] = {"card": tarot_card(code, tday_key), "day_url": tarot_page_urls("day")[code]} if TAROT_ON else None
+        # блок «Есть вопрос? Таро»: три красивые карты + текст, ведёт на таро-сайт Максима
+        _TQ = {"es": ("¿Tienes una pregunta? Pregúntale al tarot",
+                      "Una lectura hecha a mano por una persona, no por una máquina: amor, trabajo o una decisión difícil. Escribe tu pregunta y recibe tu lectura por escrito.",
+                      "o saca gratis la carta del día"),
+               "fr": ("Une question ? Demandez au tarot",
+                      "Un tirage fait à la main par une vraie personne, pas par une machine : amour, travail ou décision difficile. Posez votre question et recevez votre lecture par écrit.",
+                      "ou tirez gratuitement la carte du jour"),
+               "el": ("Έχεις μια ερώτηση; Ρώτα την Ταρώ",
+                      "Ανάγνωση φτιαγμένη με το χέρι από άνθρωπο, όχι από μηχανή: αγάπη, εργασία ή μια δύσκολη απόφαση. Γράψε την ερώτησή σου και λάβε την ανάγνωση γραπτώς.",
+                      "ή τράβηξε δωρεάν την κάρτα της ημέρας")}[code]
+        _tqi = [tarot_img(k) for k in ("lovers", "star", "wheel")]
+        common["tq"] = {"h": _TQ[0], "p": _TQ[1], "free": _TQ[2], "cards": [i["w240"] for i in _tqi if i]} if TAROT_ON else None
         _ex = {"es": ("Más en Zodely", "Calendario lunar"), "fr": ("Aussi sur Zodely", "Calendrier lunaire"), "el": ("Επίσης στο Zodely", "Σεληνιακό ημερολόγιο")}[code]
         common["explore"] = (_ex[0], [(compat_lang(code)["ui"]["hub_h1"], url(code, compat_lang(code)["paths"]["hub"])),
                                       (cal_lang(code)["ui"]["hub_h1"], cal_urls("hub")[code]),
