@@ -139,7 +139,7 @@ ui:
   sign: Signo
   house_for: "Casa para {sign}"
   tarot_card: Carta del tarot del día
-  tarot_cta: "¿Tienes una pregunta? Lectura de tarot hecha a mano, −10 % con el código {code}"
+  tarot_cta: "¿Tienes una pregunta? Lectura de tarot hecha a mano."
   tarot_btn: Haz tu pregunta
   services: Servicios de astrología
   disclaimer: >-
