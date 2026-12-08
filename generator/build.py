@@ -437,7 +437,7 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
                       autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
     import hashlib
-    env.globals["css_v"] = {n: hashlib.md5((ROOT / "static" / n).read_bytes()).hexdigest()[:8] for n in ("site.css", "fonts.css")}
+    env.globals["css_v"] = {n: hashlib.md5((ROOT / "static" / n).read_bytes()).hexdigest()[:8] for n in ("site.css", "fonts.css", "site.js")}
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
