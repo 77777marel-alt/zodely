@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="head">
+  <p class="date">{{ el_line }}</p>
+  <h1>{{ h1 }}</h1>
+</section>
+<section class="score"><p class="k">{{ K.ui.score_label }}</p><p class="v">{{ score }}%</p><div class="bar"><span style="width:{{ score }}%"></span></div></section>
+<article class="day">
+  <p class="intro">{{ intro }}</p>
+  <p class="intro">{{ elem }}</p>
+  <section class="key"><h2>{{ K.ui.love_h }}</h2><p>{{ R.love }}</p></section>
+  <section class="key"><h2>{{ K.ui.friend_h }}</h2><p>{{ R.friend }}</p></section>
+  <section class="key"><h2>{{ K.ui.work_h }}</h2><p>{{ R.work }}</p></section>
+  <section class="key"><h2>{{ K.ui.strong_h }}</h2><ul class="ev">{% for x in R.strong %}<li>{{ x }}</li>{% endfor %}</ul></section>
+  <section class="key"><h2>{{ K.ui.challenge_h }}</h2><ul class="ev">{% for x in R.challenge %}<li>{{ x }}</li>{% endfor %}</ul></section>
+  <section class="key"><h2>{{ K.ui.advice_h }}</h2><p>{{ R.advice }}</p></section>
+  <section class="key"><h2>{{ K.ui.signs_h }}</h2>{% for x in in_love %}<p>{{ x }}</p>{% endfor %}</section>
+  <p class="how">{{ K.ui.how }}</p>
+</article>
+<aside class="svc-cta"><p>{{ K.ui.cta }}</p><a class="btn" href="{{ cta_url }}">{{ K.ui.cta_btn }}</a></aside>
+{% include "_tarot.html" %}
+<nav class="all" aria-label="{{ other_h }}">
+  <h2>{{ other_h }}</h2>
+  <div>{% for n, u, cur in others %}<a href="{{ u }}"{% if cur %} aria-current="page"{% endif %}>{{ n }}</a>{% endfor %}</div>
+</nav>
+<nav class="mlinks"><a href="{{ hub_url }}">{{ K.ui.hub_h1 }} →</a></nav>
+{% endblock %}

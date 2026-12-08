@@ -24,6 +24,7 @@
     <h2>{{ months_h }}</h2>
     {% for m in months %}<div class="key"><h3>{{ m.name }}</h3><p>{{ m.text }}</p>{% if m.url %}<p><a class="more" href="{{ m.url }}">{{ m.link }} →</a></p>{% endif %}</div>{% endfor %}
   </section>
+  {% if cal_hub %}<nav class="mlinks"><a href="{{ cal_hub[1] }}">{{ cal_hub[0] }} →</a></nav>{% endif %}
   <p class="how">{{ Y.ui.how }}</p>
 </article>
 <aside class="svc-cta"><p>{{ Y.ui.cta }}</p><a class="btn" href="{{ cta_url }}">{{ Y.ui.cta_btn }}</a></aside>

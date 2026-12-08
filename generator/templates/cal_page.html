@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="head">
+  <p class="date">{{ C.ui.hub_h1 if page != 'hub' else '' }}</p>
+  <h1>{{ h1 }}</h1>
+</section>
+<article class="day">
+  <p class="intro">{{ lead }}</p>
+  {% if page == 'hub' %}
+  <nav class="mlinks">{% for n, u in hub_links %}<a href="{{ u }}">{{ n }} →</a>{% endfor %}</nav>
+  {% endif %}
+  {% if periods %}<section class="table dates"><table><tbody>{% for p in periods %}<tr><td class="d">{{ loop.index }}</td><td><strong>{{ p.main }}</strong><br><small>{{ p.shadow }}</small></td></tr>{% endfor %}</tbody></table></section>{% endif %}
+  {% if rows %}<section class="table dates"><table><tbody>{% for d, t in rows %}<tr><td class="d">{{ d }}</td><td>{{ t }}</td></tr>{% endfor %}</tbody></table></section>{% endif %}
+  {% if note %}<p class="intro"><strong>{{ note }}</strong></p>{% endif %}
+  {% if what %}<section class="key"><h2>{{ what[0] }}</h2><p>{{ what[1] }}</p></section>{% endif %}
+  {% if tips %}<section class="key"><h2>{{ tips[0] }}</h2><ul class="ev">{% for x in tips[1] %}<li>{{ x }}</li>{% endfor %}</ul></section>{% endif %}
+  {% if moons %}<section class="table mcal"><table><thead><tr><th>{{ C.ui.th_date }}</th><th>{{ C.ui.th_phase }}</th><th>{{ C.ui.th_sign }}</th></tr></thead><tbody>
+    {% for m in moons %}<tr{% if m.full %} class="lun"{% endif %}><td>{{ m.date }}<br><small>{{ m.time }}</small></td><td>{{ m.phase }}</td><td><a href="{{ m.sign_url }}">{{ m.sign }}</a></td></tr>{% endfor %}
+  </tbody></table></section>
+  {% if month_links %}<nav class="mlinks">{% for n, u in month_links %}<a href="{{ u }}">{{ n }} →</a>{% endfor %}</nav>{% endif %}
+  {% endif %}
+  {% if grid %}<section class="table mcal"><h2>{{ grid.h }}</h2>{% if grid.note %}<p class="how">{{ grid.note }}</p>{% endif %}<table><thead><tr><th>{{ C.ui.th_sign_col }}</th>{% for c in grid.cols %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
+    {% for r in grid.rows %}<tr><td><a href="{{ r.url }}">{{ r.name }}</a></td>{% for c in r.cells %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}
+  </tbody></table></section>{% endif %}
+  {% if page != 'hub' %}<nav class="mlinks"><a href="{{ hub_url }}">{{ C.ui.hub_link }} →</a></nav>{% endif %}
+  <p class="how">{{ C.ui.how }}</p>
+</article>
+{% with cta=cta_general %}{% include "_services_cta.html" %}{% endwith %}
+{% include "_tarot.html" %}
+{% if year_nav %}<nav class="all" aria-label="{{ year_nav[0] }}"><h2>{{ year_nav[0] }}</h2><div>{% for n, u in year_nav[1] %}<a href="{{ u }}">{{ n }}</a>{% endfor %}</div></nav>{% endif %}
+{% endblock %}
