@@ -149,7 +149,7 @@ def moon_month_sky(m: dt.date, tz: str) -> dict:
 
 
 # ---------- Таро: карта дня и 22 Старших аркана ----------
-TAROT_ON = False   # включить после одобрения Максима (картинки + тексты)
+TAROT_ON = True    # включено 08.12.2026 (22 карты готовы)
 TAROT_KEYS = ["fool", "magician", "high-priestess", "empress", "emperor", "hierophant", "lovers", "chariot",
               "strength", "hermit", "wheel", "justice", "hanged-man", "death", "temperance", "devil", "tower",
               "star", "moon", "sun", "judgement", "world"]
@@ -480,6 +480,11 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
         tday_key = tarot_of_day(day)
         common["TU"] = TU
         common["tday"] = {"card": tarot_card(code, tday_key), "day_url": tarot_page_urls("day")[code]} if TAROT_ON else None
+        _ex = {"es": ("Más en Zodely", "Calendario lunar"), "fr": ("Aussi sur Zodely", "Calendrier lunaire"), "el": ("Επίσης στο Zodely", "Σεληνιακό ημερολόγιο")}[code]
+        common["explore"] = (_ex[0], [(compat_lang(code)["ui"]["hub_h1"], url(code, compat_lang(code)["paths"]["hub"])),
+                                      (cal_lang(code)["ui"]["hub_h1"], cal_urls("hub")[code]),
+                                      (tarot_lang(code)["ui"]["hub_h1"], tarot_page_urls("hub")[code]),
+                                      (_ex[1], moon_cal_urls(day.replace(day=1))[code])])
         common["year_nav"] = (year_lang(code)["ui"]["home_h"], [(L["signs"][s2]["name"], year_urls(s2)[code]) for s2 in sky.SIGNS])
 
         # главная языка
