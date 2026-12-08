@@ -7,7 +7,7 @@
 <article class="day tarot">
   {% include "_tarot_card_img.html" %}
   <p class="intro"><strong>{{ lead }}</strong> {{ c.meaning }}</p>
-  <p class="kw">{% for k in c.keywords %}<span>{{ k }}</span>{% endfor %}</p>
+  <p class="kw">{% for k in c.keywords %}<span>{{ k }}</span>{{ " " if not loop.last }}{% endfor %}</p>
   <section class="key"><h2>{{ TU.love_h }}</h2><p>{{ c.love }}</p></section>
   <section class="key"><h2>{{ TU.work_h }}</h2><p>{{ c.work }}</p></section>
   <section class="key"><h2>{{ TU.advice_h }}</h2><p>{{ c.advice }}</p></section>

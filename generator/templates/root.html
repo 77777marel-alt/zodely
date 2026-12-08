@@ -8,8 +8,8 @@
 <link rel="canonical" href="{{ site }}/">
 {% for c, u in alt.items() %}<link rel="alternate" hreflang="{{ c }}" href="{{ site }}{{ u }}">
 {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ site }}/">
-<link rel="stylesheet" href="/static/fonts.css">
-<link rel="stylesheet" href="/static/site.css">
+<link rel="stylesheet" href="/static/fonts.css?v={{ css_v['fonts.css'] }}">
+<link rel="stylesheet" href="/static/site.css?v={{ css_v['site.css'] }}">
 </head>
 <body class="root">
 <main>
