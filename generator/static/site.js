@@ -91,7 +91,7 @@ document.documentElement.classList.add("js");
     function shoot(t) {
       var ang = (20 + Math.random() * 18) * Math.PI / 180, v = 0.45 + Math.random() * 0.25;
       shots.push({ x: Math.random() * W * 0.8, y: -10 + Math.random() * H * 0.35,
-        vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, len: 70 + Math.random() * 60, t0: t, life: 900 + Math.random() * 500 });
+        vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, len: 120 + Math.random() * 70, t0: t, life: 900 + Math.random() * 500 });
       next = t + 2200 + Math.random() * 3500;
     }
     function draw(t) {
@@ -115,8 +115,8 @@ document.documentElement.classList.add("js");
         var al = k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85;
         var g = ctx.createLinearGradient(hx, hy, tx, ty);
         g.addColorStop(0, "rgba(255,248,230," + al + ")"); g.addColorStop(1, "rgba(255,248,230,0)");
-        ctx.strokeStyle = g; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tx, ty); ctx.stroke();
-        ctx.fillStyle = "rgba(255,250,240," + al + ")"; ctx.beginPath(); ctx.arc(hx, hy, 1.4, 0, 6.28); ctx.fill();
+        ctx.strokeStyle = g; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tx, ty); ctx.stroke();
+        ctx.fillStyle = "rgba(255,250,240," + al + ")"; ctx.beginPath(); ctx.arc(hx, hy, 1.8, 0, 6.28); ctx.fill();
         return true;
       });
       if (run) requestAnimationFrame(draw);
