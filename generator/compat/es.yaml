@@ -1,0 +1,121 @@
+# Compatibilidad de signos — español
+paths: {hub: "compatibilidad-signos/", pair: "compatibilidad-signos/{a}-y-{b}/"}
+ui:
+  title: "Compatibilidad {a} y {b}: amor, amistad y trabajo ({score} %)"
+  meta: "¿Son compatibles {a} y {b}? Compatibilidad en el amor, la amistad y el trabajo entre {a} y {b}, puntos fuertes, retos y consejos para la pareja."
+  h1: "Compatibilidad {a} y {b}"
+  score_label: "Compatibilidad general"
+  love_h: Amor y pareja
+  friend_h: Amistad
+  work_h: Trabajo
+  strong_h: Puntos fuertes
+  challenge_h: Retos
+  advice_h: Consejo para esta pareja
+  signs_h: "Así es cada uno en el amor"
+  other_h: "Compatibilidad de {a} con los demás signos"
+  hub_title: "Compatibilidad de signos del zodiaco: todas las parejas"
+  hub_meta: "Compatibilidad entre los 12 signos del zodiaco: amor, amistad y trabajo para las 78 combinaciones de signos. Elige tu signo y el de la otra persona."
+  hub_h1: "Compatibilidad de signos"
+  hub_lead: "Elige tu signo y el de la otra persona para ver cómo encajáis en el amor, la amistad y el trabajo."
+  cta: "¿Queréis saber cómo encajáis de verdad? La sinastría compara vuestras dos cartas natales completas, no solo el signo solar. Informe preparado a mano en 24 horas."
+  cta_btn: "Ver la compatibilidad de pareja"
+  how: "Orientación general según el signo solar. La compatibilidad real depende de las cartas natales completas de ambas personas."
+  give_need: "Lo que aporta cada uno — {a}: {ga}; {b}: {gb}. Lo que necesita cada uno — {a}: {na}; {b}: {nb}."
+  give_need_same: "Los dos aportáis {ga}, y los dos necesitáis {na}."
+  same_pair: "{a} con {a}"
+elements: {fire: fuego, earth: tierra, air: aire, water: agua}
+rel:
+  same:
+    intro: "Dos {a} juntos se entienden sin palabras: comparten ritmo, valores y forma de ver la vida. Es una relación de espejo: muy cómoda, pero también os veis los defectos con lupa."
+    love: "La complicidad es inmediata y la atracción, natural. El riesgo es que nadie equilibre los excesos del signo: conviene que cada uno conserve su espacio y sus aficiones."
+    friend: "Amigos de los que se lo cuentan todo y se entienden con una mirada. Ideal para planes que os gustan a los dos."
+    work: "Trabajáis igual, lo que facilita el ritmo pero deja huecos: buscad a alguien que aporte lo que a los dos os falta."
+    strong: [Comprensión inmediata, Valores y gustos parecidos, Mucha complicidad]
+    challenge: [Repetir los mismos errores, Poca novedad, Defectos amplificados]
+    advice: "Ríete de los defectos que compartís y abrid la relación a experiencias nuevas."
+  semisextile:
+    intro: "{a} y {b} son signos vecinos: muy distintos pero complementarios. Uno tiene justo lo que al otro le falta, aunque al principio cuesta entenderse."
+    love: "Atracción por la diferencia. La pareja funciona si los dos sienten curiosidad por la forma de ser del otro en lugar de intentar cambiarla."
+    friend: "Amistad que enseña mucho: os abrís mutuamente a otros puntos de vista."
+    work: "Buen equipo si repartís bien las tareas: cada uno brilla en lo que el otro no domina."
+    strong: [Se complementan, Aprenden el uno del otro, Relación que hace crecer]
+    challenge: [Ritmos distintos, Malentendidos al principio, Prioridades diferentes]
+    advice: "No deis por hecho que el otro piensa como tú: preguntad y explicad más de lo normal."
+  sextile:
+    intro: "{a} y {b} forman una combinación armoniosa y estimulante. Sus elementos se alimentan: hay buena conversación, ganas de hacer cosas juntos y mucha facilidad."
+    love: "Relación alegre y dinámica, con buena comunicación y amistad dentro de la pareja. Ideal para construir paso a paso."
+    friend: "De las mejores combinaciones para la amistad: os divertís y os apoyáis sin esfuerzo."
+    work: "Muy buen tándem: ideas y energía que se suman. Los proyectos avanzan rápido."
+    strong: [Buena comunicación, Apoyo mutuo, Ganas de hacer cosas juntos]
+    challenge: [Dar la relación por segura, Quedarse en lo cómodo]
+    advice: "Aprovechad la facilidad para crear proyectos comunes; no dejéis que la rutina apague la chispa."
+  square:
+    intro: "{a} y {b} forman una pareja intensa y retadora. Hay atracción y energía, pero también choques: cada uno quiere las cosas a su manera."
+    love: "Química fuerte y discusiones también fuertes. Funciona si ambos aprenden a negociar y a no convertir cada diferencia en una batalla."
+    friend: "Amistad con chispa y debates. Os hacéis crecer, aunque a veces chocáis."
+    work: "Puede ser muy productiva si se definen bien los papeles; sin reglas claras, hay luchas de poder."
+    strong: [Atracción y pasión, Se motivan a mejorar, Mucha energía]
+    challenge: [Choques de carácter, Luchas de poder, Orgullo]
+    advice: "Elegid las batallas: no todo merece una discusión. Escuchar antes de responder cambia mucho esta pareja."
+  trine:
+    intro: "{a} y {b} comparten elemento: {el}. Es una de las combinaciones más fluidas del zodiaco. Os entendéis de forma natural y os sentís cómodos juntos desde el principio."
+    love: "Relación armoniosa, con valores comunes y una forma parecida de expresar el cariño. Gran potencial para durar."
+    friend: "Amistad fácil y leal: os entendéis sin explicaciones."
+    work: "Trabajáis con el mismo ritmo y objetivos parecidos; muy buena combinación para proyectos largos."
+    strong: [Entendimiento natural, Valores comunes, Relación estable y fácil]
+    challenge: [Exceso de comodidad, Falta de retos, Puntos ciegos compartidos]
+    advice: "Buscad novedad juntos: viajes, proyectos o aficiones nuevas mantienen viva una relación tan cómoda."
+  quincunx:
+    intro: "{a} y {b} viven en mundos muy distintos: elementos y ritmos que no coinciden. No es imposible, pero exige adaptarse y mucha paciencia."
+    love: "Atracción por lo desconocido, pero también desconcierto. La pareja funciona con ajustes constantes y sentido del humor."
+    friend: "Amistad curiosa: os aporta otra visión, aunque no siempre os entendáis."
+    work: "Mejor con tareas separadas y objetivos claros; juntos cuesta encontrar el ritmo."
+    strong: [Os sacáis de la zona de confort, Aprendizaje mutuo]
+    challenge: [Necesidades distintas, Malentendidos frecuentes, Ritmos que no encajan]
+    advice: "Hablad de lo que necesita cada uno sin juzgar: aquí la clave es adaptarse, no tener razón."
+  opposition:
+    intro: "{a} y {b} son signos opuestos: polos que se atraen. Cada uno ve en el otro lo que le falta, y eso crea una atracción magnética."
+    love: "Gran química y fascinación mutua. Si aprendéis a equilibraros en lugar de tirar cada uno hacia su lado, podéis formar una pareja muy completa."
+    friend: "Amistad que equilibra: os complementáis y os ayudáis a ver las cosas desde el otro lado."
+    work: "Buen equipo cuando cada uno respeta el estilo del otro; juntos cubrís todos los frentes."
+    strong: [Atracción magnética, Se complementan, Equilibrio]
+    challenge: [Tira y afloja, Visiones opuestas, Competir en lugar de cooperar]
+    advice: "Buscad el punto medio: lo que os separa es justo lo que os puede completar."
+elem_pair:
+  fire-fire: "Dos signos de fuego: pasión, entusiasmo y acción. Mucha energía que conviene canalizar para no quemarse."
+  earth-earth: "Dos signos de tierra: estabilidad, constancia y sentido práctico. Construís con calma algo sólido."
+  air-air: "Dos signos de aire: ideas, conversación y libertad. Nunca os aburrís, aunque a veces os falta aterrizar."
+  water-water: "Dos signos de agua: sensibilidad, intuición y emociones profundas. Os entendéis con el corazón."
+  air-fire: "El aire aviva el fuego: ideas y entusiasmo se potencian. Combinación alegre, sociable y llena de planes."
+  earth-water: "El agua nutre la tierra: ternura y seguridad se dan la mano. Combinación protectora y estable."
+  earth-fire: "El fuego quiere ir rápido y la tierra, despacio. Juntos podéis lograr mucho si respetáis los tiempos del otro."
+  fire-water: "Fuego y agua: pasión intensa y emociones a flor de piel. Atracción fuerte, pero conviene cuidar los choques emocionales."
+  air-earth: "El aire piensa y la tierra hace. Os complementáis si valoráis la forma de ser del otro."
+  air-water: "El aire razona y el agua siente. Os enseñáis mucho, aunque a veces habláis idiomas distintos."
+in_love:
+  aries: "Aries en el amor es directo, apasionado y protector. Necesita emoción y que no le corten las alas."
+  taurus: "Tauro en el amor es fiel, sensual y constante. Necesita seguridad, cariño físico y hechos."
+  gemini: "Géminis en el amor es divertido, curioso y comunicativo. Necesita conversación y libertad."
+  cancer: "Cáncer en el amor es tierno, protector y muy sensible. Necesita sentirse en casa con su pareja."
+  leo: "Leo en el amor es generoso, romántico y leal. Necesita admiración y gestos de cariño."
+  virgo: "Virgo en el amor es atento, práctico y discreto. Demuestra el amor ayudando y cuidando los detalles."
+  libra: "Libra en el amor es encantador, romántico y busca armonía. Necesita una pareja con la que compartirlo todo."
+  scorpio: "Escorpio en el amor es intenso, leal y apasionado. Necesita confianza total y profundidad."
+  sagittarius: "Sagitario en el amor es optimista, aventurero y sincero. Necesita libertad y planes nuevos."
+  capricorn: "Capricornio en el amor es serio, leal y comprometido. Demuestra el amor con estabilidad y hechos."
+  aquarius: "Acuario en el amor es original, amistoso e independiente. Necesita una pareja que también sea su amiga."
+  pisces: "Piscis en el amor es romántico, empático y soñador. Necesita ternura y una conexión profunda."
+
+gives:
+  aries: {g: "iniciativa y valentía", n: "acción y libertad"}
+  taurus: {g: "estabilidad y ternura", n: "seguridad y calma"}
+  gemini: {g: "humor y conversación", n: "variedad y diálogo"}
+  cancer: {g: "cuidado y calidez", n: "protección y cariño"}
+  leo: {g: "generosidad y alegría", n: "admiración y reconocimiento"}
+  virgo: {g: "orden y atención al detalle", n: "rutina y gestos prácticos"}
+  libra: {g: "armonía y buen gusto", n: "equilibrio y compañía"}
+  scorpio: {g: "intensidad y lealtad", n: "confianza y profundidad"}
+  sagittarius: {g: "optimismo y aventura", n: "espacio y horizontes nuevos"}
+  capricorn: {g: "constancia y responsabilidad", n: "metas claras y respeto"}
+  aquarius: {g: "originalidad e ideas nuevas", n: "independencia y amistad"}
+  pisces: {g: "empatía e imaginación", n: "ternura y comprensión"}
