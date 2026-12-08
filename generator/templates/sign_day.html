@@ -26,6 +26,7 @@
   <section class="key"><h2>{{ ui.key_moment }}{% if b.facts.key %} · {{ b.facts.key.time }}{% endif %}</h2><p>{{ b.p.key_moment }}</p></section>
   <p class="advice">{{ ui.advice }}: {{ b.p.advice[:1] | lower }}{{ b.p.advice[1:] }}</p>
 </article>
+{% if b.default %}{% include "_svc_offer.html" %}{% endif %}
 {% endfor %}
 </div>
 {% if daynav %}

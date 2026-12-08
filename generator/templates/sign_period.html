@@ -29,6 +29,7 @@
     {% if tp['items'] %}<ul class="ev">{% for x in tp['items'] %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}</section>
   {% endfor %}
   </div>
+  {% include "_svc_offer.html" %}
   {% if T.best %}
   <section class="key"><h2>{{ ui.best_days }}</h2>{% for x in T.best %}<p>{{ x }}</p>{% endfor %}</section>
   {% endif %}

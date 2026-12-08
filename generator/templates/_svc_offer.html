@@ -1,0 +1,5 @@
+{% if svc_offer %}<section class="svc-grid offer" aria-label="{{ svc_offer.h }}">
+  <h2>{{ svc_offer.h }}</h2>
+  <p class="offer-sub">{{ svc_offer.sub }}</p>
+  {% for s in svc_offer.cards %}{% include "_svc_card.html" %}{% endfor %}
+</section>{% endif %}
