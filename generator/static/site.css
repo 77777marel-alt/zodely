@@ -160,3 +160,4 @@ h1,h2,p{margin:0}
 .tday-home h2{font-size:20px;font-weight:800;margin-top:2px}.tday-home h2 a{color:var(--ink);text-decoration:none}.tday-home p{font-size:14px;line-height:1.5}.tday-home .more{display:inline-block;margin-top:8px;font-weight:700;color:var(--acc-ink);text-decoration:none}
 .months{padding:28px 0 0}.months>h2{margin:0 4px 6px;font-size:18px;font-weight:800}.months h3{font-size:15px;font-weight:800;text-transform:capitalize;color:var(--acc-ink)}
 .months .key{margin-top:12px}
+.score{margin:16px 0 0;padding:18px;border-radius:22px;background:var(--soft)}.score .k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-ink)}.score .v{font-size:40px;font-weight:800;letter-spacing:-.03em;margin-top:2px}.score .bar{height:10px;border-radius:99px;background:#EADFCF;margin-top:8px;overflow:hidden}.score .bar span{display:block;height:100%;background:#F26A1B;border-radius:99px}
