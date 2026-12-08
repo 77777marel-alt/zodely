@@ -16,6 +16,7 @@
   <section class="key"><h2>{{ Y.ui.work_h }}</h2>{% for p in work %}<p>{{ p }}</p>{% endfor %}</section>
   <section class="key"><h2>{{ Y.ui.body_h }}</h2>{% for p in body %}<p>{{ p }}</p>{% endfor %}</section>
   {% include "_svc_offer.html" %}
+  {% include "_tarot.html" %}
   <section class="table dates">
     <h2>{{ dates_h }}</h2>
     <table><tbody>{% for d, t in key_dates %}<tr><td class="d">{{ d }}</td><td>{{ t }}</td></tr>{% endfor %}</tbody></table>
@@ -29,7 +30,6 @@
   <p class="how">{{ Y.ui.how }}</p>
 </article>
 <aside class="svc-cta"><p>{{ Y.ui.cta }}</p><a class="btn" href="{{ cta_url }}">{{ Y.ui.cta_btn }}</a></aside>
-{% include "_tarot.html" %}
 <nav class="all" aria-label="{{ Y.ui.others_h }}">
   <h2>{{ Y.ui.others_h }}</h2>
   <div>{% for n, u in others %}<a href="{{ u }}">{{ n }}</a>{% endfor %}</div>

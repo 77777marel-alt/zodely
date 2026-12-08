@@ -26,7 +26,7 @@
   <section class="key"><h2>{{ ui.key_moment }}{% if b.facts.key %} · {{ b.facts.key.time }}{% endif %}</h2><p>{{ b.p.key_moment }}</p></section>
   <p class="advice">{{ ui.advice }}: {{ b.p.advice[:1] | lower }}{{ b.p.advice[1:] }}</p>
 </article>
-{% if b.default %}{% include "_svc_offer.html" %}{% endif %}
+{% if b.default %}{% include "_svc_offer.html" %}{% include "_tarot.html" %}{% endif %}
 {% endfor %}
 </div>
 {% if daynav %}
@@ -48,7 +48,6 @@
   <p class="how">{{ ui.how_made.format(city=ui.city) }}</p>
 </section>
 {% with cta=cta_general %}{% include "_services_cta.html" %}{% endwith %}
-{% include "_tarot.html" %}
 <nav class="all" aria-label="{{ ui.all_signs }}">
   <h2>{{ ui.all_signs }}</h2>
   <div>{% for s in signs_nav %}<a href="{{ s.today }}"{% if s.key == sign %} aria-current="page"{% endif %}>{{ s.name }}</a>{% endfor %}</div>

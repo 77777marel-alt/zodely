@@ -44,9 +44,9 @@
   </div>
 </section>
 {% include "_svc_offer.html" %}
+{% include "_tarot.html" %}
 {% if year_nav %}<nav class="all" aria-label="{{ year_nav[0] }}"><h2>{{ year_nav[0] }}</h2><div>{% for n, u in year_nav[1] %}<a href="{{ u }}">{{ n }}</a>{% endfor %}</div></nav>{% endif %}
 {% include "_tarot_day_home.html" %}
 {% if explore %}<nav class="all" aria-label="{{ explore[0] }}"><h2>{{ explore[0] }}</h2><div>{% for n, u in explore[1] %}<a href="{{ u }}">{{ n }}</a>{% endfor %}</div></nav>{% endif %}
-{% include "_tarot.html" %}
 <p class="how">{{ ui.how_made.format(city=ui.city) }}</p>
 {% endblock %}

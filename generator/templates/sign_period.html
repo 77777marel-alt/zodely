@@ -30,6 +30,7 @@
   {% endfor %}
   </div>
   {% include "_svc_offer.html" %}
+  {% include "_tarot.html" %}
   {% if T.best %}
   <section class="key"><h2>{{ ui.best_days }}</h2>{% for x in T.best %}<p>{{ x }}</p>{% endfor %}</section>
   {% endif %}
@@ -45,7 +46,6 @@
   <p class="how">{{ ui.how_made.format(city=ui.city) }}</p>
 </article>
 {% include "_services_cta.html" %}
-{% include "_tarot.html" %}
 <nav class="all" aria-label="{{ ui.all_signs }}">
   <h2>{{ ui.all_signs }}</h2>
   <div>{% for s in same_kind %}<a href="{{ s.url }}"{% if s.key == sign %} aria-current="page"{% endif %}>{{ s.name }}</a>{% endfor %}</div>
