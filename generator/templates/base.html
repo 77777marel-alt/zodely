@@ -47,7 +47,7 @@
     <nav class="legal-links" aria-label="Legal">{% for t, u in legal_links %}<a href="{{ u }}">{{ t }}</a>{% endfor %}</nav>
   </div>
 </footer>
-<script src="/static/site.js" defer></script>
+<script src="/static/site.js?v={{ css_v['site.js'] }}" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fc0ae7472f724f5da7a81aace6bebb6b"}'></script>
 </body>
 </html>
