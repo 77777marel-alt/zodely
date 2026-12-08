@@ -82,6 +82,14 @@ def months_list(day: dt.date) -> list:
     return out
 
 
+def report_img(k: str):
+    """Картинка платного отчёта (WebP 480/960 + JPG для og), если она уже есть."""
+    if (ROOT / "static" / "img" / "reports" / f"{k}-960.webp").exists():
+        return {"w480": f"/static/img/reports/{k}-480.webp", "w960": f"/static/img/reports/{k}-960.webp",
+                "og": f"/static/img/reports/{k}.jpg"}
+    return None
+
+
 def sign_img(sg: str):
     """Картинка знака (WebP 1200/600 + JPG для og:image), если она уже есть."""
     if (ROOT / "static" / "img" / "signs" / f"{sg}-1200.webp").exists():
@@ -473,7 +481,7 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
                 "el": ("Η προσωπική σου αναφορά, φτιαγμένη στο χέρι", "Έτοιμη σε {h} ώρες · PDF στο email", "Αναφορές")}[code]
         common["svc_offer"] = {"h": _OFF[0], "sub": _OFF[1].format(h=hours), "url": hub_url,
                                "cards": [{"key": k, "name": V["products"][k]["name"], "short": V["products"][k]["short"],
-                                          "price": SVC_PRICES["products"][k]["price"], "url": url(code, V["products"][k]["slug"])}
+                                          "price": SVC_PRICES["products"][k]["price"], "url": url(code, V["products"][k]["slug"]), "img": report_img(k)}
                                          for k in SVC_PRICES["order"]]}
         common["svc_nav"] = (_OFF[2], hub_url)
         common["hero"] = {"es": {"kick": "Astrología con el cielo real", "lead": "Amor, trabajo y bienestar para los 12 signos, calculados cada día con la posición real de los planetas y la Luna.", "b1": "Elige tu signo", "b2": "Informe personal"},
@@ -613,7 +621,7 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
         for k in SVC_PRICES["order"]:
             Pk = V["products"][k]
             cards.append({"key": k, "name": Pk["name"], "short": Pk["short"],
-                          "price": SVC_PRICES["products"][k]["price"], "url": url(code, Pk["slug"])})
+                          "price": SVC_PRICES["products"][k]["price"], "url": url(code, Pk["slug"]), "img": report_img(k)})
         steps = [s.format(hours=hours) for s in V["labels"]["steps"]]
         alt = svc_urls("hub")
         crumbs1 = {"@type": "ListItem", "position": 1, "name": "Zodely", "item": SITE + url(code, "")}
@@ -646,6 +654,7 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
             write(alt[code], env.get_template("service.html").render(
                 **common, alt=alt, canonical=SITE + alt[code], title=Pk["title"],
                 description=Pk["meta"].format(**fmt), H=V["hub"], P=Pk, Lb=V["labels"], F=V["form"], key=k,
+                rimg=report_img(k), og_image=(report_img(k) or {}).get("og"),
                 price=price, steps=steps, hub_url=url(code, V["hub"]["slug"]), month_opts=month_opts,
                 today_iso=day.isoformat(), kind="service-" + k,
                 consent=V["form"]["consent"].format(terms=terms_url),
