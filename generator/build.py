@@ -31,7 +31,7 @@ from signs_meta import META
 
 ROOT = Path(__file__).parent
 SITE = "https://zodely.com"
-LANGS = ["es", "fr", "el"]    # порядок = порядок в переключателе; nl добавляется сюда же
+LANGS = ["es", "fr", "el", "ru"]    # порядок = порядок в переключателе; nl добавляется сюда же
 START_MONTH = dt.date(2026, 12, 1)   # с какого месяца держим архив страниц месяца
 CACHE = ROOT.parent / "cache"
 
@@ -464,7 +464,7 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
                       "color": META[s][0], "tint": META[s][1], "icon": META[s][2], "img": sign_img(s),
                       "today": url(code, L["paths"]["sign_today"].format(sign=L["signs"][s]["slug"]))}
                      for s in sky.SIGNS]
-        PROMO = {"es": "luna-clara", "el": "selene", "fr": "azur"}[code]
+        PROMO = {"es": "luna-clara", "el": "selene", "fr": "azur", "ru": "selene"}[code]
         promo_img = f"/static/img/promo/{PROMO}.webp" if (ROOT / "static" / "img" / "promo" / f"{PROMO}.webp").exists() else None
         LG = yaml.safe_load((ROOT / "legal" / f"{code}.yaml").read_text(encoding="utf-8"))
         legal_links = [(pg["title"], url(code, LG["base"] + pg["slug"] + "/")) for pg in LG["pages"].values()]
@@ -478,7 +478,8 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
         common["cta_general"] = {"text": V["hub"]["cta_text"], "btn": V["hub"]["cta_btn"], "url": hub_url}
         _OFF = {"es": ("Tu informe personal, hecho a mano", "Listo en {h} horas · PDF por email", "Informes"),
                 "fr": ("Votre rapport personnel, préparé à la main", "Prêt en {h} heures · PDF par e-mail", "Rapports"),
-                "el": ("Η προσωπική σου αναφορά, φτιαγμένη στο χέρι", "Έτοιμη σε {h} ώρες · PDF στο email", "Αναφορές")}[code]
+                "el": ("Η προσωπική σου αναφορά, φτιαγμένη στο χέρι", "Έτοιμη σε {h} ώρες · PDF στο email", "Αναφορές"),
+                "ru": ("Твой личный отчёт, написанный вручную", "Готов за {h} ч · PDF на почту", "Отчёты")}[code]
         common["svc_offer"] = {"h": _OFF[0], "sub": _OFF[1].format(h=hours), "url": hub_url,
                                "cards": [{"key": k, "name": V["products"][k]["name"], "short": V["products"][k]["short"],
                                           "price": SVC_PRICES["products"][k]["price"], "url": url(code, V["products"][k]["slug"]), "img": report_img(k)}
@@ -486,7 +487,8 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
         common["svc_nav"] = (_OFF[2], hub_url)
         common["hero"] = {"es": {"kick": "Astrología con el cielo real", "lead": "Amor, trabajo y bienestar para los 12 signos, calculados cada día con la posición real de los planetas y la Luna.", "b1": "Elige tu signo", "b2": "Informe personal"},
                           "fr": {"kick": "L’astrologie avec le vrai ciel", "lead": "Amour, travail et bien-être pour les 12 signes, calculés chaque jour avec la position réelle des planètes et de la Lune.", "b1": "Choisir mon signe", "b2": "Rapport personnel"},
-                          "el": {"kick": "Αστρολογία με τον πραγματικό ουρανό", "lead": "Έρωτας, εργασία και ευεξία για τα 12 ζώδια, υπολογισμένα κάθε μέρα με τις πραγματικές θέσεις των πλανητών και της Σελήνης.", "b1": "Διάλεξε το ζώδιό σου", "b2": "Προσωπική αναφορά"}}[code]
+                          "el": {"kick": "Αστρολογία με τον πραγματικό ουρανό", "lead": "Έρωτας, εργασία και ευεξία για τα 12 ζώδια, υπολογισμένα κάθε μέρα με τις πραγματικές θέσεις των πλανητών και της Σελήνης.", "b1": "Διάλεξε το ζώδιό σου", "b2": "Προσωπική αναφορά"},
+                          "ru": {"kick": "Астрология по реальному небу", "lead": "Любовь, работа и самочувствие для всех 12 знаков, рассчитанные каждый день по реальному положению планет и Луны.", "b1": "Выбрать свой знак", "b2": "Личный отчёт"}}[code]
         common["hero_img"] = (ROOT / "static" / "img" / "hero" / "hero-1600.webp").exists()
         cta_month = {"text": V["hub"]["cta_month"].format(price=SVC_PRICES["products"]["month"]["price"], hours=hours),
                      "btn": V["hub"]["cta_month_btn"], "url": url(code, V["products"]["month"]["slug"])}
@@ -516,10 +518,11 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
                       "ou tirez gratuitement la carte du jour"),
                "el": ("Έχεις μια ερώτηση; Ρώτα την Ταρώ",
                       "Ανάγνωση φτιαγμένη με το χέρι από άνθρωπο, όχι από μηχανή: αγάπη, εργασία ή μια δύσκολη απόφαση. Γράψε την ερώτησή σου και λάβε την ανάγνωση γραπτώς.",
-                      "ή τράβηξε δωρεάν την κάρτα της ημέρας")}[code]
+                      "ή τράβηξε δωρεάν την κάρτα της ημέρας"),
+               "ru": ("Есть вопрос? Спроси у таро", "Расклад, сделанный вручную живым человеком, а не машиной: любовь, работа или трудное решение. Задай свой вопрос и получи ответ письменно.", "или бесплатно вытяни карту дня")}[code]
         _tqi = [tarot_img(k) for k in ("lovers", "star", "wheel")]
         common["tq"] = {"h": _TQ[0], "p": _TQ[1], "free": _TQ[2], "cards": [{"s": i["w240"], "l": i["w480"]} for i in _tqi if i]} if TAROT_ON else None
-        _ex = {"es": ("Más en Zodely", "Calendario lunar"), "fr": ("Aussi sur Zodely", "Calendrier lunaire"), "el": ("Επίσης στο Zodely", "Σεληνιακό ημερολόγιο")}[code]
+        _ex = {"es": ("Más en Zodely", "Calendario lunar"), "fr": ("Aussi sur Zodely", "Calendrier lunaire"), "el": ("Επίσης στο Zodely", "Σεληνιακό ημερολόγιο"), "ru": ("Ещё на Zodely", "Лунный календарь")}[code]
         common["explore"] = (_ex[0], [(compat_lang(code)["ui"]["hub_h1"], url(code, compat_lang(code)["paths"]["hub"])),
                                       (cal_lang(code)["ui"]["hub_h1"], cal_urls("hub")[code]),
                                       (tarot_lang(code)["ui"]["hub_h1"], tarot_page_urls("hub")[code]),
@@ -528,7 +531,7 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
 
         # главная языка: данные для личного приветствия (знак, который человек уже открывал)
         _MU = {"es": ("Tu signo", "{n}, tu día hoy", "Leer mi horóscopo"), "fr": ("Votre signe", "{n}, votre journée", "Lire mon horoscope"),
-               "el": ("Το ζώδιό σου", "{n}, η μέρα σου σήμερα", "Διάβασε την πρόβλεψή σου")}[code]
+               "el": ("Το ζώδιό σου", "{n}, η μέρα σου σήμερα", "Διάβασε την πρόβλεψή σου"), "ru": ("Твой знак", "{n}, твой день", "Читать мой гороскоп")}[code]
         common["mine_ui"] = {"btn": _MU[2]}
         _mine = {}
         for s2 in sky.SIGNS:
@@ -611,9 +614,10 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
         # юридические страницы (noindex, свои тексты на каждом языке)
         BIZ = yaml.safe_load((ROOT / "legal" / "business.yaml").read_text(encoding="utf-8"))
         biz = {"owner": BIZ["owner"], "trade_name": BIZ["trade_name"], "email": BIZ["email"], "afm": BIZ["afm"],
-               "phone": BIZ["phone"], "gemi": BIZ["gemi"], "host": BIZ["host"], "form": BIZ.get("form_" + code, BIZ["form_el"]),
-               "address": BIZ.get("address_" + code, BIZ["address"])}
-        upd = {"es": "Última actualización: {d}", "fr": "Dernière mise à jour : {d}", "el": "Τελευταία ενημέρωση: {d}"}[code]
+               "phone": BIZ["phone"], "gemi": BIZ["gemi"], "host": BIZ["host"],
+               "form": BIZ.get("form_" + code) or ("Индивидуальный предприниматель (ατομική επιχείρηση)" if code == "ru" else BIZ["form_el"]),
+               "address": BIZ.get("address_" + code) or (BIZ["address_fr"].replace("Athènes, Grèce", "Афины, Греция") if code == "ru" and BIZ.get("address_fr") else BIZ["address"])}
+        upd = {"es": "Última actualización: {d}", "fr": "Dernière mise à jour : {d}", "el": "Τελευταία ενημέρωση: {d}", "ru": "Последнее обновление: {d}"}[code]
         for key, pg in LG["pages"].items():
             alt = {}
             for c2 in LANGS:
@@ -945,7 +949,7 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
             cards = [tarot_card(code, k) for k in TAROT_KEYS]
             c = cards[TAROT_KEYS.index(tday_key)]
             fmt = dict(date=text.format_date(L, day, long=False), card=c["name"])
-            fmt_lc = dict(fmt, card=c["name"][:1].lower() + c["name"][1:])
+            fmt_lc = dict(fmt, card=c["name"] if code == "ru" else c["name"][:1].lower() + c["name"][1:])
             alt = tarot_page_urls("day")
             title = text.fix(code, TU["day_title"].format(**fmt))
             write(alt[code], env.get_template("tarot_day.html").render(

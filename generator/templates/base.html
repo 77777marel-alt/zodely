@@ -20,7 +20,7 @@
 <meta property="og:image" content="{{ site }}{{ og_image or '/static/img/og/zodely.jpg' }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFCF7">
-<link rel="preload" href="/static/fonts/manrope-{{ 'greek' if code == 'el' else 'latin' }}-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/manrope-{{ 'greek' if code == 'el' else ('cyrillic' if code == 'ru' else 'latin') }}-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/fonts.css?v={{ css_v['fonts.css'] }}">
 <link rel="stylesheet" href="/static/site.css?v={{ css_v['site.css'] }}">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">

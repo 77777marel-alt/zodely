@@ -1,0 +1,170 @@
+# Русский: названия, адреса, подписи интерфейса.
+code: ru
+locale: ru-RU
+tz: Europe/Moscow
+prev_day_for_visitors: false
+name: Русский
+
+signs:
+  aries:       {name: Овен,      slug: oven,      in: в Овне,       acc: Овен,      dates: "21 мар – 19 апр"}
+  taurus:      {name: Телец,     slug: telec,     in: в Тельце,     acc: Телец,     dates: "20 апр – 20 мая"}
+  gemini:      {name: Близнецы,  slug: bliznecy,  in: в Близнецах,  acc: Близнецы,  dates: "21 мая – 20 июн"}
+  cancer:      {name: Рак,       slug: rak,       in: в Раке,       acc: Рак,       dates: "21 июн – 22 июл"}
+  leo:         {name: Лев,       slug: lev,       in: во Льве,      acc: Лев,       dates: "23 июл – 22 авг"}
+  virgo:       {name: Дева,      slug: deva,      in: в Деве,       acc: Деву,      dates: "23 авг – 22 сен"}
+  libra:       {name: Весы,      slug: vesy,      in: в Весах,      acc: Весы,      dates: "23 сен – 22 окт"}
+  scorpio:     {name: Скорпион,  slug: skorpion,  in: в Скорпионе,  acc: Скорпион,  dates: "23 окт – 21 ноя"}
+  sagittarius: {name: Стрелец,   slug: strelec,   in: в Стрельце,   acc: Стрелец,   dates: "22 ноя – 21 дек"}
+  capricorn:   {name: Козерог,   slug: kozerog,   in: в Козероге,   acc: Козерог,   dates: "22 дек – 19 янв"}
+  aquarius:    {name: Водолей,   slug: vodolej,   in: в Водолее,    acc: Водолей,   dates: "20 янв – 18 фев"}
+  pisces:      {name: Рыбы,      slug: ryby,      in: в Рыбах,      acc: Рыбы,      dates: "19 фев – 20 мар"}
+
+bodies:
+  sun: Солнце
+  moon: Луна
+  mercury: Меркурий
+  venus: Венера
+  mars: Марс
+  jupiter: Юпитер
+  saturn: Сатурн
+  uranus: Уран
+  neptune: Нептун
+  pluto: Плутон
+
+bodies_nom:
+  sun: Солнце
+  moon: Луна
+  mercury: Меркурий
+  venus: Венера
+  mars: Марс
+  jupiter: Юпитер
+  saturn: Сатурн
+  uranus: Уран
+  neptune: Нептун
+  pluto: Плутон
+
+bodies_acc:
+  sun: Солнце
+  moon: Луна
+  mercury: Меркурий
+  venus: Венера
+  mars: Марс
+  jupiter: Юпитер
+  saturn: Сатурн
+  uranus: Уран
+  neptune: Нептун
+  pluto: Плутон
+
+phases:
+  new: Новолуние
+  waxing_crescent: Растущий серп
+  first_quarter: Первая четверть
+  waxing_gibbous: Растущая Луна
+  full: Полнолуние
+  waning_gibbous: Убывающая Луна
+  last_quarter: Последняя четверть
+  waning_crescent: Убывающий серп
+
+months: [январь, февраль, март, апрель, май, июнь, июль, август, сентябрь, октябрь, ноябрь, декабрь]
+months_gen: [января, февраля, марта, апреля, мая, июня, июля, августа, сентября, октября, ноября, декабря]
+months_slug: [yanvar, fevral, mart, aprel, maj, iyun, iyul, avgust, sentyabr, oktyabr, noyabr, dekabr]
+months_gen_slug: [yanvarya, fevralya, marta, aprelya, maya, iyunya, iyulya, avgusta, sentyabrya, oktyabrya, noyabrya, dekabrya]
+months_short: [янв, фев, мар, апр, май, июн, июл, авг, сен, окт, ноя, дек]
+date_event: "{day} {month_gen}"
+weekdays: [понедельник, вторник, среда, четверг, пятница, суббота, воскресенье]
+
+paths:
+  sign_date: "goroskop/{sign}/{date}/"
+  sign_week: "goroskop/{sign}/nedelya/"
+  sign_month: "goroskop/{sign}/{month}/"
+  sign_today: "goroskop/{sign}/segodnya/"
+  sign_tomorrow: "goroskop/{sign}/zavtra/"
+  sign_hub: "znaki-zodiaka/{sign}/"
+  moon_today: "luna/segodnya/"
+
+ui:
+  title_date: "Гороскоп на {date}: {sign}"
+  meta_date: "Гороскоп {sign} на {date}: любовь, работа, деньги и самочувствие по Луне {moon_in} и реальному небу этого дня."
+  title_moon: "Луна сегодня, {date}: фаза, знак и аспекты"
+  meta_moon: "Фаза Луны, её знак и аспекты на сегодня, {date}, рассчитанные по реальному небу. Ближайшие новолуние и полнолуние."
+  h_moon: Луна сегодня
+  prev_day: Предыдущий день
+  next_day: Следующий день
+  moon_link: Луна сегодня
+  title_week: "Гороскоп на неделю, {d1} – {d2}: {sign}"
+  title_month: "Гороскоп на {month_name} {year}: {sign}"
+  meta_week: "Гороскоп {sign} на неделю {d1} – {d2}: Луна день за днём, любовь, работа, деньги и важные даты по реальному небу."
+  meta_month: "Гороскоп {sign} на {month_name} {year}: новолуние и полнолуние, транзиты, любовь, работа, деньги и важные даты."
+  moon_week: Луна на этой неделе
+  key_dates: Важные даты
+  best_days: Лучшие дни
+  sky_period: Небо периода
+  month_tab: Месяц
+  weekdays_short: [пн, вт, ср, чт, пт, сб, вс]
+  refund_label: Отмена и возврат
+  refund: возврат 100 % в течение часа после оплаты, если работа ещё не начата.
+  term_label: Срок
+  term: отчёт готовится вручную и приходит на e-mail в течение 24 часов.
+  disclaimer_label: Примечание
+  ad: Реклама
+  sun: Солнце
+  site_tagline: Ежедневный гороскоп по реальному небу
+  today: Сегодня
+  tomorrow: Завтра
+  week: Неделя
+  month: Месяц
+  sky_today: Небо сегодня
+  moon: Луна
+  phase: Фаза
+  illumination: Освещённость
+  retrograde: Ретроградные
+  none: нет
+  until: до
+  moon_changes: "в {time} Луна уже {sign_in}"
+  love: Любовь
+  work: Работа
+  money: Деньги
+  wellbeing: Самочувствие
+  key_moment: Ключевой момент
+  advice: Совет дня
+  choose_sign: Выбери свой знак
+  your_sign: Твой знак
+  how_made: >-
+    Текст рассчитан по реальному положению планет и Луны на эту дату
+    (время: {city}). Без выдуманных подписей астрологов.
+  city: Москва
+  title_today: "Гороскоп на сегодня, {date}: {sign}"
+  title_tomorrow: "Гороскоп на завтра, {date}: {sign}"
+  meta_today: "Гороскоп {sign} на сегодня, {date}: любовь, работа, деньги и самочувствие по Луне {moon_in} и реальному небу этого дня."
+  h_sky_table: Положение планет сегодня
+  planet: Планета
+  sign: Знак
+  house_for: "Дом для знака {sign}"
+  tarot_card: Карта Таро дня
+  tarot_cta: "Есть вопрос? Расклад Таро, сделанный вручную."
+  tarot_btn: Задай свой вопрос
+  services: Астрологические услуги
+  disclaimer: >-
+    Гороскопы, астрологические отчёты и Таро носят исключительно развлекательный характер.
+    Они не заменяют психологическую, медицинскую, юридическую или финансовую консультацию.
+  made_by: Сайт создан
+  all_signs: Все знаки
+  read_more: Читать дальше
+  date_long: "{weekday}, {day} {month_gen} {year}"
+  date_short: "{day} {month_gen} {year}"
+  home_title: "Гороскоп на сегодня для всех 12 знаков | Zodely"
+  home_h1: Гороскоп на сегодня
+  home_intro: >-
+    Каждый день мы рассчитываем, где находятся Луна и планеты, и пишем гороскоп
+    для 12 знаков по этому небу. Выбери свой знак.
+  remember: Мы запомним твой знак на этом устройстве.
+  moon_until_long: "Луна {moon_in} до {date}, {time}."
+  next_new: Ближайшее новолуние
+  next_full: Ближайшее полнолуние
+
+tarot_site:
+  name: SELÉNE
+  url: https://seleneastrotaro.com/ru/
+  code: SELENE10
+
+maxweb_url: https://maxwebcreative.com/en/

@@ -22,7 +22,7 @@ if (!in_array($product, ZD_PRODUCTS, true)) {
 
 // Ловушка для ботов: поле, которое человек не видит. Бот получает «спасибо», заявка не пишется.
 if ($in('website') !== '') {
-    $thanks = ['es' => '/es/gracias/', 'fr' => '/fr/merci/', 'el' => '/el/efcharistoume/'][$lang];
+    $thanks = ['es' => '/es/gracias/', 'fr' => '/fr/merci/', 'el' => '/el/efcharistoume/', 'ru' => '/ru/spasibo/'][$lang];
     header('Location: ' . $thanks, true, 303);
     exit;
 }
