@@ -1128,6 +1128,9 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
                                      + "</sitemapindex>", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     shutil.copytree(ROOT / "static", out / "static")
+    # отдельные готовые страницы (например, политика конфиденциальности приложения: /app/privacy/)
+    if (ROOT / "static_pages").exists():
+        shutil.copytree(ROOT / "static_pages", out, dirs_exist_ok=True)
     n = sum(1 for _ in out.rglob("index.html"))
     print(f"Готово: {n} страниц в {out}")
     return 0
