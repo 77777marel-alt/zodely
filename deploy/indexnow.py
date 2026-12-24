@@ -3,7 +3,8 @@
 
 Запуск: indexnow.py <файл со списком адресов> <файл с ключом>
 Список пишет генератор (build.py --state). Ключ не секрет: тот же ключ лежит на сайте в /<ключ>.txt.
-Ошибка отправки не ломает сборку: скрипт всегда завершается с кодом 0 и пишет одну строку в журнал.
+Код завершения 0: принято или отправлять нечего. Код 1: не принято, nightly-build.sh оставит список и отправит его
+в следующий раз. Сборку сайта это не ломает. В журнал пишется одна строка на запрос.
 """
 import json
 import sys
@@ -21,7 +22,7 @@ def main() -> int:
         key = open(sys.argv[2], encoding="utf-8").read().strip()
     except (IndexError, OSError) as e:
         print(f"IndexNow: нет списка или ключа ({e})")
-        return 0
+        return 1
     if not urls:
         print("IndexNow: новых и изменённых адресов нет")
         return 0
@@ -37,9 +38,11 @@ def main() -> int:
             code = e.code
         except Exception as e:  # сеть, DNS, таймаут
             print(f"IndexNow: не отправлено, {type(e).__name__}: {e}")
-            return 0
+            return 1
         # 200 принято, 202 принято, ключ ещё проверяется; 403 ключ не найден на сайте; 422 адреса не этого сайта; 429 слишком часто
         print(f"IndexNow: отправлено {len(part)} адресов, ответ {code}")
+        if code not in (200, 202):
+            return 1
     return 0
 
 

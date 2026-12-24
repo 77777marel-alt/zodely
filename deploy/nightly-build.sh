@@ -28,7 +28,19 @@ fi
 # сайт уже на новой сборке: запомнить отпечатки и сообщить IndexNow о новых и изменённых страницах
 if [ -f "$STATE.new" ]; then
   mv -f "$STATE.new" "$STATE"
-  runuser -u app -- $BASE/venv/bin/python $BASE/app/deploy/indexnow.py "$STATE.changed" $BASE/app/deploy/indexnow-key.txt >> "$LOG" 2>&1 || true
+  if [ ! -f $BASE/data/indexnow-ok ]; then
+    # IndexNow ещё ни разу не принял список: отправить всю карту сайта
+    grep -oh '<loc>[^<]*</loc>' "$OUT"/sitemap-*.xml | sed 's/<[^>]*>//g' > "$STATE.send"
+  else
+    # обычный день: новые и изменённые страницы плюс то, что не ушло в прошлый раз
+    cat "$STATE.pending" "$STATE.changed" 2>/dev/null | sort -u > "$STATE.send"
+  fi
+  chown app:app "$STATE" "$STATE.send"
+  if runuser -u app -- $BASE/venv/bin/python $BASE/app/deploy/indexnow.py "$STATE.send" $BASE/app/deploy/indexnow-key.txt >> "$LOG" 2>&1; then
+    touch $BASE/data/indexnow-ok; rm -f "$STATE.pending" "$STATE.send"
+  else
+    mv -f "$STATE.send" "$STATE.pending"
+  fi
   rm -f "$STATE.changed"
 fi
 # хранить 7 последних сборок
