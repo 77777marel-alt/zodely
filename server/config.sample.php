@@ -34,6 +34,19 @@ return [
                        'fr' => 'https://buy.stripe.com/7sY28rd6q0VWelK0bGcQU07',
                        'el' => 'https://buy.stripe.com/3cI00j6I29ss1yY6A4cQU0b',
                        'ru' => 'https://buy.stripe.com/bJe8wPd6qdII0uU4rWcQU0f'],
+        // Добавлены 24.12.2026: бывший партнёр, карьера и деньги, один вопрос. Настройки те же: промокод включён, возврат на «спасибо» языка.
+        'ex'       => ['es' => 'https://buy.stripe.com/5kQ00j8Qa4886TicYscQU0j',
+                       'fr' => 'https://buy.stripe.com/fZuaEX6I20VW1yYbUocQU0m',
+                       'el' => 'https://buy.stripe.com/cNi28reau8oo5Pe3nScQU0p',
+                       'ru' => 'https://buy.stripe.com/cNi14ngiC0VW1yY9MgcQU0g'],
+        'career'   => ['es' => 'https://buy.stripe.com/9B6dR99Ue2005Pe8IccQU0k',
+                       'fr' => 'https://buy.stripe.com/bJe9AT9Ue6gg5Pe3nScQU0n',
+                       'el' => 'https://buy.stripe.com/3cIfZh1nI6gg2D2aQkcQU0q',
+                       'ru' => 'https://buy.stripe.com/aFa4gz0jEcEEb9ygaEcQU0h'],
+        'question' => ['es' => 'https://buy.stripe.com/eVqbJ18Qaaww0uU9MgcQU0l',
+                       'fr' => 'https://buy.stripe.com/dRm8wPfeygUUa5u9MgcQU0o',
+                       'el' => 'https://buy.stripe.com/3cI14naYi8oo6Ti5w0cQU0r',
+                       'ru' => 'https://buy.stripe.com/dRm9ATaYi8oo7Xm1fKcQU0i'],
     ],
 
     // Письмо через 30 дней: промокод −20 % из Stripe (Coupons → Promotion code).
