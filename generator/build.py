@@ -391,6 +391,11 @@ def sky_summary(code: str, S: dict) -> dict:
     }
 
 
+_FP_LD = re.compile(r'<script type="application/ld\+json">.*?</script>', re.S)
+# версии css/js и «не позже сегодняшнего дня» в поле даты рождения: меняются сами, текст страницы тот же
+_FP_VER = re.compile(r'\?v=[0-9a-f]{8}| max="\d{4}-\d{2}-\d{2}"')
+
+
 def jsonld(*objs) -> str:
     return json.dumps(list(objs) if len(objs) > 1 else objs[0], ensure_ascii=False)
 
@@ -411,7 +416,7 @@ def svc_urls(key: str) -> dict:
     return res
 
 
-def build(day: dt.date, out: Path, verify: bool = True) -> int:
+def build(day: dt.date, out: Path, verify: bool = True, state_path: Path | None = None) -> int:
     if verify:
         try:
             import verify_sky
@@ -446,10 +451,31 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
     sitemap_dates = {code: [] for code in LANGS}
     redirects = []
 
+    # Настоящая дата изменения страницы. Отпечаток считается по тексту страницы без служебных блоков
+    # (JSON-LD с временем сборки, версии css/js). Отпечаток не изменился с прошлой сборки — дата прежняя.
+    # Прошлые отпечатки лежат в файле --state; без него (первая сборка, проверка на компьютере) дата = день сборки.
+    old_state = {}
+    if state_path and Path(state_path).exists():
+        try:
+            old_state = json.loads(Path(state_path).read_text(encoding="utf-8"))
+        except Exception as e:
+            print(f"sitemap-state не прочитан ({e}), даты считаются заново")
+    page_state = {}
+    today = day.isoformat()
+
     def write(path: str, html: str):
+        fp = hashlib.md5(_FP_VER.sub("", _FP_LD.sub("", html)).encode("utf-8")).hexdigest()
+        prev = old_state.get(path)
+        mod = min(prev[1], today) if prev and prev[0] == fp else today
+        page_state[path] = [fp, mod]
+        if mod != today:
+            html = html.replace(f'"dateModified": "{now_iso}"', f'"dateModified": "{mod}T00:00:00+00:00"')
         f = out / path.lstrip("/") / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(html, encoding="utf-8")
+
+    def lastmod(u: str) -> str:
+        return page_state[u][1] if u in page_state else today
 
     org = {"@type": "Organization", "name": "Zodely", "url": SITE + "/"}
 
@@ -1109,28 +1135,37 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
     smaps = []
     for code in LANGS:
         name = f"sitemap-{code}.xml"
-        items = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{d.isoformat()}</lastmod></url>" for u, d in sitemap[code])
+        items = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>" for u, d in sitemap[code])
         (out / name).write_text('<?xml version="1.0" encoding="UTF-8"?>'
                                 f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>',
                                 encoding="utf-8")
-        smaps.append(name)
+        smaps.append((name, max((lastmod(u) for u, d in sitemap[code]), default=today)))
         name = f"sitemap-{code}-dates.xml"
-        items = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{day.isoformat()}</lastmod></url>" for u, d in sitemap_dates[code])
+        items = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{lastmod(u)}</lastmod></url>" for u, d in sitemap_dates[code])
         (out / name).write_text('<?xml version="1.0" encoding="UTF-8"?>'
                                 f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>',
                                 encoding="utf-8")
-        smaps.append(name)
+        smaps.append((name, max((lastmod(u) for u, d in sitemap_dates[code]), default=today)))
     (out / "redirects.caddy").write_text("# 301 для страниц с датой старше 14 дней. Подключается в Caddyfile: import .../current/redirects.caddy\n"
                                          + "\n".join(redirects) + "\n", encoding="utf-8")
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>'
                                      '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                     + "".join(f"<sitemap><loc>{SITE}/{n}</loc><lastmod>{day.isoformat()}</lastmod></sitemap>" for n in smaps)
+                                     + "".join(f"<sitemap><loc>{SITE}/{n}</loc><lastmod>{m}</lastmod></sitemap>" for n, m in smaps)
                                      + "</sitemapindex>", encoding="utf-8")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     shutil.copytree(ROOT / "static", out / "static")
     # отдельные готовые страницы (например, политика конфиденциальности приложения: /app/privacy/)
     if (ROOT / "static_pages").exists():
         shutil.copytree(ROOT / "static_pages", out, dirs_exist_ok=True)
+    # Новые отпечатки и список адресов из карты сайта, которые появились или изменились в этой сборке (для IndexNow).
+    # Пишутся рядом с --state; на место их ставит nightly-build.sh после переключения сайта на новую сборку.
+    if state_path:
+        in_map = [u for code in LANGS for u, d in sitemap[code] + sitemap_dates[code]]
+        changed = [SITE + u for u in in_map if u in page_state and (old_state.get(u) or [None])[0] != page_state[u][0]]
+        sp = Path(state_path)
+        sp.with_name(sp.name + ".new").write_text(json.dumps(page_state, ensure_ascii=False), encoding="utf-8")
+        sp.with_name(sp.name + ".changed").write_text("\n".join(changed) + ("\n" if changed else ""), encoding="utf-8")
+        print(f"Карта сайта: {len(in_map)} адресов, новых или изменённых {len(changed)}")
     n = sum(1 for _ in out.rglob("index.html"))
     print(f"Готово: {n} страниц в {out}")
     return 0
@@ -1141,7 +1176,8 @@ if __name__ == "__main__":
     ap.add_argument("--date", default=None, help="дата сборки, по умолчанию сегодня по Афинам")
     ap.add_argument("--out", default=str(ROOT.parent / "dist" / "current-build"))
     ap.add_argument("--no-verify", action="store_true")
+    ap.add_argument("--state", default=None, help="файл с отпечатками страниц прошлой сборки (настоящие даты в sitemap)")
     a = ap.parse_args()
     from zoneinfo import ZoneInfo
     d = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(ZoneInfo("Europe/Athens")).date()
-    sys.exit(build(d, Path(a.out), verify=not a.no_verify))
+    sys.exit(build(d, Path(a.out), verify=not a.no_verify, state_path=Path(a.state) if a.state else None))
