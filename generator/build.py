@@ -403,7 +403,7 @@ def svc_lang(code: str) -> dict:
 
 
 def svc_urls(key: str) -> dict:
-    """key: hub | thanks | natal | synastry | month | year"""
+    """key: hub | thanks | или ключ услуги из services/prices.yaml"""
     res = {}
     for c in LANGS:
         V = svc_lang(c)
@@ -483,7 +483,7 @@ def build(day: dt.date, out: Path, verify: bool = True) -> int:
         common["svc_offer"] = {"h": _OFF[0], "sub": _OFF[1].format(h=hours), "url": hub_url,
                                "cards": [{"key": k, "name": V["products"][k]["name"], "short": V["products"][k]["short"],
                                           "price": SVC_PRICES["products"][k]["price"], "url": url(code, V["products"][k]["slug"]), "img": report_img(k)}
-                                         for k in SVC_PRICES["order"]]}
+                                         for k in SVC_PRICES.get("offer", SVC_PRICES["order"])]}
         common["svc_nav"] = (_OFF[2], hub_url)
         common["hero"] = {"es": {"kick": "Astrología con el cielo real", "lead": "Amor, trabajo y bienestar para los 12 signos, calculados cada día con la posición real de los planetas y la Luna.", "b1": "Elige tu signo", "b2": "Informe personal"},
                           "fr": {"kick": "L’astrologie avec le vrai ciel", "lead": "Amour, travail et bien-être pour les 12 signes, calculés chaque jour avec la position réelle des planètes et de la Lune.", "b1": "Choisir mon signe", "b2": "Rapport personnel"},

@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 const ZD_LANGS = ['es', 'fr', 'el', 'ru'];
-const ZD_PRODUCTS = ['natal', 'synastry', 'month', 'year'];
+const ZD_PRODUCTS = ['natal', 'synastry', 'month', 'year', 'ex', 'career', 'question'];
+// Услуги, где в форме есть второй человек.
+const ZD_TWO_PEOPLE = ['synastry', 'ex'];
 
 const ORDER_COLS = ['created', 'code', 'lang', 'product', 'price', 'email', 'name', 'birth_date', 'birth_time',
     'birth_place', 'p_name', 'p_birth_date', 'p_birth_time', 'p_birth_place', 'month', 'question', 'ip'];
@@ -216,7 +218,7 @@ function zd_t(string $lang): array
     $hours = zd_config()['deadline_hours'];
     $T = [
         'es' => [
-            'names' => ['natal' => 'Carta natal', 'synastry' => 'Compatibilidad de pareja', 'month' => 'Previsión mensual personal', 'year' => 'Previsión anual personal'],
+            'names' => ['natal' => 'Carta natal', 'synastry' => 'Compatibilidad de pareja', 'month' => 'Previsión mensual personal', 'year' => 'Previsión anual personal', 'ex' => 'Tu ex y tú', 'career' => 'Carrera y dinero', 'question' => 'Una pregunta a tu carta'],
             'err_title' => 'Revisa el formulario',
             'err_back' => 'Volver al formulario',
             'err' => [
@@ -225,6 +227,7 @@ function zd_t(string $lang): array
                 'birth_place' => 'Escribe el lugar de nacimiento.', 'email' => 'El email no es válido.',
                 'consent' => 'Para continuar, acepta las condiciones.', 'month' => 'Elige el mes.',
                 'question' => 'La pregunta es demasiado larga o contiene enlaces.',
+                'question_empty' => 'Escribe tu pregunta.',
                 'rate' => 'Demasiados pedidos desde tu conexión. Inténtalo de nuevo en una hora.',
                 'fast' => 'El formulario se envió demasiado rápido. Vuelve atrás e inténtalo otra vez.',
                 'closed' => 'Los pagos se abrirán muy pronto. Escríbenos a info@zodely.com y te avisaremos.',
@@ -239,7 +242,7 @@ function zd_t(string $lang): array
             'unsub_bad' => 'El enlace no es válido.',
         ],
         'fr' => [
-            'names' => ['natal' => 'Thème astral', 'synastry' => 'Compatibilité amoureuse', 'month' => 'Prévisions personnelles du mois', 'year' => 'Prévisions annuelles personnelles'],
+            'names' => ['natal' => 'Thème astral', 'synastry' => 'Compatibilité amoureuse', 'month' => 'Prévisions personnelles du mois', 'year' => 'Prévisions annuelles personnelles', 'ex' => 'Votre ex et vous', 'career' => 'Carrière et argent', 'question' => 'Une question à votre thème'],
             'err_title' => 'Vérifiez le formulaire',
             'err_back' => 'Retour au formulaire',
             'err' => [
@@ -248,6 +251,7 @@ function zd_t(string $lang): array
                 'birth_place' => 'Indiquez le lieu de naissance.', 'email' => "L'adresse e-mail n'est pas valide.",
                 'consent' => 'Pour continuer, acceptez les conditions.', 'month' => 'Choisissez le mois.',
                 'question' => 'La question est trop longue ou contient des liens.',
+                'question_empty' => 'Écrivez votre question.',
                 'rate' => 'Trop de commandes depuis votre connexion. Réessayez dans une heure.',
                 'fast' => 'Le formulaire a été envoyé trop vite. Revenez en arrière et réessayez.',
                 'closed' => 'Le paiement ouvre très bientôt. Écrivez-nous à info@zodely.com et nous vous préviendrons.',
@@ -262,7 +266,7 @@ function zd_t(string $lang): array
             'unsub_bad' => "Ce lien n'est pas valide.",
         ],
         'el' => [
-            'names' => ['natal' => 'Γενέθλιο θέμα', 'synastry' => 'Αστρολογική συμβατότητα', 'month' => 'Προσωπική μηνιαία πρόβλεψη', 'year' => 'Προσωπική ετήσια πρόβλεψη'],
+            'names' => ['natal' => 'Γενέθλιο θέμα', 'synastry' => 'Αστρολογική συμβατότητα', 'month' => 'Προσωπική μηνιαία πρόβλεψη', 'year' => 'Προσωπική ετήσια πρόβλεψη', 'ex' => 'Ο πρώην ή η πρώην σου κι εσύ', 'career' => 'Καριέρα και χρήματα', 'question' => 'Μία ερώτηση στον χάρτη σου'],
             'err_title' => 'Έλεγξε τη φόρμα',
             'err_back' => 'Πίσω στη φόρμα',
             'err' => [
@@ -271,6 +275,7 @@ function zd_t(string $lang): array
                 'birth_place' => 'Γράψε τον τόπο γέννησης.', 'email' => 'Το email δεν είναι σωστό.',
                 'consent' => 'Για να συνεχίσεις, αποδέξου τους όρους.', 'month' => 'Διάλεξε μήνα.',
                 'question' => 'Η ερώτηση είναι πολύ μεγάλη ή έχει συνδέσμους.',
+                'question_empty' => 'Γράψε την ερώτησή σου.',
                 'rate' => 'Πάρα πολλές παραγγελίες από τη σύνδεσή σου. Δοκίμασε ξανά σε μία ώρα.',
                 'fast' => 'Η φόρμα στάλθηκε πολύ γρήγορα. Γύρνα πίσω και δοκίμασε ξανά.',
                 'closed' => 'Οι πληρωμές ανοίγουν πολύ σύντομα. Γράψε μας στο info@zodely.com και θα σε ενημερώσουμε.',
@@ -285,7 +290,7 @@ function zd_t(string $lang): array
             'unsub_bad' => 'Ο σύνδεσμος δεν είναι έγκυρος.',
         ],
         'ru' => [
-            'names' => ['natal' => 'Натальная карта', 'synastry' => 'Совместимость пары', 'month' => 'Личный прогноз на месяц', 'year' => 'Личный прогноз на год'],
+            'names' => ['natal' => 'Натальная карта', 'synastry' => 'Совместимость пары', 'month' => 'Личный прогноз на месяц', 'year' => 'Личный прогноз на год', 'ex' => 'Ты и бывший партнёр', 'career' => 'Карьера и деньги', 'question' => 'Один вопрос к твоей карте'],
             'err_title' => 'Проверь форму',
             'err_back' => 'Вернуться к форме',
             'err' => [
@@ -294,6 +299,7 @@ function zd_t(string $lang): array
                 'birth_place' => 'Укажи место рождения.', 'email' => 'Адрес электронной почты указан неверно.',
                 'consent' => 'Чтобы продолжить, прими условия.', 'month' => 'Выбери месяц.',
                 'question' => 'Вопрос слишком длинный или содержит ссылки.',
+                'question_empty' => 'Напиши свой вопрос.',
                 'rate' => 'Слишком много заказов с твоего подключения. Попробуй снова через час.',
                 'fast' => 'Форма отправлена слишком быстро. Вернись назад и попробуй снова.',
                 'closed' => 'Оплата откроется совсем скоро. Напиши нам на info@zodely.com, и мы сообщим тебе.',

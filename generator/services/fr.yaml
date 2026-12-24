@@ -52,6 +52,9 @@ form:
   privacy: "Vos données servent uniquement à préparer l'étude. <a href=\"{privacy}\">Confidentialité</a>."
   this_month: ce mois-ci
   next_month: le mois prochain
+  ex_partner: "Données de votre ex"
+  question_req: "Votre question"
+  question_req_hint: "Une seule question précise. Par exemple : est-ce le bon moment pour changer de travail ce printemps ?"
 
 thanks:
   slug: merci/
@@ -169,3 +172,74 @@ products:
         a: "À partir du mois de votre commande, et pour les 12 mois suivants."
       - q: Est-ce une révolution solaire ?
         a: "Nous utilisons les transits sur votre thème natal, que l'on peut commander à tout moment de l'année. Si vous préférez la révolution solaire à partir de votre anniversaire, précisez-le dans la question."
+  ex:
+    slug: "mon-ex-et-moi/"
+    name: "Votre ex et vous"
+    short: "Ce qui vous a unis, ce qui vous a séparés et les 6 prochains mois dans vos thèmes."
+    title: "Mon ex va-t-il revenir ? Étude astrologique de votre relation | Zodely"
+    meta: "Étude sur votre ex et vous : ce qui vous a unis, ce qui vous a séparés et les 6 prochains mois selon vos thèmes astraux. Sans promesses. {price} €, en {hours} heures."
+    h1: "Votre ex et vous : ce que disent vos thèmes astraux"
+    lead: "Après une rupture, la question revient toujours : y a-t-il un chemin de retour ? Nous comparons votre thème astral à celui de votre ex pour voir ce qui vous attirait, où vous vous heurtiez et quelles périodes des six prochains mois favorisent une conversation ou une séparation apaisée. Nous ne promettons pas un retour : nous vous donnons une carte pour décider plus sereinement."
+    includes:
+      - "Les deux thèmes astraux côte à côte sur un dessin."
+      - "Ce qui vous a unis : attirance et affinités (Vénus, Mars, la Lune)."
+      - "Ce qui vous a séparés : les points de tension entre les thèmes et la façon dont ils se manifestaient."
+      - "Les 6 prochains mois : les transits sur vos deux thèmes et les périodes les plus favorables pour parler ou pour tourner la page."
+      - "Une réponse à votre question, si vous l'écrivez."
+    needs:
+      - "Date, heure et lieu de naissance des deux personnes. Si vous ne connaissez pas l'heure de votre ex, cochez « Je ne connais pas l'heure exacte »."
+      - "L'adresse e-mail où vous souhaitez recevoir le PDF."
+    faq:
+      - q: "L'étude dit-elle si mon ex va revenir ?"
+        a: "Non. Personne ne peut le promettre à partir d'un thème. L'étude décrit ce qui vous unissait, ce qui n'a pas fonctionné et les périodes où un rapprochement ou une séparation apaisée sont plus faciles. La décision appartient aux deux personnes."
+      - q: "Je ne connais pas l'heure de naissance de mon ex."
+        a: "Cochez « Je ne connais pas l'heure exacte ». Nous travaillerons avec les planètes ; les maisons et l'ascendant de cette personne ne seront pas pris en compte."
+      - q: "Est-ce utile si je veux tourner la page ?"
+        a: "Oui. Écrivez-le dans la question et l'étude portera sur ce qui s'est passé et sur vos prochains mois."
+  career:
+    slug: "carriere-et-argent/"
+    name: "Carrière et argent"
+    short: "Vos talents, votre façon de gagner de l'argent et les meilleures périodes des 12 prochains mois."
+    title: "Carrière et argent selon votre thème astral : étude en PDF | Zodely"
+    meta: "Étude carrière et argent selon votre thème astral : talents, métier idéal, projet à votre compte et périodes clés des 12 prochains mois. {price} €, en {hours} heures."
+    h1: "Carrière et argent selon votre thème astral"
+    lead: "Changer de poste, demander une augmentation, lancer votre projet ? Nous regardons dans votre thème astral les maisons du travail, de l'argent et de la vocation, ainsi que les transits des 12 prochains mois, pour voir où vous avez le plus de force et quand il vaut mieux agir."
+    includes:
+      - "Votre vocation et votre image professionnelle : le Milieu du Ciel et la maison 10."
+      - "Le travail quotidien et la façon de gagner de l'argent : les maisons 6 et 2."
+      - "Vos atouts pour négocier, diriger ou entreprendre, et ce qui vous freine."
+      - "Les 12 prochains mois : périodes favorables pour changer de travail, lancer un projet ou demander plus."
+      - "Une réponse à votre question, si vous l'écrivez."
+    needs:
+      - "Date, heure et lieu de naissance. L'heure est importante : les maisons en dépendent."
+      - "L'adresse e-mail où vous souhaitez recevoir le PDF."
+    faq:
+      - q: "Et si je ne connais pas mon heure de naissance ?"
+        a: "Sans l'heure, on ne peut pas calculer les maisons, qui sont la base de cette étude. Nous travaillerons avec les planètes et les transits, et nous vous dirons quelle partie est moins précise."
+      - q: "L'étude me dit-elle où investir ?"
+        a: "Non. Nous ne donnons pas de conseils financiers, juridiques ni d'investissement. L'étude décrit des tendances et des périodes selon votre thème."
+      - q: "Est-ce utile si j'ai déjà mon entreprise ?"
+        a: "Oui. Indiquez-le dans la question et l'étude portera sur votre activité et sur les meilleures périodes pour vos décisions."
+  question:
+    slug: "une-question/"
+    name: "Une question à votre thème"
+    short: "Une question précise, une réponse selon votre thème astral en deux pages."
+    title: "Une question à votre thème astral : réponse personnelle en PDF | Zodely"
+    meta: "Posez une question précise sur l'amour, le travail ou une décision et recevez la réponse selon votre thème astral et les transits actuels. {price} €, en {hours} heures."
+    h1: "Une question à votre thème astral"
+    lead: "Vous avez un doute précis et pas besoin d'une étude complète ? Écrivez votre question : nous y répondons avec votre thème astral et les transits du moment, ce que dit votre thème sur ce sujet et ce qu'il vaut mieux garder en tête."
+    includes:
+      - "La réponse à votre question en deux pages, en PDF."
+      - "Les planètes et les maisons de votre thème qui parlent de ce sujet."
+      - "Les transits des prochaines semaines qui l'influencent."
+      - "Un conseil pratique pour la prochaine étape."
+    needs:
+      - "Date, heure et lieu de naissance."
+      - "Votre question : une seule, précise."
+    faq:
+      - q: "Quelles questions puis-je poser ?"
+        a: "Sur l'amour, le travail, l'argent, un déménagement, une décision personnelle. Nous ne répondons pas aux questions de santé, juridiques ou d'investissement, ni aux questions « oui ou non » sur ce que fera une autre personne."
+      - q: "Puis-je poser plusieurs questions ?"
+        a: "Cette étude répond à une seule. Pour une vue d'ensemble, choisissez le thème astral ou les prévisions annuelles."
+      - q: "Quelle différence avec le thème astral ?"
+        a: "Le thème astral parcourt tous les domaines de votre vie. Ici, nous regardons seulement ce qui concerne votre question."

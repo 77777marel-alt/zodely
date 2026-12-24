@@ -2,11 +2,17 @@
 # Если поменять здесь — поменяются страницы, кнопки и разметка Schema.org при следующей сборке.
 # Ссылки Stripe Payment Links задаются отдельно, в config.php на сервере.
 deadline_hours: 24
-order: [natal, synastry, month, year]
+order: [natal, synastry, ex, career, month, year, question]
+# Блок «Твой личный отчёт» на главной и страницах знаков: шесть карточек (у месяца своя кнопка на страницах месяца).
+offer: [natal, synastry, ex, career, year, question]
 products:
   natal:    {price: 19}
   synastry: {price: 39}
   month:    {price: 19}
   year:     {price: 39}
+  # Добавлены 24.12.2026 (решение Максима): бывший партнёр, карьера и деньги, один вопрос.
+  ex:       {price: 39}
+  career:   {price: 29}
+  question: {price: 9}
 # Страницы, которые не отдаём в поиск: по ТЗ натальную карту в поиске держит SELÉNE.
 noindex: [natal]

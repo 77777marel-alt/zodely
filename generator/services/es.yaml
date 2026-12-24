@@ -52,6 +52,9 @@ form:
   privacy: "Usamos tus datos solo para preparar el informe. <a href=\"{privacy}\">Privacidad</a>."
   this_month: este mes
   next_month: el mes que viene
+  ex_partner: "Datos de tu ex"
+  question_req: "Tu pregunta"
+  question_req_hint: "Una sola pregunta concreta. Por ejemplo: ¿me conviene cambiar de trabajo esta primavera?"
 
 thanks:
   slug: gracias/
@@ -169,3 +172,74 @@ products:
         a: "Desde el mes en que haces el pedido y durante los 12 meses siguientes."
       - q: ¿Es lo mismo que la revolución solar?
         a: "Usamos los tránsitos sobre tu carta natal, que se pueden pedir en cualquier momento del año. Si prefieres la revolución solar desde tu cumpleaños, escríbelo en la pregunta."
+  ex:
+    slug: "tu-ex-y-tu/"
+    name: "Tu ex y tú"
+    short: "Qué os unió, qué os separó y los próximos 6 meses en vuestras cartas."
+    title: "¿Volverá mi ex? Informe astrológico de vuestra relación | Zodely"
+    meta: "Informe sobre tu ex y tú: qué os unió, qué os separó y los próximos 6 meses según vuestras cartas natales. Sin promesas. {price} €, en {hours} horas."
+    h1: "Tu ex y tú: qué dicen vuestras cartas natales"
+    lead: "Cuando una relación se rompe, la pregunta suele ser la misma: ¿hay camino de vuelta? Comparamos tu carta natal con la de tu ex para ver qué os atraía, dónde chocabais y qué periodos de los próximos seis meses favorecen una conversación o un cierre en paz. No prometemos un regreso: te damos un mapa para decidir con más calma."
+    includes:
+      - "Las dos cartas natales, una junto a la otra, en un dibujo."
+      - "Qué os unió: atracción y afinidad (Venus, Marte, la Luna)."
+      - "Qué os separó: los puntos de tensión entre las cartas y cómo se notaban en la relación."
+      - "Los próximos 6 meses: los tránsitos sobre las dos cartas y los periodos más favorables para hablar o para cerrar la etapa."
+      - "Una respuesta a tu pregunta, si la escribes."
+    needs:
+      - "Fecha, hora y lugar de nacimiento de las dos personas. Si no sabes la hora de tu ex, marca «No sé la hora exacta»."
+      - "El email donde quieres recibir el PDF."
+    faq:
+      - q: "¿El informe dice si mi ex va a volver?"
+        a: "No. Nadie puede prometer eso con una carta. El informe describe qué os unía, qué falló y en qué periodos es más fácil un acercamiento o un cierre tranquilo. La decisión es de las dos personas."
+      - q: "No sé la hora de nacimiento de mi ex."
+        a: "Marca «No sé la hora exacta». Trabajaremos con los planetas; las casas y el ascendente de esa persona quedan fuera."
+      - q: "¿Sirve si lo que quiero es pasar página?"
+        a: "Sí. Escríbelo en la pregunta y centraremos el informe en entender lo que pasó y en tus próximos meses."
+  career:
+    slug: "carrera-y-dinero/"
+    name: "Carrera y dinero"
+    short: "Tus talentos, tu forma de ganar dinero y los mejores periodos de los próximos 12 meses."
+    title: "Carrera y dinero según tu carta natal: informe en PDF | Zodely"
+    meta: "Informe de carrera y dinero según tu carta natal: talentos, trabajo ideal, negocio propio y periodos clave de los próximos 12 meses. {price} €, en {hours} horas."
+    h1: "Carrera y dinero según tu carta natal"
+    lead: "¿Cambiar de trabajo, pedir un ascenso, empezar algo propio? Miramos en tu carta natal las casas del trabajo, el dinero y la vocación, y los tránsitos de los próximos 12 meses, para que veas dónde tienes más fuerza y cuándo conviene moverse."
+    includes:
+      - "Tu vocación y tu imagen profesional: el Medio Cielo y la casa 10."
+      - "El trabajo diario y la forma de ganar dinero: las casas 6 y 2."
+      - "Tus puntos fuertes para negociar, dirigir o emprender, y lo que te frena."
+      - "Los próximos 12 meses: periodos favorables para cambiar de trabajo, lanzar un proyecto o pedir más."
+      - "Una respuesta a tu pregunta, si la escribes."
+    needs:
+      - "Fecha, hora y lugar de nacimiento. La hora es importante: de ella dependen las casas."
+      - "El email donde quieres recibir el PDF."
+    faq:
+      - q: "¿Qué pasa si no sé mi hora de nacimiento?"
+        a: "Sin la hora no se pueden calcular las casas, que son la base de este informe. Trabajaremos con los planetas y los tránsitos y te diremos qué parte queda menos precisa."
+      - q: "¿El informe me dice en qué invertir?"
+        a: "No. No damos consejos financieros, legales ni de inversión. El informe describe tendencias y periodos según tu carta."
+      - q: "¿Sirve si ya tengo un negocio propio?"
+        a: "Sí. Cuéntalo en la pregunta y centraremos el informe en tu negocio y en los mejores periodos para tus decisiones."
+  question:
+    slug: "una-pregunta/"
+    name: "Una pregunta a tu carta"
+    short: "Una pregunta concreta, respondida con tu carta natal en dos páginas."
+    title: "Una pregunta a tu carta natal: respuesta personal en PDF | Zodely"
+    meta: "Haz una pregunta concreta sobre amor, trabajo o una decisión y recibe la respuesta según tu carta natal y los tránsitos actuales. {price} €, en {hours} horas."
+    h1: "Una pregunta a tu carta natal"
+    lead: "¿Tienes una duda concreta y no necesitas un informe completo? Escribe tu pregunta y la respondemos con tu carta natal y los tránsitos de ahora: qué dice tu carta sobre ese tema y qué conviene tener en cuenta."
+    includes:
+      - "La respuesta a tu pregunta en dos páginas, en PDF."
+      - "Los planetas y las casas de tu carta que hablan de ese tema."
+      - "Los tránsitos de las próximas semanas que influyen en él."
+      - "Un consejo práctico para el siguiente paso."
+    needs:
+      - "Fecha, hora y lugar de nacimiento."
+      - "Tu pregunta: una sola y concreta."
+    faq:
+      - q: "¿Qué preguntas puedo hacer?"
+        a: "Sobre amor, trabajo, dinero, una mudanza, una decisión personal. No respondemos preguntas de salud, legales ni de inversión, ni preguntas de «sí o no» sobre lo que hará otra persona."
+      - q: "¿Puedo hacer varias preguntas?"
+        a: "Este informe responde a una. Para una visión completa elige la carta natal o la previsión anual."
+      - q: "¿En qué se diferencia de la carta natal?"
+        a: "La carta natal recorre todos los temas de tu vida. Aquí miramos solo lo que tiene que ver con tu pregunta."

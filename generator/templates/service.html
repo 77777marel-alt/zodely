@@ -18,10 +18,15 @@
     <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
     {% with legend=F.you, p="" %}{% include "_person.html" %}{% endwith %}
     {% if key == "synastry" %}{% with legend=F.partner, p="p_" %}{% include "_person.html" %}{% endwith %}{% endif %}
+    {% if key == "ex" %}{% with legend=F.ex_partner, p="p_" %}{% include "_person.html" %}{% endwith %}{% endif %}
     {% if key == "month" %}
     <label>{{ F.month }}<select name="month" required>{% for v, t in month_opts %}<option value="{{ v }}">{{ t }}</option>{% endfor %}</select></label>
     {% endif %}
+    {% if key == "question" %}
+    <label>{{ F.question_req }}<textarea name="question" rows="4" maxlength="600" required placeholder="{{ F.question_req_hint }}"></textarea></label>
+    {% else %}
     <label>{{ F.question }}<textarea name="question" rows="3" maxlength="600" placeholder="{{ F.question_hint }}"></textarea></label>
+    {% endif %}
     <label>{{ F.email }}<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
     <p class="hint">{{ F.email_hint }}</p>
     <label class="check"><input type="checkbox" name="consent" value="1" required> <span>{{ consent | safe }}</span></label>

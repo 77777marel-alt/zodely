@@ -95,7 +95,7 @@ if ($order) {
         "Имя: {$order['name']}",
         "Рождение: {$order['birth_date']}, время {$order['birth_time']}, место: {$order['birth_place']}",
     ];
-    if ($product === 'synastry') {
+    if (in_array($product, ZD_TWO_PEOPLE, true)) {
         $lines[] = "Партнёр: {$order['p_name']}, {$order['p_birth_date']}, время {$order['p_birth_time']}, место: {$order['p_birth_place']}";
     }
     if ($order['month'] !== '') {

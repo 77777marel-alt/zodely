@@ -12,7 +12,7 @@ return [
     'owner_email' => 'info@zodely.com',      // куда приходит письмо «ОПЛАЧЕН ЗАКАЗ»
 
     // Цены — только для писем и проверки суммы. Цену на оплате задаёт ссылка Stripe.
-    'prices'      => ['natal' => 19, 'synastry' => 39, 'month' => 19, 'year' => 39],
+    'prices'      => ['natal' => 19, 'synastry' => 39, 'month' => 19, 'year' => 39, 'ex' => 39, 'career' => 29, 'question' => 9],
     'deadline_hours' => 24,
 
     // Stripe Payment Links, аккаунт Stripe «Zodely» (acct_1Uk5I6EIFNEtnNh7), созданы 07.12.2026 (ru — 21.12.2026).

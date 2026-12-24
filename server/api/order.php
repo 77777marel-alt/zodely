@@ -59,7 +59,7 @@ $person = function (string $p) use ($in, &$errors): array {
 
 [$name, $bdate, $btime, $bplace] = $person('');
 $partner = ['', '', '', ''];
-if ($product === 'synastry') {
+if (in_array($product, ZD_TWO_PEOPLE, true)) {
     $partner = $person('p_');
 }
 
@@ -77,6 +77,9 @@ if ($product === 'month') {
 $question = $in('question', 600);
 if (preg_match_all('~https?://|www\.~i', $question) > 1) {
     $errors['question'] = 1;
+}
+if ($product === 'question' && mb_strlen(trim($question)) < 5) {
+    $errors['question_empty'] = 1;
 }
 $email = $in('email', 120);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
